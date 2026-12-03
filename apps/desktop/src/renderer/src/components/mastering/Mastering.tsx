@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { offloadAnalyze } from '../../audio/dsp/offload'
 import { api } from '../../lib/api'
 import { renderChain, TARGETS, type Chain } from '../../audio/master/chain'
 import { analyze, type Analysis } from '../../audio/master/dsp'
@@ -89,21 +90,25 @@ export function Mastering(): React.ReactElement {
   useEffect(() => {
     if (!original) return
     let gone = false
-    const ch = applyEdits(chansOf(original), original.sampleRate, edits.ops)
-    const buf = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, ch[0].length), sampleRate: original.sampleRate })
-    buf.copyToChannel(ch[0] as Float32Array<ArrayBuffer>, 0); buf.copyToChannel((ch[1] ?? ch[0]) as Float32Array<ArrayBuffer>, 1)
-    const at = Math.min(masterPlayer.position(), buf.duration)
-    const wasPlaying = masterPlayer.playing
-    const loop = masterPlayer.loop
     ;(async () => {
+      // applyEdits waits for the whole-file loudness measurement, which runs in the audio worker now: on this
+      // thread it was about 1.7 s of a frozen window on every apply
+      const ch = await applyEdits(chansOf(original), original.sampleRate, edits.ops)
+      if (gone) return
+      const buf = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, ch[0].length), sampleRate: original.sampleRate })
+      buf.copyToChannel(ch[0] as Float32Array<ArrayBuffer>, 0); buf.copyToChannel((ch[1] ?? ch[0]) as Float32Array<ArrayBuffer>, 1)
+      const at = Math.min(masterPlayer.position(), buf.duration)
+      const wasPlaying = masterPlayer.playing
+      const loop = masterPlayer.loop
       await masterPlayer.load(buf)
+      if (gone) return
       if (loop && loop.end <= buf.duration) masterPlayer.setLoop(loop, masterPlayer.loopOn)
       masterPlayer.seek(at)
       if (wasPlaying) void masterPlayer.play(at)
       setBuffer(buf); setAfter(null); afterFor.current = null
       setMeasuring(true)
       await later()
-      const a = analyze(chansOf(buf), buf.sampleRate)
+      const a = await offloadAnalyze(chansOf(buf), buf.sampleRate)
       if (!gone) setABefore(a)
     })()
     return () => { gone = true }
@@ -128,7 +133,7 @@ export function Mastering(): React.ReactElement {
       const out = await renderChain(buf, c)
       if (v !== version.current) return null
       await later()
-      const a = analyze(chansOf(out), out.sampleRate)
+      const a = await offloadAnalyze(chansOf(out), out.sampleRate)
       if (v !== version.current) return null
       afterFor.current = { chain: c, buf: out }
       setAfter(out); setAAfter(a)
