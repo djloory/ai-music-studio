@@ -3,6 +3,7 @@
 // exported at once (numbered files, and the whole album as one file if wanted). Every song keeps its own chain,
 // which can still be changed on the song's own page.
 import React, { useEffect, useRef, useState } from 'react'
+import { offloadAnalyze } from '../../audio/dsp/offload'
 import { api } from '../../lib/api'
 import { defaultChain, renderChain, TARGETS, type Chain } from '../../audio/master/chain'
 import { analyze } from '../../audio/master/dsp'
@@ -26,7 +27,7 @@ async function songBuffer(path: string): Promise<AudioBuffer> {
   const original = await decodeFile(path)
   const ops = editsByPath.get(path)?.ops ?? []
   if (!ops.length) return original
-  const ch = applyEdits(chansOf(original), original.sampleRate, ops)
+  const ch = await applyEdits(chansOf(original), original.sampleRate, ops)
   const buf = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, ch[0].length), sampleRate: original.sampleRate })
   buf.copyToChannel(ch[0] as Float32Array<ArrayBuffer>, 0); buf.copyToChannel(ch[1] as Float32Array<ArrayBuffer>, 1)
   return buf
@@ -146,9 +147,9 @@ export function AlbumView({ target, onTarget, onOpenSong }: { target: string; on
       const s = songs[i]
       setBusy(trf('Measuring {n} of {total}: {name}', { n: i + 1, total: songs.length, name: s.name })); await later()
       const buf = await songBuffer(s.path)
-      const before = analyze(chansOf(buf), buf.sampleRate)
+      const before = await offloadAnalyze(chansOf(buf), buf.sampleRate)
       const out = await renderChain(buf, withChains?.[s.path] ?? chainOf(s.path))
-      const after = analyze(chansOf(out), out.sampleRate)
+      const after = await offloadAnalyze(chansOf(out), out.sampleRate)
       tones.push(toneOf(chansOf(out), out.sampleRate))
       m[s.path] = { before: before.integrated, after: after.integrated, peak: after.truePeak, seconds: buf.duration }
       setMeasures((x) => ({ ...x, [s.path]: m[s.path] }))
@@ -159,9 +160,9 @@ export function AlbumView({ target, onTarget, onOpenSong }: { target: string; on
   // one song with its chain (after a change of its level): the bar and the numbers follow
   const measureOne = async (path: string, chain: Chain): Promise<Measure> => {
     const buf = await songBuffer(path)
-    const before = analyze(chansOf(buf), buf.sampleRate)
+    const before = await offloadAnalyze(chansOf(buf), buf.sampleRate)
     const out = await renderChain(buf, chain)
-    const after = analyze(chansOf(out), out.sampleRate)
+    const after = await offloadAnalyze(chansOf(out), out.sampleRate)
     const m: Measure = { before: before.integrated, after: after.integrated, peak: after.truePeak, seconds: buf.duration }
     setMeasures((x) => ({ ...x, [path]: m }))
     return m

@@ -3,12 +3,13 @@
 // panning, a clash in the low end, the headroom. The measuring is done offline, without effects and sends (a
 // plugin or send changes the result a little), for the first minute of the song.
 import { analyze } from './master/dsp'
+import { offloadAnalyze } from './dsp/offload'
 import { beatToSec } from './timemap'
-import { isDrumSound } from './synth'
 import { projectEndBeat, renderClips, renderMidiGuide } from './engine'
 import { useProjectStore } from '../stores/project.store'
 import { useAudioStore } from '../stores/audio.store'
 import { insertDefaults } from './fx'
+import { offloadMixTracks } from './dsp/offload'
 import { nanoid } from 'nanoid'
 import type { Project, Track } from '../types'
 
@@ -16,8 +17,8 @@ export type Role = 'vocal' | 'drums' | 'bass' | 'music'
 
 export function roleOf(t: Pick<Track, 'name' | 'type' | 'sound'>): Role {
   if (t.type === 'vocal' || /vocal|gesang|voice|sing|stimme|vox|\brap\b/i.test(t.name)) return 'vocal'
-  if (isDrumSound(t.sound) || /drum|schlagz|beat|perc|kick|snare/i.test(t.name)) return 'drums'
-  if (t.sound === 'bass' || t.sound === '808' || t.sound === 'acid' || /bass/i.test(t.name)) return 'bass'
+  if (t.sound === 'drums' || /drum|schlagz|beat|perc|kick|snare/i.test(t.name)) return 'drums'
+  if (t.sound === 'bass' || t.sound === '808' || /bass/i.test(t.name)) return 'bass'
   return 'music'
 }
 
@@ -101,20 +102,10 @@ export function suggest(stats: TrackStat[], mix: MixInfo | null, target: number,
 
 // ── measuring ──────────────────────────────────────────────────────────────
 
-/** the share (0..1) of the energy below `f` Hz (a second-order low-pass) */
-export function lowShare(x: Float32Array, sr: number, f = 140): number {
-  const w0 = (2 * Math.PI * f) / sr, cos = Math.cos(w0), alpha = Math.sin(w0) / (2 * 0.707)
-  const a0 = 1 + alpha
-  const b0 = (1 - cos) / 2 / a0, b1 = (1 - cos) / a0, b2 = b0, a1 = (-2 * cos) / a0, a2 = (1 - alpha) / a0
-  let x1 = 0, x2 = 0, y1 = 0, y2 = 0, eAll = 0, eLow = 0
-  for (let i = 0; i < x.length; i++) {
-    const v = x[i]
-    const y = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
-    x2 = x1; x1 = v; y2 = y1; y1 = y
-    eAll += v * v; eLow += y * y
-  }
-  return eAll > 0 ? Math.min(1, eLow / eAll) : 0
-}
+// the low-pass share and the mix sum live in audio/dsp/kernels.ts now: they are pure and run in the
+// audio worker when the buffers are big, so a five minute song cannot freeze the window any more
+import { lowShare } from './dsp/kernels'
+export { lowShare }
 
 export interface MixReport { stats: TrackStat[]; mix: MixInfo | null; seconds: number }
 
@@ -135,7 +126,7 @@ export async function measureMix(project: Project, progress: (text: string, pct:
     try {
       const buf = t.clips.some((c) => c.audioFile) ? await renderClips(project, t.clips.filter((c) => c.audioFile), 0, to) : await renderMidiGuide(project, t, 0, to)
       const data = [buf.getChannelData(0), buf.getChannelData(Math.min(1, buf.numberOfChannels - 1))]
-      const a = analyze(data, buf.sampleRate)
+      const a = await offloadAnalyze(data, buf.sampleRate)
       stats.push({ id: t.id, name: t.name, role: roleOf(t), lufs: a.integrated, low: lowShare(data[0], buf.sampleRate), volume: t.volume, pan: t.pan ?? 0 })
       bufs.push({ t, data, sr: buf.sampleRate })
     } catch (e) { console.warn('[mix assistant]', t.name, e) }
@@ -145,14 +136,13 @@ export async function measureMix(project: Project, progress: (text: string, pct:
   let mix: MixInfo | null = null
   if (bufs.length) {
     const sr = bufs[0].sr, len = Math.max(...bufs.map((b) => b.data[0].length))
-    const L = new Float32Array(len), R = new Float32Array(len)
     const master = useAudioStore.getState().masterVolume
-    for (const { t, data } of bufs) {
-      const p = Math.max(-1, Math.min(1, t.pan ?? 0)), gl = Math.cos(((p + 1) * Math.PI) / 4) * t.volume * master, gr = Math.sin(((p + 1) * Math.PI) / 4) * t.volume * master
-      const l = data[0], r = data[1]
-      for (let i = 0; i < l.length; i++) { L[i] += l[i] * gl * Math.SQRT2; R[i] += r[i] * gr * Math.SQRT2 }
-    }
-    const a = analyze([L, R], sr)
+    const parts = bufs.map(({ t, data }) => {
+      const p = Math.max(-1, Math.min(1, t.pan ?? 0))
+      return { l: data[0], r: data[1], gl: Math.cos(((p + 1) * Math.PI) / 4) * t.volume * master, gr: Math.sin(((p + 1) * Math.PI) / 4) * t.volume * master }
+    })
+    const [L, R] = await offloadMixTracks(parts, len)
+    const a = await offloadAnalyze([L, R], sr)
     mix = { lufs: a.integrated, truePeak: a.truePeak }
   }
   return { stats, mix, seconds: beatToSec(project, to) }

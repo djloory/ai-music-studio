@@ -2,6 +2,7 @@
 // loop recording passes, comping, groups, several clips at once, loop range and markers.
 // Run: pnpm --filter ai-music-studio-desktop test   (bundled with esbuild, run with node)
 import { barAt, bars, beatToSec, bpmAt, formatPosition, isDownbeat, secToBeat } from '../src/renderer/src/audio/timemap'
+import { applyGain, lowShare, mixTracks, peakScan, sumParts } from '../src/renderer/src/audio/dsp/kernels'
 import { valueAt } from '../src/renderer/src/audio/automation'
 import { beatOfSrc, srcOfBeat, validMarkers, warpSegments } from '../src/renderer/src/audio/warp'
 import { isAudible, recordingPieces } from '../src/renderer/src/audio/engine'
@@ -54,6 +55,11 @@ import { pickBuild, planModels } from '../src/main/acecpp-files'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
+
+// The mastering edit ops are asynchronous since the whole-file loudness measurement moved into the audio
+// worker, so the script body is asynchronous as well (everything in here settles in microtasks, and the summary
+// at the end still runs after every check).
+void (async () => {
 
 let failed = 0
 let passed = 0
@@ -308,30 +314,30 @@ check('search by stem name and several words', matchesQuery(stemT, 'vocals midni
   const sr = 1000
   const ramp = (): Float32Array[] => [Float32Array.from({ length: 1000 }, (_, i) => i / 1000), Float32Array.from({ length: 1000 }, (_, i) => -i / 1000)]
   const src = ramp()
-  const cut = applyOp(src, sr, { type: 'delete', start: 0.2, end: 0.5 })
+  const cut = await applyOp(src, sr, { type: 'delete', start: 0.2, end: 0.5 })
   check('cut removes the part and joins the rest', cut[0].length === 700 && Math.abs(cut[0][200] - 0.5) < 1e-6 && Math.abs(cut[1][200] + 0.5) < 1e-6, String(cut[0][200]))
   check('the original is not changed', src[0].length === 1000 && src[0][300] > 0.29)
-  const crop = applyOp(src, sr, { type: 'crop', start: 0.1, end: 0.3 })
+  const crop = await applyOp(src, sr, { type: 'crop', start: 0.1, end: 0.3 })
   check('crop keeps only the part', crop[0].length === 200 && Math.abs(crop[0][0] - 0.1) < 1e-6)
   const clip = copyPart(src, sr, 0.0, 0.1)
-  const pasted = applyOp(src, sr, { type: 'paste', at: 0.5, clip })
+  const pasted = await applyOp(src, sr, { type: 'paste', at: 0.5, clip })
   check('paste inserts the copied part', pasted[0].length === 1100 && Math.abs(pasted[0][500]) < 1e-6 && Math.abs(pasted[0][600] - 0.5) < 1e-6)
-  const sil = applyOp(src, sr, { type: 'silence', start: 0.4, end: 0.6 })
+  const sil = await applyOp(src, sr, { type: 'silence', start: 0.4, end: 0.6 })
   check('silence makes a part quiet, length stays', sil[0].length === 1000 && sil[0][500] === 0 && sil[0][700] > 0)
-  const fin = applyOp([new Float32Array(1000).fill(1)], sr, { type: 'fade', start: 0, end: 1, dir: 'in', curve: 'linear' })
+  const fin = await applyOp([new Float32Array(1000).fill(1)], sr, { type: 'fade', start: 0, end: 1, dir: 'in', curve: 'linear' })
   check('fade in starts silent and ends at full level', fin[0][0] === 0 && Math.abs(fin[0][999] - 1) < 1e-6 && Math.abs(fin[0][500] - 0.5) < 0.01)
   check('fade curves: smooth is 0.5 in the middle, log quieter than linear', Math.abs(fadeShape(0.5, 'smooth') - 0.5) < 1e-9 && fadeShape(0.5, 'log') < 0.5)
-  const g = applyOp([new Float32Array(10).fill(0.5)], sr, { type: 'gain', start: 0, end: 0.01, db: 6.0206 })
+  const g = await applyOp([new Float32Array(10).fill(0.5)], sr, { type: 'gain', start: 0, end: 0.01, db: 6.0206 })
   check('gain +6 dB doubles the level', Math.abs(g[0][5] - 1) < 1e-4)
-  const pk = applyOp([Float32Array.from({ length: 100 }, (_, i) => Math.sin(i) * 0.25)], sr, { type: 'normalize', start: 0, end: 0.1, mode: 'peak', target: -1 })
+  const pk = await applyOp([Float32Array.from({ length: 100 }, (_, i) => Math.sin(i) * 0.25)], sr, { type: 'normalize', start: 0, end: 0.1, mode: 'peak', target: -1 })
   const peak = Math.max(...Array.from(pk[0], Math.abs))
   check('normalise to -1 dBFS peak', Math.abs(20 * Math.log10(peak) + 1) < 0.01, String(peak))
-  const dc = applyOp([new Float32Array(100).fill(0.2)], sr, { type: 'dc' })
+  const dc = await applyOp([new Float32Array(100).fill(0.2)], sr, { type: 'dc' })
   check('DC offset removed', Math.abs(dc[0][50]) < 1e-6)
   const padded = [new Float32Array(1000)]; padded[0].fill(0.5, 300, 600)
-  const tr = applyOp(padded, sr, { type: 'trim', thresholdDb: -60 })
+  const tr = await applyOp(padded, sr, { type: 'trim', thresholdDb: -60 })
   check('trim removes silence at start and end', tr[0].length < 400 && tr[0].length >= 300, String(tr[0].length))
-  const all = applyEdits(src, sr, [{ type: 'delete', start: 0, end: 0.1 }, { type: 'crop', start: 0, end: 0.5 }])
+  const all = await applyEdits(src, sr, [{ type: 'delete', start: 0, end: 0.1 }, { type: 'crop', start: 0, end: 0.5 }])
   check('steps apply in order', all[0].length === 500 && Math.abs(all[0][0] - 0.1) < 1e-6)
 }
 
@@ -765,6 +771,25 @@ check('plugins: null and nameless entries are left out', cleanPlugins([null, { i
   check('platform: a Windows venv keeps its Python in Scripts/', venvPythonPath(v, 'win32') === join(v, 'Scripts', 'python.exe'))
   check('platform: site-packages from pyvenv.cfg', sitePackagesPath(v, 'linux') === join(v, 'lib', 'python3.11', 'site-packages'))
   check('platform: site-packages on Windows stays Lib/site-packages', sitePackagesPath(v, 'win32') === join(v, 'Lib', 'site-packages'))
+
+  // ---- the audio kernels that run off the interface thread (audio/dsp) ----
+  {
+    const [l1, r1] = mixTracks([{ l: new Float32Array([1, 2, 3]), r: new Float32Array([1, 1, 1]), gl: 1, gr: 0.5 }], 3)
+    check('kernels: one track lands in the mix with its gains', l1[1] === Math.fround(2 * Math.SQRT2) && r1[0] === Math.fround(0.5 * Math.SQRT2))
+    const [l2, r2] = mixTracks([
+      { l: new Float32Array([1, 1]), r: new Float32Array([1, 1]), gl: 1, gr: 1 },
+      { l: new Float32Array([1, 1]), r: new Float32Array([1, 1]), gl: 1, gr: 1 },
+    ], 2)
+    check('kernels: two tracks add up', l2[0] === Math.fround(2 * Math.SQRT2) && r2[1] === Math.fround(2 * Math.SQRT2))
+    const s = sumParts([new Float32Array([1, 2]), new Float32Array([3, 4])], 2, 0.5)
+    check('kernels: the preview sums the parts with one gain', s[0] === 2 && s[1] === 3)
+    const tone = Float32Array.from({ length: 48000 }, (_, i) => Math.sin((2 * Math.PI * 40 * i) / 48000))
+    check('kernels: lowShare is 0 for silence and near 1 for a 40 Hz tone', lowShare(new Float32Array(1000), 48000) === 0 && lowShare(tone, 48000) > 0.9)
+    const g = new Float32Array([1, -2, 3])
+    applyGain(g, 0.5, 1)
+    check('kernels: peak scan and gain in a range', peakScan(new Float32Array([0.1, -0.7, 0.3])) === Math.fround(0.7) && g[0] === 1 && g[1] === -1 && g[2] === 1.5)
+  }
+
   check('platform: the minor version of `python --version`', pythonVersionFromOutput('Python 3.11.9')?.minor === 11 && pythonVersionFromOutput('Python 3.13.1')?.version === '3.13.1' && pythonVersionFromOutput('Python 3.10.13')?.minor === 10)
   check('platform: text that is not a version gives null', pythonVersionFromOutput('Python 3.11') === null && pythonVersionFromOutput('command not found') === null)
   check('platform: the AI Instruments accept 3.9 to 3.11 only', isAiInstrumentsPython(11) && isAiInstrumentsPython(10) && isAiInstrumentsPython(9) && !isAiInstrumentsPython(12) && !isAiInstrumentsPython(8) && !isAiInstrumentsPython(null))
@@ -897,3 +922,4 @@ check('plugins: null and nameless entries are left out', cleanPlugins([null, { i
 
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)
+})()
