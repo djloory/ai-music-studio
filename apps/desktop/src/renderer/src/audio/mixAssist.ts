@@ -3,6 +3,7 @@
 // panning, a clash in the low end, the headroom. The measuring is done offline, without effects and sends (a
 // plugin or send changes the result a little), for the first minute of the song.
 import { analyze } from './master/dsp'
+import { isDrumSound } from './synth'
 import { offloadAnalyze } from './dsp/offload'
 import { beatToSec } from './timemap'
 import { projectEndBeat, renderClips, renderMidiGuide } from './engine'
@@ -17,8 +18,8 @@ export type Role = 'vocal' | 'drums' | 'bass' | 'music'
 
 export function roleOf(t: Pick<Track, 'name' | 'type' | 'sound'>): Role {
   if (t.type === 'vocal' || /vocal|gesang|voice|sing|stimme|vox|\brap\b/i.test(t.name)) return 'vocal'
-  if (t.sound === 'drums' || /drum|schlagz|beat|perc|kick|snare/i.test(t.name)) return 'drums'
-  if (t.sound === 'bass' || t.sound === '808' || /bass/i.test(t.name)) return 'bass'
+  if (isDrumSound(t.sound) || /drum|schlagz|beat|perc|kick|snare/i.test(t.name)) return 'drums'
+  if (t.sound === 'bass' || t.sound === '808' || t.sound === 'acid' || /bass/i.test(t.name)) return 'bass'
   return 'music'
 }
 
