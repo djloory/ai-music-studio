@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.41: live hardware display
+### New in 1.0.42: big files in Mastering
 
-- **Four cards** show GPU, VRAM, CPU and RAM load live (green to red) in the progress panel of Create and on the Cloud Rendering page. NVIDIA through the driver, AMD and Intel through Windows.
+- **Mastering** opens WAV files of 1 to 2 GB (DJ sets, long recordings) with a progress bar and stays responsive; very long songs are measured on 8 pieces spread over the song.
+- Since 1.0.41: live **GPU / VRAM / CPU / RAM** cards in Create, Cloud Rendering and Settings → Hardware.
 - Since 1.0.40: **Fast ACE-Step** can be installed alone (Settings → AI Engines), the installer sets up the backend's Python environment itself.
 - Since 1.0.39: the genre chips always include techno, rock, pop, edm, soul, jazz, metal, country and latin; the planning step can be switched off (Let the model think) and the Steps slider works (8 to 50, default 8) for fast ACE-Step.
 - **Fast ACE-Step** (since 1.0.37) makes a song instrumental by itself when the style says "no vocals" or names techno, trance, ambient and similar genres and no lyrics are written (before, the planning step invented babbling vocals).

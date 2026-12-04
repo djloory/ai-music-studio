@@ -17,7 +17,7 @@ import { MasterEdit } from './MasterEdit'
 import { MasterFader } from './MasterFader'
 import { applyEdits, type EditOp } from '../../audio/master/edit'
 import { tr } from '../../i18n/tr'
-import { chansOf, decodeFile, editsByPath } from './masterFiles'
+import { chansOf, decodeFile, editsByPath, measureSample } from './masterFiles'
 import { AlbumView } from './AlbumView'
 
 
@@ -44,6 +44,7 @@ export function Mastering(): React.ReactElement {
   const [aBefore, setABefore] = useState<Analysis | null>(null)
   const [aAfter, setAAfter] = useState<Analysis | null>(null)
   const [loading, setLoading] = useState(false)
+  const [loadFrac, setLoadFrac] = useState(-1)       // 0..1 while a big WAV is read, -1 when unknown
   const [measuring, setMeasuring] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [dropping, setDropping] = useState(false)
@@ -71,10 +72,10 @@ export function Mastering(): React.ReactElement {
     // in the album view the single song is not opened (that cost time and memory); it opens when you switch back
     if (!current || mode === 'album') return
     setEdits(editsByPath.get(current) ?? { ops: [], redo: [] })
-    setLoading(true)
+    setLoading(true); setLoadFrac(-1)
     ;(async () => {
       try {
-        const buf = await decodeFile(current)
+        const buf = await decodeFile(current, (f) => { if (!gone) setLoadFrac(f) })
         if (gone) return
         await masterPlayer.setChain(useMasteringStore.getState().chain)
         setOriginal(buf)
@@ -93,10 +94,14 @@ export function Mastering(): React.ReactElement {
     ;(async () => {
       // applyEdits waits for the whole-file loudness measurement, which runs in the audio worker now: on this
       // thread it was about 1.7 s of a frozen window on every apply
-      const ch = await applyEdits(chansOf(original), original.sampleRate, edits.ops)
-      if (gone) return
-      const buf = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, ch[0].length), sampleRate: original.sampleRate })
-      buf.copyToChannel(ch[0] as Float32Array<ArrayBuffer>, 0); buf.copyToChannel((ch[1] ?? ch[0]) as Float32Array<ArrayBuffer>, 1)
+      // nothing edited: the opened song itself is the edited song (no copy: a 2 hour song is 3 GB)
+      let buf = original
+      if (edits.ops.length) {
+        const ch = await applyEdits(chansOf(original), original.sampleRate, edits.ops)
+        if (gone) return
+        buf = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, ch[0].length), sampleRate: original.sampleRate })
+        buf.copyToChannel(ch[0] as Float32Array<ArrayBuffer>, 0); buf.copyToChannel((ch[1] ?? ch[0]) as Float32Array<ArrayBuffer>, 1)
+      }
       const at = Math.min(masterPlayer.position(), buf.duration)
       const wasPlaying = masterPlayer.playing
       const loop = masterPlayer.loop
@@ -108,7 +113,7 @@ export function Mastering(): React.ReactElement {
       setBuffer(buf); setAfter(null); afterFor.current = null
       setMeasuring(true)
       await later()
-      const a = await offloadAnalyze(chansOf(buf), buf.sampleRate)
+      const a = await offloadAnalyze(chansOf(measureSample(buf).buf), buf.sampleRate)
       if (!gone) setABefore(a)
     })()
     return () => { gone = true }
@@ -130,12 +135,13 @@ export function Mastering(): React.ReactElement {
     const v = ++version.current
     setMeasuring(true)
     try {
-      const out = await renderChain(buf, c)
+      const m = measureSample(buf)                       // a very long song is measured on 8 pieces, not as a whole
+      const out = await renderChain(m.buf, c)
       if (v !== version.current) return null
       await later()
       const a = await offloadAnalyze(chansOf(out), out.sampleRate)
       if (v !== version.current) return null
-      afterFor.current = { chain: c, buf: out }
+      afterFor.current = m.sampled ? null : { chain: c, buf: out }
       setAfter(out); setAAfter(a)
       // A/B: "before" is played at the loudness of "after", so the comparison is about sound, not level
       if (Number.isFinite(a.integrated) && Number.isFinite(before.integrated)) masterPlayer.setMatch(a.integrated - before.integrated)
@@ -282,7 +288,14 @@ export function Mastering(): React.ReactElement {
         </div>
       )}
       {mode === 'song' && error && <div style={{ color: 'var(--red)', fontSize: 12 }}>{error}</div>}
-      {loading && <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{tr('Opening')} {name}…</div>}
+      {loading && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 420 }}>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{tr('Opening')} {name}…{loadFrac >= 0 ? ` ${Math.round(loadFrac * 100)}%` : ''}</div>
+          <div style={{ height: 6, borderRadius: 3, background: 'var(--bg-elevated)', overflow: 'hidden', position: 'relative' }}>
+            <div style={{ animation: loadFrac < 0 ? 'ams-indeterminate 1.2s linear infinite' : undefined, position: loadFrac < 0 ? 'absolute' : 'static', width: loadFrac < 0 ? '35%' : `${loadFrac * 100}%`, height: '100%', background: 'var(--accent)', transition: 'width 0.2s' }} />
+          </div>
+        </div>
+      )}
 
       {mode === 'song' && buffer && (
         <>

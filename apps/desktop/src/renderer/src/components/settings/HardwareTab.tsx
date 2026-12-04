@@ -1,3 +1,4 @@
+import { HardwareRings } from '../common/HardwareRings'
 import React, { useCallback, useEffect, useState } from 'react'
 import { api, type CapabilityReport } from '../../lib/api'
 import { copyText } from '../../lib/clipboard'
@@ -55,6 +56,10 @@ export function HardwareTab(): React.ReactElement {
   const groups = Array.from(new Set(r.features.map((f) => f.group)))
   return (
     <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 14, maxWidth: 760 }}>
+      <section style={card}>
+        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>{tr('This computer right now')}</div>
+        <HardwareRings />
+      </section>
       <section style={card}>
         <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>{r.label}</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 14px', fontSize: 12 }}>

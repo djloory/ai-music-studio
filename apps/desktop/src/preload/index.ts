@@ -63,7 +63,9 @@ const api = {
     save: (name: string) => ipcRenderer.invoke('dialog:save', name)
   },
   fs: {
-    readFile: (path: string) => ipcRenderer.invoke('fs:read-file', path)
+    readFile: (path: string) => ipcRenderer.invoke('fs:read-file', path),
+    size: (path: string) => ipcRenderer.invoke('fs:size', path),
+    readRange: (path: string, start: number, length: number) => ipcRenderer.invoke('fs:read-range', path, start, length)
   },
   sounds: {
     status: () => ipcRenderer.invoke('sounds:status'),

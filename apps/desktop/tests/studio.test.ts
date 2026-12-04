@@ -52,6 +52,7 @@ import { execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, py
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
 import { pickBuild, planModels, installsOnlyAceCpp } from '../src/main/acecpp-files'
+import { convertPcm, parseWavHeader, wavSupported } from '../src/renderer/src/audio/wavStream'
 import { loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
@@ -926,6 +927,20 @@ check('hardware rings: colour by load, used percentage',
   check('eq math: the old 7-filter curve with a low cut dips at 30 Hz and lifts 4 kHz', oldCurve[0] < -2 && oldCurve[7] > 2, JSON.stringify(oldCurve.map((v) => Math.round(v * 10) / 10)))
 }
 
+{
+  // a 24-bit stereo WAV of 3 frames, read the way the Mastering page reads big files
+  const hdr = new Uint8Array(44 + 18); const dv = new DataView(hdr.buffer)
+  hdr.set([82, 73, 70, 70], 0); dv.setUint32(4, 56, true); hdr.set([87, 65, 86, 69, 102, 109, 116, 32], 8); dv.setUint32(16, 16, true)
+  dv.setUint16(20, 1, true); dv.setUint16(22, 2, true); dv.setUint32(24, 44100, true); dv.setUint32(28, 44100 * 6, true); dv.setUint16(32, 6, true); dv.setUint16(34, 24, true)
+  hdr.set([100, 97, 116, 97], 36); dv.setUint32(40, 18, true)
+  hdr.set([0, 0, 0x40, 0, 0, 0xc0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 0x7f, 0, 0, 0x80], 44)
+  const w = parseWavHeader(hdr, hdr.length)
+  const out = [new Float32Array(3), new Float32Array(3)]
+  const n = w ? convertPcm(hdr.subarray(w.dataStart), w, out, 0) : 0
+  check('big WAV: header read (24 bit stereo 44.1 kHz)', !!w && w.channels === 2 && w.rate === 44100 && w.bits === 24 && w.dataBytes === 18 && wavSupported(w))
+  check('big WAV: 24-bit samples converted', n === 3 && Math.abs(out[0][0] - 0.5) < 1e-6 && Math.abs(out[1][0] + 0.5) < 1e-6 && out[0][2] > 0.999 && out[1][2] === -1)
+  check('big WAV: no WAV is refused', parseWavHeader(new Uint8Array(64), 64) === null)
+}
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)
 })()

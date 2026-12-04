@@ -14,7 +14,11 @@ async function readFile(path: string): Promise<Uint8Array> {
 }
 
 const real = {
-  fs: { readFile },
+  fs: {
+    readFile,
+    size: async (path: string) => (await readFile(path)).length,
+    readRange: async (path: string, start: number, length: number) => (await readFile(path)).subarray(start, start + length)
+  },
   // sound packs: a test may serve /packs/index.json (the packs list of the main process, with URLs as paths)
   sounds: {
     status: async () => {

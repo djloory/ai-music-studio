@@ -1418,3 +1418,11 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Menü „Cloud Rendering": unter „Coming soon" steht „This computer right now" mit den vier Karten.
 - [ ] AMD- oder Intel-Karte: GPU und VRAM zeigen Werte (Windows-Zähler); sonst „–".
 - [ ] NVIDIA-Karte: Werte stimmen ungefähr mit dem Task-Manager überein.
+
+## 110. Version 1.0.42: große Dateien im Mastering
+
+- [ ] Mastering: WAV von 1,26 GB öffnen: Fortschrittsbalken mit Prozent, danach Wellenform, Messwerte erscheinen (Minuten statt „leer"), App bleibt bedienbar.
+- [ ] WAV von 1,96 GB öffnen: kein „Array buffer allocation failed" mehr.
+- [ ] Abspielen, Bereich ausschneiden, Export des langen Songs funktionieren.
+- [ ] Kurzer Song (3 min WAV und MP3): wie vorher, Werte unverändert.
+- [ ] Einstellungen → Hardware: die vier Karten oben.
