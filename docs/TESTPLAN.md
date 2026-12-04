@@ -1406,3 +1406,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 | 107.2 | Klick auf ein Chip | Das Genre wird an den Stil angehängt | | | 1.0.39 |
 | 107.3 | XL Turbo schnell; Parameter → „Let the model think“ **aus**; *techno, acid, 132 bpm* | Im Log kein `/lm`, nur Synth; schneller; Beat vorhanden? Notieren | | | 1.0.39 |
 | 107.4 | Dasselbe mit „think“ **an** | Wie 1.0.37 | | | 1.0.39 |
+
+## 108. Version 1.0.40: ACE-Step fast allein installieren
+
+- [ ] Einstellungen → KI-Engines: nur „ACE-Step fast" ankreuzen, auf einem PC ohne Python-Umgebung (frische Installation oder Engines-Ordner leer): Installation läuft, danach zeigt Create den schnellen Engine als bereit, ohne ACE-Step v1 zu installieren.
+- [ ] Auf einem PC mit vorhandener Umgebung: „ACE-Step fast" allein installiert wie bisher ohne Python-Schritte.

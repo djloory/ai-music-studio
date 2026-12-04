@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.40
+
+### Fixed
+
+- **Installing only "ACE-Step fast" left Create showing every engine as not installed** (reported in #264). The fast engine needs no Python, but the AI backend that lists and starts the engines does, and the installer skipped setting up its Python environment when the fast engine was the only thing ticked. The environment is now set up first when it is missing, so the fast engine is active right after the install, without installing ACE-Step v1.
+- With the backend running, Create starts with the installed fast engine automatically (first visit, until you pick an engine yourself).
+
 ## 1.0.39
 
 ### New
