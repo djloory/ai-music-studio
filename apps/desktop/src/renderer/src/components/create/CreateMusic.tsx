@@ -565,11 +565,14 @@ export function CreateMusic(): React.ReactElement {
   const cur = engines.find((e) => e.id === p.engine)
   // the fast engines have their own program: their state is the card of the list, not the PyTorch check of ACE-Step v1
   const fast = isFastAce(p.engine)
-  const engineState = fast ? (cur && cur.status !== 'unavailable' && !/Not installed yet/.test(cur.reason ?? '') ? 'ready' : 'missing') : engine
+  // the PyTorch check of the backend is about ACE-Step v1 only: every other engine (1.5, fast, MusicGen…) shows its own card (#170: with 1.5
+  // selected and installed the page still said "ACE-Step is not installed")
+  const ownCard = p.engine !== 'ace-step'
+  const engineState = ownCard ? (!cur ? 'checking' : cur.status !== 'unavailable' && !/Not installed yet/.test(cur.reason ?? '') ? 'ready' : 'missing') : engine
   const statusColor = !online ? 'var(--orange)' : engineState === 'ready' ? 'var(--green)' : engineState === 'broken' ? 'var(--red)' : engineState === 'missing' ? 'var(--yellow)' : 'var(--text-secondary)'
   const statusText = !online ? tr('Backend offline') : engineState === 'ready' ? tr('Engine ready') : engineState === 'broken' ? tr('Engine error') : engineState === 'missing' ? tr('Engine not installed') : tr('Checking engine…')
   const engineProblem = !online ? tr("The AI backend is offline. Open Settings → AI Engines and install the core backend. LoRA import works without it.")
-    : engineState === 'missing' ? (fast ? tr("The fast ACE-Step engine is not installed. Install it in Settings → AI Engines → ACE-Step fast.") : tr("ACE-Step is not installed: results are silent placeholders. Install it in Settings → AI Engines."))
+    : engineState === 'missing' ? (fast ? tr("The fast ACE-Step engine is not installed. Install it in Settings → AI Engines → ACE-Step fast.") : ownCard ? `${cur?.name ?? ''}: ${cur?.reason || tr('not available on this PC.')}` : tr("ACE-Step is not installed: results are silent placeholders. Install it in Settings → AI Engines."))
     : engineState === 'broken' ? `${tr('ACE-Step is installed but cannot start:')} ${engineError || tr('unknown error')}. ${tr('Songs cannot be generated until this is fixed.')}`
     : engineState === 'checking' ? tr("Checking the music engine. The first check loads PyTorch and takes about 30 seconds.") : null
   const stepFrac = job?.step && job.step_total ? job.step / job.step_total : null
