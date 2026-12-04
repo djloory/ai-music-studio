@@ -1445,3 +1445,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Nur ACE-Step 1.5 installiert, Create auf „ACE-Step 1.5 turbo": kein Hinweis „ACE-Step is not installed", Status „Engine ready".
 - [ ] Engine ohne Installation wählen (z. B. ACE-Step fast ohne Install): Hinweis nennt diesen Engine und wo man ihn installiert.
+
+## 114. Version 1.0.46: schnelleres Öffnen langer Songs
+
+- [ ] Mastering: 2,7-GB-WAV öffnen: Balken läuft gleichmäßig, in etwa 2 bis 4 Minuten fertig (vorher 12+). Lautheitswerte plausibel.
+- [ ] Normaler 3-Minuten-Song: Werte (Integrated, True Peak) wie vorher.

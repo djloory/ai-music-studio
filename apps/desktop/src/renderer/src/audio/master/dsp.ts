@@ -72,8 +72,9 @@ export interface MeterReport {
 
 /** Measures loudness, peaks, RMS and stereo correlation of a stream; reports every 100 ms. */
 export class MeterCore {
-  constructor(opts: { sr: number; k: number[][]; tp: number[][] }) {
+  constructor(opts: { sr: number; k: number[][]; tp: number[][]; lazyIntegrated?: number }) {
     this.sr = opts.sr
+    this.lazy = opts.lazyIntegrated ?? 1             // integrated loudness is recomputed every n-th report (see integratedLufs)
     this.k = opts.k
     this.tp = opts.tp
     this.hop = Math.round(opts.sr / 10)
@@ -83,7 +84,7 @@ export class MeterCore {
   reset(): void {
     this.z = [[0, 0, 0, 0], [0, 0, 0, 0]]          // K-filter state per channel: shelf x1 x2 y1 y2 ... (see below)
     this.z2 = [[0, 0, 0, 0], [0, 0, 0, 0]]
-    this.hist = [new Float32Array(12), new Float32Array(12)]  // last 12 samples per channel, for the true peak
+    this.hist = [new Float32Array(24), new Float32Array(24)]  // last 12 samples per channel (written twice, so a window never wraps), for the true peak
     this.hpos = 0
     this.acc = 0; this.n = 0
     this.sq = 0; this.ll = 0; this.rr = 0; this.lr = 0
@@ -91,7 +92,7 @@ export class MeterCore {
     this.sub = []                                     // K-weighted power of each 100 ms
     this.rmsSub = []; this.llSub = []; this.rrSub = []; this.lrSub = []
     this.blocks = []                                  // power of every 400 ms block (100 ms apart), for the gate
-    this.tpMax = 0; this.clips = 0; this.ticks = 0
+    this.tpMax = 0; this.clips = 0; this.ticks = 0; this.lastInt = undefined
   }
 
   /** Feeds a block (1 or 2 channels); returns the reports finished in it. */
@@ -117,12 +118,13 @@ export class MeterCore {
         if (a > this.pk) this.pk = a
         if (a >= 0.99999) this.clips++
         const h = this.hist[c]
-        h[this.hpos] = x
+        const hp = this.hpos
+        h[hp] = x; h[hp + 12] = x
         let tpv = a
         for (let p = 0; p < 3; p++) {
           const row = taps[p]
           let v = 0
-          for (let t = 0; t < 12; t++) v += row[t] * h[(this.hpos + 1 + t) % 12]
+          for (let t = 0; t < 12; t++) v += row[t] * h[hp + 1 + t]
           const av = Math.abs(v)
           if (av > tpv) tpv = av
         }
@@ -138,6 +140,18 @@ export class MeterCore {
       if (this.n >= this.hop) out.push(this.tick())
     }
     return out
+  }
+
+  /** Integrated loudness of everything so far: absolute gate -70 LUFS, then relative gate 10 LU below the mean of what passed. */
+  integratedLufs(): number {
+    const lufs = (p: number): number => (p > 0 ? -0.691 + 10 * Math.log10(p) : -Infinity)
+    let s1 = 0, n1 = 0
+    for (const b of this.blocks) if (lufs(b) > -70) { s1 += b; n1++ }
+    if (!n1) return -Infinity
+    const gate = lufs(s1 / n1) - 10
+    let s2 = 0, n2 = 0
+    for (const b of this.blocks) if (lufs(b) > -70 && lufs(b) > gate) { s2 += b; n2++ }
+    return n2 ? lufs(s2 / n2) : -Infinity
   }
 
   tick(): MeterReport {
@@ -157,16 +171,9 @@ export class MeterCore {
     const lufs = (p: number): number => (p > 0 ? -0.691 + 10 * Math.log10(p) : -Infinity)
     const mPow = mean(this.sub, 4)
     if (this.sub.length >= 4) this.blocks.push(mPow)
-    // integrated: absolute gate -70 LUFS, then relative gate 10 LU below the mean of what passed
-    let s1 = 0, n1 = 0
-    for (const b of this.blocks) if (lufs(b) > -70) { s1 += b; n1++ }
-    let integrated = -Infinity
-    if (n1) {
-      const gate = lufs(s1 / n1) - 10
-      let s2 = 0, n2 = 0
-      for (const b of this.blocks) if (lufs(b) > -70 && lufs(b) > gate) { s2 += b; n2++ }
-      integrated = n2 ? lufs(s2 / n2) : -Infinity
-    }
+    // Going through every block each 100 ms is quadratic: a 2 hour song has 72000 blocks, which cost minutes. A long song
+    // recomputes it every n-th report only (the analyzer asks for the exact end value with integratedLufs()).
+    const integrated = this.lazy > 1 && this.ticks % this.lazy !== 0 && this.lastInt !== undefined ? this.lastInt : (this.lastInt = this.integratedLufs())
     let ll = 0, rr = 0, lr = 0
     for (let j = 0; j < this.llSub.length; j++) { ll += this.llSub[j]; rr += this.rrSub[j]; lr += this.lrSub[j] }
     const db = (v: number): number => (v > 0 ? 20 * Math.log10(v) : -Infinity)
@@ -597,7 +604,7 @@ export interface Analysis {
 
 /** Measures a song piece by piece (a 3 hour song never has to be in memory at once): push() the pieces in order, result() at the end. */
 export function createAnalyzer(sr: number): { push: (channels: Float32Array[], len: number) => void; result: () => Analysis } {
-  const meter = new MeterCore({ sr, k: kWeighting(sr), tp: truePeakTaps() })
+  const meter = new MeterCore({ sr, k: kWeighting(sr), tp: truePeakTaps(), lazyIntegrated: 50 })
   const st: number[] = [], history: number[] = []
   let last: MeterReport | null = null, mMax = -Infinity, sMax = -Infinity, sq = 0, peak = 0, corr = 0, nCorr = 0
   const clips: number[] = []
@@ -648,7 +655,7 @@ export function createAnalyzer(sr: number): { push: (channels: Float32Array[], l
   clips.sort((a, b) => a - b)
   return {
     duration: n / sr,
-    integrated: last ? last.integrated : -Infinity,
+    integrated: last ? meter.integratedLufs() : -Infinity,
     range,
     truePeak: last ? last.truePeakMax : -Infinity,
     samplePeak: db(peak),
