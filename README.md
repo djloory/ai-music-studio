@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.42: big files in Mastering
+### New in 1.0.43: longer songs in Mastering
 
-- **Mastering** opens WAV files of 1 to 2 GB (DJ sets, long recordings) with a progress bar and stays responsive; very long songs are measured on 8 pieces spread over the song.
+- **Mastering** opens WAV files of 2 to 3 hours (and more, if the memory is there) as a whole, using half the memory of before; the message tells how much memory a song needs if it does not fit.
+- Since 1.0.42: WAV files of 1 to 2 GB open with a progress bar, very long songs are measured on 8 pieces spread over the song.
 - Since 1.0.41: live **GPU / VRAM / CPU / RAM** cards in Create, Cloud Rendering and Settings → Hardware.
 - Since 1.0.40: **Fast ACE-Step** can be installed alone (Settings → AI Engines), the installer sets up the backend's Python environment itself.
 - Since 1.0.39: the genre chips always include techno, rock, pop, edm, soul, jazz, metal, country and latin; the planning step can be switched off (Let the model think) and the Steps slider works (8 to 50, default 8) for fast ACE-Step.

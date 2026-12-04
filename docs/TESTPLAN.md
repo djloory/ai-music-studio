@@ -1426,3 +1426,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Abspielen, Bereich ausschneiden, Export des langen Songs funktionieren.
 - [ ] Kurzer Song (3 min WAV und MP3): wie vorher, Werte unverändert.
 - [ ] Einstellungen → Hardware: die vier Karten oben.
+
+## 111. Version 1.0.43: Songs von 2 bis 3 Stunden
+
+- [ ] Mastering: WAV von 3,4 Stunden (2,1 GB) öffnen: lädt mit Balken und zeigt die Wellenform; sonst Meldung mit dem Speicherbedarf (kein Absturz).
+- [ ] 1,26-GB-Datei wie in 1.0.42.

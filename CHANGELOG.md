@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.43
+
+### Fixed
+
+- **Mastering: songs of 2 to 3 hours and longer.** A big WAV was first read into separate arrays and then copied into the audio buffer, which needed twice the memory (a 3.4 hour song: over 9 GB) and failed with "too long to open in one piece". It is now read straight into the audio buffer, so such songs open on a PC with enough free memory, and if not, the message says how much memory the song needs.
+
 ## 1.0.42
 
 ### Fixed
