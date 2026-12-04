@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.46
+
+### Fixed
+
+- **Mastering: opening a very long song was far too slow** (a 2.7 GB WAV needed about 12 minutes). The measurement of the integrated loudness went through every earlier block again for each new 100 ms, so the time grew with the square of the song length. It is now recomputed every 5 seconds and exactly once at the end (same result), and the true-peak filter got cheaper. A 40 minute song is measured in about 12 seconds on a normal PC (before about 90 seconds, and much worse for longer songs); the progress bar of a 2 hour song now moves steadily.
+
 ## 1.0.45
 
 ### Fixed

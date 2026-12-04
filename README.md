@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.45: correct engine banner in Create
+### New in 1.0.46: much faster opening of long songs in Mastering
 
-- **Create** no longer says "ACE-Step is not installed" when ACE-Step 1.5 (or another engine) is selected and installed; each engine shows its own state.
+- **Mastering** measures a long WAV several times faster (a 2 hour song: minutes became about one minute) and opens it with a steady progress bar.
+- Since 1.0.45: Create no longer says "ACE-Step is not installed" when ACE-Step 1.5 is selected and installed.
 - Since 1.0.44: **Mastering** plays, measures and exports WAV files of any length (a 3 hour DJ set, files above 4 GB) straight from the disk with a progress bar, like Audacity or WaveLab.
 - Since 1.0.42: WAV files of 1 to 2 GB open with a progress bar and half the memory use; live **GPU / VRAM / CPU / RAM** cards in Create, Cloud Rendering and Settings → Hardware.
 - Since 1.0.40: **Fast ACE-Step** can be installed alone (Settings → AI Engines), the installer sets up the backend's Python environment itself.
