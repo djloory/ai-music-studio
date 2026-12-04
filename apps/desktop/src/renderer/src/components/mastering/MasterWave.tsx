@@ -1,3 +1,4 @@
+import { BigSong } from '../../audio/bigSong'
 import React, { useEffect, useRef, useState } from 'react'
 import { themeColor } from '../../lib/themeColor'
 import { masterPlayer } from '../../audio/master/player'
@@ -8,8 +9,9 @@ import { tr } from '../../i18n/tr'
 
 const cache = new WeakMap<AudioBuffer, { key: string; p: Float32Array }>()   // the picture is redrawn every frame
 
-function peaks(buf: AudioBuffer | null, from: number, to: number, cols: number): Float32Array | null {
+function peaks(buf: AudioBuffer | BigSong | null, from: number, to: number, cols: number): Float32Array | null {
   if (!buf) return null
+  if (buf instanceof BigSong) return buf.peaks(from, to, cols)      // a song on the disk: coarse picture or a loaded detail window
   const key = `${from}|${to}|${cols}`
   const hit = cache.get(buf)
   if (hit && hit.key === key) return hit.p
@@ -35,8 +37,8 @@ function computePeaks(buf: AudioBuffer, from: number, to: number, cols: number):
 }
 
 export function MasterWave({ before, after, clips, show, markers = [] }: {
-  before: AudioBuffer | null
-  after: AudioBuffer | null
+  before: AudioBuffer | BigSong | null
+  after: AudioBuffer | BigSong | null
   clips: number[]                    // seconds where the shown version reaches 0 dBFS
   show: 'both' | 'before' | 'after'
   markers?: Array<{ t: number; name: string }>
@@ -48,6 +50,12 @@ export function MasterWave({ before, after, clips, show, markers = [] }: {
   const [, tick] = useState(0)
   const drag = useRef<{ x0: number; t0: number; moved: boolean } | null>(null)
   const dur = before?.duration ?? 0
+  // a song on the disk loads a finer picture while zoomed in: redraw when it arrives
+  useEffect(() => {
+    if (!(before instanceof BigSong)) return
+    before.onDetail = () => tick((n) => n + 1)
+    return () => { before.onDetail = null }
+  }, [before])
   // the view reaches a little past the end of the song, so the end is easy to see and to mark
   const total = dur + Math.max(2, dur * 0.1)
   const ZMIN = 0.4                                   // zoomed out further than the song: more room after the end
@@ -83,7 +91,7 @@ export function MasterWave({ before, after, clips, show, markers = [] }: {
       const loop = masterPlayer.loop
       if (loop) { g.fillStyle = masterPlayer.loopOn ? themeColor('--accent-dim', 'rgba(124,58,237,0.22)') : 'rgba(255,255,255,0.07)'; g.fillRect(x(loop.start), 0, x(loop.end) - x(loop.start), H) }
       const mid = H / 2
-      const paint = (buf: AudioBuffer | null, color: string): void => {
+      const paint = (buf: AudioBuffer | BigSong | null, color: string): void => {
         const p = peaks(buf, from, to, W)
         if (!p) return
         g.fillStyle = color

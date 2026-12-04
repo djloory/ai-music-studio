@@ -17,7 +17,8 @@ import { MasterEdit } from './MasterEdit'
 import { MasterFader } from './MasterFader'
 import { applyEdits, type EditOp } from '../../audio/master/edit'
 import { tr } from '../../i18n/tr'
-import { chansOf, decodeFile, editsByPath, measureSample } from './masterFiles'
+import { chansOf, decodeFile, editsByPath, measureSample, openBigSong, renderBigSong } from './masterFiles'
+import type { BigSong } from '../../audio/bigSong'
 import { AlbumView } from './AlbumView'
 
 
@@ -39,6 +40,13 @@ export function Mastering(): React.ReactElement {
   const chatOpen = useUIStore((s) => s.chatOpen)
   const [original, setOriginal] = useState<AudioBuffer | null>(null)
   const [buffer, setBuffer] = useState<AudioBuffer | null>(null)
+  // a song too long for memory stays on the disk (see audio/bigSong.ts): `big` is played and drawn from there, `bigSample` (8 pieces) is what the chain is measured on
+  const [big, setBig] = useState<BigSong | null>(null)
+  const [bigSample, setBigSample] = useState<AudioBuffer | null>(null)
+  const bigRef = useRef<BigSong | null>(null)
+  bigRef.current = big
+  const measBuf = buffer ?? bigSample
+  const hasSong = !!buffer || !!big
   const [edits, setEdits] = useState<{ ops: EditOp[]; redo: EditOp[] }>({ ops: [], redo: [] })
   const [after, setAfter] = useState<AudioBuffer | null>(null)
   const [aBefore, setABefore] = useState<Analysis | null>(null)
@@ -67,7 +75,7 @@ export function Mastering(): React.ReactElement {
   // load the shown file
   useEffect(() => {
     let gone = false
-    setBuffer(null); setOriginal(null); setAfter(null); setABefore(null); setAAfter(null); setError(null); afterFor.current = null
+    setBuffer(null); setBig(null); setBigSample(null); setOriginal(null); setAfter(null); setABefore(null); setAAfter(null); setError(null); afterFor.current = null
     void masterPlayer.load(null)
     // in the album view the single song is not opened (that cost time and memory); it opens when you switch back
     if (!current || mode === 'album') return
@@ -75,6 +83,18 @@ export function Mastering(): React.ReactElement {
     setLoading(true); setLoadFrac(-1)
     ;(async () => {
       try {
+        const bigSong = await openBigSong(current)
+        if (bigSong) {
+          await bigSong.scan((f) => { if (!gone) setLoadFrac(f) }, () => gone)        // the waveform and the whole-song measurement, in one pass
+          if (gone) return
+          const sample = await bigSong.sample()
+          if (gone) return
+          await masterPlayer.setChain(useMasteringStore.getState().chain)
+          await masterPlayer.loadBig(bigSong)
+          setBig(bigSong); setBigSample(sample); setABefore(bigSong.analysis)
+          setLoading(false)
+          return
+        }
         const buf = await decodeFile(current, (f) => { if (!gone) setLoadFrac(f) })
         if (gone) return
         await masterPlayer.setChain(useMasteringStore.getState().chain)
@@ -141,8 +161,9 @@ export function Mastering(): React.ReactElement {
       await later()
       const a = await offloadAnalyze(chansOf(out), out.sampleRate)
       if (v !== version.current) return null
-      afterFor.current = m.sampled ? null : { chain: c, buf: out }
-      setAfter(out); setAAfter(a)
+      afterFor.current = m.sampled || bigRef.current ? null : { chain: c, buf: out }
+      if (!bigRef.current) setAfter(out)
+      setAAfter(a)
       // A/B: "before" is played at the loudness of "after", so the comparison is about sound, not level
       if (Number.isFinite(a.integrated) && Number.isFinite(before.integrated)) masterPlayer.setMatch(a.integrated - before.integrated)
       setMeasuring(false)
@@ -155,21 +176,21 @@ export function Mastering(): React.ReactElement {
   }, [])
   const reachingRef = useRef(false)          // while "Reach" measures, the automatic measurement waits
   useEffect(() => {
-    if (!buffer || !aBefore || reachingRef.current) return
-    const t = setTimeout(() => { if (!reachingRef.current) void measureAfter(chain, buffer, aBefore) }, 600)
+    if (!measBuf || !aBefore || reachingRef.current) return
+    const t = setTimeout(() => { if (!reachingRef.current) void measureAfter(chain, measBuf, aBefore) }, 600)
     return () => clearTimeout(t)
-  }, [chain, buffer, aBefore, measureAfter])
+  }, [chain, measBuf, aBefore, measureAfter])
 
   // the target can be given (the assistant sets one); the chain is read now, so changes made just before count
   const reachTarget = async (targetId?: string): Promise<void> => {
-    if (!buffer || !aBefore) return
+    if (!measBuf || !aBefore) return
     const tgt = TARGETS.find((t) => t.id === (targetId ?? target)) ?? TARGETS[0]
     setReaching(true)
     reachingRef.current = true
     const now = useMasteringStore.getState().chain
     let c: Chain = { ...now, limiter: { ...now.limiter, on: true, ceilingDb: tgt.ceiling } }
     for (let i = 0; i < 4; i++) {
-      const a = await measureAfter(c, buffer, aBefore)
+      const a = await measureAfter(c, measBuf, aBefore)
       if (!a || !Number.isFinite(a.integrated)) break
       const diff = tgt.lufs - a.integrated
       if (Math.abs(diff) < 0.2) break
@@ -206,13 +227,29 @@ export function Mastering(): React.ReactElement {
   }
 
   const doExport = async (s: OutputSettings): Promise<void> => {
-    if (!buffer) return
+    if (!buffer && !big) return
     setResults(null)
+    let tmp: string
     try {
+      if (!buffer && big) {
+        // a song on the disk: rendered piece by piece into a temp file; the backend writes the formats from it
+        setExporting('Rendering the master… 0%')
+        tmp = await renderBigSong(big, chain, (f) => setExporting(`Rendering the master… ${Math.round(f * 100)}%`))
+        setExporting('Writing the files…')
+        try {
+          const r = await api.mastering.export({
+            source: tmp, folder: s.folder, name: s.name.trim(), dither: s.dither, cover: s.cover, meta: s.meta,
+            outputs: s.formats.map((f) => ({ ...f, sampleRate: s.sampleRate })),
+          })
+          setResults(r.results)
+        } finally { await window.api.files.removeTemp(tmp) }
+        return
+      }
+      if (!buffer) return
       setExporting('Rendering the master…')
       const out = afterFor.current && afterFor.current.chain === chain ? afterFor.current.buf : await renderChain(buffer, chain)
       setExporting('Writing the files…')
-      const tmp = await window.api.files.saveTemp(encodeWavFloat(out), `master-${Date.now()}.wav`)
+      tmp = await window.api.files.saveTemp(encodeWavFloat(out), `master-${Date.now()}.wav`)
       const r = await api.mastering.export({
         source: tmp, folder: s.folder, name: s.name.trim(), dither: s.dither, cover: s.cover, meta: s.meta,
         outputs: s.formats.map((f) => ({ ...f, sampleRate: s.sampleRate })),
@@ -229,8 +266,8 @@ export function Mastering(): React.ReactElement {
   const active: 'before' | 'after' = masterPlayer.bypass ? 'before' : 'after'   // what is heard: the page shows that
   const shown = show === 'follow' ? active : show
   // with the AI panel closed, the fader and the meters take its place on the right, always in view
-  const side = !chatOpen && !!buffer
-  const meters = buffer ? (
+  const side = !chatOpen && hasSong
+  const meters = hasSong ? (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <MasterMeters before={aBefore} after={aAfter} target={tgt.lufs} busy={measuring} active={active} />
       <MasterFader chain={chain} onChange={setChain} height={side ? 160 : 220} />
@@ -297,13 +334,13 @@ export function Mastering(): React.ReactElement {
         </div>
       )}
 
-      {mode === 'song' && buffer && (
+      {mode === 'song' && hasSong && (
         <>
           {/* transport */}
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" style={{ minWidth: 70 }} onClick={play}>{masterPlayer.playing ? tr('❚❚ Pause') : tr('▶ Play')}</button>
             <button className="btn btn-ghost" onClick={() => { masterPlayer.pause(); masterPlayer.seek(0) }} title={tr('Back to the start')}>⏮</button>
-            <span style={{ fontFamily: 'monospace', fontSize: 13, minWidth: 120 }}>{clock(pos)} / {clock(buffer.duration)}</span>
+            <span style={{ fontFamily: 'monospace', fontSize: 13, minWidth: 120 }}>{clock(pos)} / {clock(masterPlayer.duration)}</span>
             <div style={{ display: 'inline-flex', borderRadius: 8, overflow: 'hidden', border: '1px solid var(--border-mid)' }} title={tr('A/B: hear the original (at the same loudness) or the master')}>
               <button className="btn" style={{ borderRadius: 0, background: masterPlayer.bypass ? 'var(--bg-elevated)' : 'var(--accent)', color: '#fff' }} onClick={() => masterPlayer.setBypass(false)}>{tr('After')}</button>
               <button className="btn" style={{ borderRadius: 0, background: masterPlayer.bypass ? 'var(--accent)' : 'var(--bg-elevated)', color: '#fff' }} onClick={() => masterPlayer.setBypass(true)}>{tr('Before')}</button>
@@ -325,11 +362,15 @@ export function Mastering(): React.ReactElement {
           </div>
 
           {/* while "after" is computed again (after an edit or a change), the edited song is shown instead of nothing */}
-          <MasterWave before={buffer} after={after ?? buffer} clips={shown === 'before' ? aBefore?.clips ?? [] : aAfter?.clips ?? []} show={shown}
+          <MasterWave before={buffer ?? big} after={after ?? buffer ?? big} clips={shown === 'before' ? aBefore?.clips ?? [] : aAfter?.clips ?? []} show={shown}
             markers={useMasteringStore.getState().markers[current!] ?? []} />
-          <MasterEdit buffer={buffer} stats={aBefore} ops={edits.ops} canRedo={edits.redo.length > 0} onEdit={pushEdit} onUndo={undoEdit} onRedo={redoEdit} path={current!} />
+          {buffer ? <MasterEdit buffer={buffer} stats={aBefore} ops={edits.ops} canRedo={edits.redo.length > 0} onEdit={pushEdit} onUndo={undoEdit} onRedo={redoEdit} path={current!} /> : (
+            <div style={{ fontSize: 11, color: 'var(--text-secondary)', background: 'var(--bg-tertiary)', borderRadius: 8, padding: 10 }}>
+              {tr('This song is too long to hold in memory, so it plays and is measured from the disk. The waveform and the loudness values are of the whole song; the “after” values and the assistant look at 8 pieces spread over it. Cutting and editing are not available for such a song; the export masters the whole song piece by piece.')}
+            </div>
+          )}
 
-          <MasterAssistant buffer={buffer} after={after} before={aBefore} chain={chain} onApply={setChain} onEdit={pushEdit}
+          <MasterAssistant buffer={measBuf!} after={after} before={aBefore} chain={chain} onApply={setChain} onEdit={pushEdit}
             onTarget={(t) => { setTarget(t); try { localStorage.setItem('ams-master-target', t) } catch { /* */ } }}
             onReach={(t) => void reachTarget(t)} reaching={reaching} />
 

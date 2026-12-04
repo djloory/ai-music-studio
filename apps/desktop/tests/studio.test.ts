@@ -52,7 +52,8 @@ import { execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, py
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
 import { pickBuild, planModels, installsOnlyAceCpp } from '../src/main/acecpp-files'
-import { convertPcm, parseWavHeader, wavSupported } from '../src/renderer/src/audio/wavStream'
+import { createAnalyzer, analyze as analyzeWhole } from '../src/renderer/src/audio/master/dsp'
+import { convertPcm, parseWavHeader, wavSupported, wavFloatHeader } from '../src/renderer/src/audio/wavStream'
 import { loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
@@ -940,6 +941,23 @@ check('hardware rings: colour by load, used percentage',
   check('big WAV: header read (24 bit stereo 44.1 kHz)', !!w && w.channels === 2 && w.rate === 44100 && w.bits === 24 && w.dataBytes === 18 && wavSupported(w))
   check('big WAV: 24-bit samples converted', n === 3 && Math.abs(out[0][0] - 0.5) < 1e-6 && Math.abs(out[1][0] + 0.5) < 1e-6 && out[0][2] > 0.999 && out[1][2] === -1)
   check('big WAV: no WAV is refused', parseWavHeader(new Uint8Array(64), 64) === null)
+}
+{
+  // a song measured piece by piece gives the same values as in one go (a 3 hour song is never in memory at once)
+  const sr = 48000, n = sr * 12
+  const L = new Float32Array(n), R = new Float32Array(n)
+  for (let i = 0; i < n; i++) { const a = i < sr * 6 ? 0.2 : 0.9; L[i] = a * Math.sin(i * 0.05); R[i] = a * Math.sin(i * 0.031) }
+  L[sr * 8] = 1; R[sr * 8] = 1
+  const whole = analyzeWhole([L, R], sr)
+  const an = createAnalyzer(sr)
+  for (let o = 0; o < n; o += 100003) { const e = Math.min(n, o + 100003); an.push([L.subarray(o, e), R.subarray(o, e)], e - o) }
+  const part = an.result()
+  check('piecewise analysis: integrated loudness equals the whole-file value', Math.abs(part.integrated - whole.integrated) < 0.05, `${part.integrated} vs ${whole.integrated}`)
+  check('piecewise analysis: peak, rms, clips, duration equal', part.samplePeak === whole.samplePeak && Math.abs(part.rms - whole.rms) < 1e-6 && part.clips.length === whole.clips.length && part.duration === whole.duration && Math.abs(part.truePeak - whole.truePeak) < 0.01, JSON.stringify([part.clips, whole.clips]))
+  const h = wavFloatHeader(3, 48000), hw = parseWavHeader(new Uint8Array([...h, ...new Uint8Array(24)]), 44 + 24)
+  check('temp WAV header: plain WAV for a short song', h.length === 44 && !!hw && hw.float && hw.channels === 2 && hw.dataBytes === 24 && hw.dataStart === 44)
+  const hb = wavFloatHeader(700_000_000, 48000)
+  check('temp WAV header: RF64 above 4 GB', hb.length === 80 && String.fromCharCode(...hb.subarray(0, 4)) === 'RF64' && new DataView(hb.buffer).getUint32(28, true) === 5_600_000_000 % 0x100000000)
 }
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

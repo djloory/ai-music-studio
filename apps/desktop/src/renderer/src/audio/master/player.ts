@@ -4,12 +4,17 @@ import { applyOutput, onAudioSettings, outputBus } from '../output'
 import { buildChain, chainShape, type Chain, type ChainNodes } from './chain'
 import { kWeighting, truePeakTaps, type MeterReport } from './dsp'
 import { loadWorklets } from './worklets'
+import type { BigSong } from '../bigSong'
 
 type Listener = () => void
 
 class MasterPlayer {
   ctx: AudioContext | null = null
   buffer: AudioBuffer | null = null
+  big: BigSong | null = null               // a song too big for memory: played from the disk in pieces
+  private bigSrcs: AudioBufferSourceNode[] = []
+  private bigSegs: Array<{ when: number; pos: number; len: number }> = []
+  private bigToken = 0
   chain: ChainNodes | null = null
   shape = ''
   src: AudioBufferSourceNode | null = null
@@ -78,6 +83,7 @@ class MasterPlayer {
   async load(buf: AudioBuffer | null): Promise<void> {
     this.stopSource()
     this.buffer = buf
+    this.big = null
     this.offset = 0
     this.playing = false
     this.loop = null
@@ -131,7 +137,28 @@ class MasterPlayer {
     this.monWet!.gain.setTargetAtTime(this.bypass ? 0 : 1, t, 0.01)
   }
 
+  /** A song on the disk (see audio/bigSong.ts): stops, keeps the chain. */
+  async loadBig(song: BigSong | null): Promise<void> {
+    this.stopSource()
+    this.buffer = null
+    this.big = song
+    this.offset = 0
+    this.playing = false
+    this.loop = null
+    this.resetMeter()
+    this.emit()
+  }
+
+  get duration(): number { return this.buffer?.duration ?? this.big?.duration ?? 0 }
+
   position(): number {
+    if (this.big) {
+      if (!this.playing || !this.ctx) return this.offset
+      const now = this.ctx.currentTime
+      let seg = this.bigSegs[0]
+      for (const sg of this.bigSegs) { if (sg.when <= now) seg = sg; else break }
+      return seg ? Math.min(this.big.duration, seg.pos + Math.max(0, Math.min(seg.len, now - seg.when))) : this.offset
+    }
     if (!this.buffer) return 0
     if (!this.playing || !this.ctx) return this.offset
     let p = this.ctx.currentTime - this.startedAt
@@ -143,10 +170,59 @@ class MasterPlayer {
   }
 
   stopSource(): void {
+    this.bigToken++
+    for (const b of this.bigSrcs) { b.onended = null; try { b.stop() } catch { /* */ } try { b.disconnect() } catch { /* */ } }
+    this.bigSrcs = []; this.bigSegs = []
     if (this.src) { this.src.onended = null; try { this.src.stop() } catch { /* */ } try { this.src.disconnect() } catch { /* */ } this.src = null }
   }
 
+  /** Plays the song from the disk: pieces of 20 s are read, put one after the other without a gap and kept about a minute ahead. */
+  private async playBig(from?: number): Promise<void> {
+    const song = this.big
+    if (!song) return
+    const c = await this.ensure()
+    this.stopSource()
+    const token = this.bigToken
+    let at = from ?? this.offset
+    if (at >= song.duration - 0.05) at = 0
+    if (this.loopOn && this.loop && this.loop.end - this.loop.start > 0.05 && (at < this.loop.start || at >= this.loop.end)) at = this.loop.start
+    this.playing = true
+    this.emit()
+    let pos = at
+    let when = c.currentTime + 0.2
+    this.startedAt = when - at
+    const PIECE = 20
+    while (token === this.bigToken && this.playing) {
+      if (when - c.currentTime > 60) { await new Promise((r) => setTimeout(r, 500)); continue }
+      const lp = this.loopOn && this.loop && this.loop.end - this.loop.start > 0.05 ? this.loop : null
+      const end = lp ? lp.end : song.duration
+      const len = Math.min(PIECE, end - pos)
+      if (len <= 0.001) {
+        if (lp) { pos = lp.start; continue }
+        break
+      }
+      const buf = await song.read(pos, len)
+      if (token !== this.bigToken) return
+      const src = c.createBufferSource()
+      src.buffer = buf
+      this.connectSource(src)
+      const startAt = Math.max(when, c.currentTime)      // fell behind (slow disk): start now rather than in the past
+      src.start(startAt)
+      this.bigSrcs.push(src); this.bigSegs.push({ when: startAt, pos, len: buf.duration })
+      src.onended = () => { this.bigSrcs = this.bigSrcs.filter((x) => x !== src) }
+      when = startAt + buf.duration
+      pos += buf.duration
+      if (this.bigSegs.length > 6) this.bigSegs.shift()
+    }
+    // all pieces are scheduled: the end is reached when the last one has played
+    if (token === this.bigToken && !this.loopOn) {
+      const last = this.bigSrcs[this.bigSrcs.length - 1]
+      if (last) last.onended = () => { if (token === this.bigToken) { this.playing = false; this.offset = 0; this.bigSrcs = []; this.bigSegs = []; this.emit() } }
+    }
+  }
+
   async play(from?: number): Promise<void> {
+    if (this.big) return this.playBig(from)
     if (!this.buffer) return
     const c = await this.ensure()
     this.stopSource()
@@ -176,8 +252,8 @@ class MasterPlayer {
   }
 
   seek(t: number): void {
-    if (!this.buffer) return
-    const to = Math.max(0, Math.min(this.buffer.duration, t))
+    if (!this.buffer && !this.big) return
+    const to = Math.max(0, Math.min(this.duration, t))
     if (this.playing) void this.play(to)
     else { this.offset = to; this.emit() }
   }

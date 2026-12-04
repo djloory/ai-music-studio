@@ -163,6 +163,22 @@ export function registerFileHandlers(): void {
     writeFileSync(path, Buffer.from(bytes))
     return path
   })
+  // a song too big for memory is rendered piece by piece into one temp file (Mastering export), and removed afterwards
+  const masteringTmp = (path: string): string => {
+    const dir = join(app.getPath('userData'), 'mastering')
+    const p = join(dir, basename(path))
+    if (!p.startsWith(dir)) throw new Error('not a mastering temp file')
+    return p
+  }
+  ipcMain.handle('files:begin-temp', (_, header: Uint8Array, name: string) => {
+    const dir = join(app.getPath('userData'), 'mastering')
+    mkdirSync(dir, { recursive: true })
+    const path = join(dir, basename(name).replace(/[^\w.-]+/g, '_'))
+    writeFileSync(path, Buffer.from(header))
+    return path
+  })
+  ipcMain.handle('files:append-temp', (_, path: string, bytes: Uint8Array) => { appendFileSync(masteringTmp(path), Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)) })
+  ipcMain.handle('files:remove-temp', (_, path: string) => { try { unlinkSync(masteringTmp(path)) } catch { /* already gone */ } })
   ipcMain.handle('files:show-item', (_, path: string) => { shell.showItemInFolder(path) })
 
   // ── export ──────────────────────────────────────────────────────────────────

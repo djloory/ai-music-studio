@@ -50,3 +50,25 @@ export function convertPcm(bytes: Uint8Array, w: WavInfo, out: Float32Array[], a
   }
   return frames
 }
+
+/** Header of a 32-bit float stereo WAV of `frames` frames; RF64 when the data does not fit the 4 GB of a plain WAV (a 3.4 hour song is 4.7 GB). */
+export function wavFloatHeader(frames: number, rate: number): Uint8Array {
+  const dataBytes = frames * 8
+  const rf64 = dataBytes + 36 > 0xffffffff
+  const len = rf64 ? 80 : 44
+  const b = new Uint8Array(len), v = new DataView(b.buffer)
+  const str = (o: number, s: string): void => { for (let i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i) }
+  const u64 = (o: number, n: number): void => { v.setUint32(o, n % 0x100000000, true); v.setUint32(o + 4, Math.floor(n / 0x100000000), true) }
+  let o = 0
+  if (rf64) {
+    str(0, 'RF64'); v.setUint32(4, 0xffffffff, true); str(8, 'WAVE')
+    str(12, 'ds64'); v.setUint32(16, 28, true); u64(20, len - 8 + dataBytes); u64(28, dataBytes); u64(36, frames); v.setUint32(44, 0, true)
+    o = 48
+  } else {
+    str(0, 'RIFF'); v.setUint32(4, 36 + dataBytes, true); str(8, 'WAVE'); o = 12
+  }
+  str(o, 'fmt '); v.setUint32(o + 4, 16, true); v.setUint16(o + 8, 3, true); v.setUint16(o + 10, 2, true)
+  v.setUint32(o + 12, rate, true); v.setUint32(o + 16, rate * 8, true); v.setUint16(o + 20, 8, true); v.setUint16(o + 22, 32, true)
+  str(o + 24, 'data'); v.setUint32(o + 28, rf64 ? 0xffffffff : dataBytes, true)
+  return b
+}

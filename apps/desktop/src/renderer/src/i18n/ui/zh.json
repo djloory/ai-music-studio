@@ -1964,6 +1964,7 @@
  "This plugin has no automatable parameters.": "此插件没有可自动化的参数。",
  "This repo is gated: you have to accept its terms on huggingface.co. Downloading gated files is not supported yet.": "此仓库受限：你需要在 huggingface.co 上接受其条款。目前尚不支持下载受限文件。",
  "This song is not in the library, it cannot be renamed": "这首歌不在资料库中，无法重命名",
+ "This song is too long to hold in memory, so it plays and is measured from the disk. The waveform and the loudness values are of the whole song; the “after” values and the assistant look at 8 pieces spread over it. Cutting and editing are not available for such a song; the export masters the whole song piece by piece.": "这首歌太长，无法放入内存，因此直接从磁盘播放和测量。波形和响度数值针对整首歌；“处理后”数值和助手只分析分布在歌曲中的 8 段。这样的歌曲无法剪切和编辑；导出会分段对整首歌进行母带处理。",
  "This track is very quiet in the mix (more than 14 dB below the loudest).": "此轨道在混音中很轻（比最响的低 14 dB 以上）。",
  "This voice needs the vocoder \"{name}\" (turns the voice model into sound), downloaded once.": "此声音需要声码器“{name}”（将声音模型转换为声音），只需下载一次。",
  "Three instruments to try": "三种可尝试的乐器",

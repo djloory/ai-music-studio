@@ -595,36 +595,42 @@ export interface Analysis {
   clips: number[]          // seconds where the waveform reaches 0 dBFS (up to 400)
 }
 
-/** Measures a whole file the way the live meter does (same code), plus the loudness range. */
-export function analyze(channels: Float32Array[], sr: number): Analysis {
+/** Measures a song piece by piece (a 3 hour song never has to be in memory at once): push() the pieces in order, result() at the end. */
+export function createAnalyzer(sr: number): { push: (channels: Float32Array[], len: number) => void; result: () => Analysis } {
   const meter = new MeterCore({ sr, k: kWeighting(sr), tp: truePeakTaps() })
   const st: number[] = [], history: number[] = []
   let last: MeterReport | null = null, mMax = -Infinity, sMax = -Infinity, sq = 0, peak = 0, corr = 0, nCorr = 0
   const clips: number[] = []
-  const n = channels[0].length
-  const chunk = 4096
-  for (let o = 0; o < n; o += chunk) {
-    const len = Math.min(chunk, n - o)
-    const part = channels.slice(0, 2).map((c) => c.subarray(o, o + len))
-    for (const r of meter.process(part, len)) {
-      last = r
-      if (r.momentary > mMax) mMax = r.momentary
-      if (r.t >= 3) { st.push(r.shortTerm); if (r.shortTerm > sMax) sMax = r.shortTerm }
-      if (Math.round(r.t * 10) % 5 === 0) history.push(r.shortTerm)
-      if (r.rms > -60) { corr += r.correlation; nCorr++ }
+  const lastClip = [-1, -1]
+  let n = 0, nch = 1
+  const push = (channels: Float32Array[], len: number): void => {
+    nch = Math.min(2, channels.length)
+    const chunk = 4096
+    for (let o = 0; o < len; o += chunk) {
+      const l = Math.min(chunk, len - o)
+      const part = channels.slice(0, 2).map((c) => c.subarray(o, o + l))
+      for (const r of meter.process(part, l)) {
+        last = r
+        if (r.momentary > mMax) mMax = r.momentary
+        if (r.t >= 3) { st.push(r.shortTerm); if (r.shortTerm > sMax) sMax = r.shortTerm }
+        if (Math.round(r.t * 10) % 5 === 0) history.push(r.shortTerm)
+        if (r.rms > -60) { corr += r.correlation; nCorr++ }
+      }
     }
-  }
-  for (let c = 0; c < Math.min(2, channels.length); c++) {
-    const d = channels[c]
-    let lastClip = -1
-    for (let i = 0; i < n; i++) {
-      const a = Math.abs(d[i])
-      sq += d[i] * d[i]
-      if (a > peak) peak = a
-      if (a >= 0.99999 && i - lastClip > sr * 0.05 && clips.length < 400) { clips.push(i / sr); lastClip = i }
+    for (let c = 0; c < nch; c++) {
+      const d = channels[c]
+      let lc = lastClip[c]
+      for (let i = 0; i < len; i++) {
+        const a = Math.abs(d[i])
+        sq += d[i] * d[i]
+        if (a > peak) peak = a
+        if (a >= 0.99999 && n + i - lc > sr * 0.05 && clips.length < 400) { clips.push((n + i) / sr); lc = n + i }
+      }
+      lastClip[c] = lc
     }
+    n += len
   }
-  const nch = Math.min(2, channels.length)
+  const result = (): Analysis => {
   const db = (v: number): number => (v > 0 ? 20 * Math.log10(v) : -Infinity)
   const rms = db(Math.sqrt(sq / Math.max(1, n * nch)))
   // loudness range: short-term values above -70 LUFS and above (their energy mean - 20 LU), 10th to 95th percentile
@@ -654,6 +660,15 @@ export function analyze(channels: Float32Array[], sr: number): Analysis {
     history,
     clips,
   }
+  }
+  return { push, result }
+}
+
+/** Measures a whole file the way the live meter does (same code), plus the loudness range. */
+export function analyze(channels: Float32Array[], sr: number): Analysis {
+  const a = createAnalyzer(sr)
+  a.push(channels, channels[0].length)
+  return a.result()
 }
 
 // Fields the classes above set in their constructors (declared here so TypeScript knows them; no class fields,

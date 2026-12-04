@@ -1431,3 +1431,12 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Mastering: WAV von 3,4 Stunden (2,1 GB) öffnen: lädt mit Balken und zeigt die Wellenform; sonst Meldung mit dem Speicherbedarf (kein Absturz).
 - [ ] 1,26-GB-Datei wie in 1.0.42.
+
+## 112. Version 1.0.44: Mastering von beliebig langen Songs
+
+- [ ] WAV von 3,4 Stunden (2,1 GB) ins Mastering ziehen: Balken mit Prozent, danach Wellenform, Lautheitswerte, Hinweistext (kein Schneiden); App bleibt bedienbar.
+- [ ] Abspielen: startet, Position läuft, Sprung in der Wellenform und Loop funktionieren, Before/After wechselt.
+- [ ] Hineinzoomen: Wellenform wird nach kurzer Zeit fein.
+- [ ] Kette ändern (Lauter, Limiter): „Nachher"-Werte erscheinen nach einigen Sekunden.
+- [ ] Export (WAV 24 bit + MP3): Fortschritt „Rendering the master… N %", danach Dateien in voller Länge; Anfang, Mitte, Ende und Nahtstellen alle 5 Minuten anhören (keine Knackser, kein Pegelsprung).
+- [ ] Datei unter ca. 2 Stunden: wie bisher, mit Schneiden/Bearbeiten.

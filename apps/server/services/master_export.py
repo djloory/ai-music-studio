@@ -122,6 +122,44 @@ def write_one(data: np.ndarray, sr: int, out: dict, dest: Path, dither: bool) ->
             raise RuntimeError(f"ffmpeg failed: {(r.stderr or '')[-240:]}")
 
 
+# A source above this size (a DJ set: 3 hours of float stereo is 4.7 GB) is never loaded into memory: ffmpeg converts it
+# from the file, piece by piece, to every output format (resampling and dithering included).
+BIG_SOURCE_BYTES = 1_200_000_000
+
+
+def write_one_stream(source: str, out: dict, dest: Path, dither: bool) -> None:
+    ff = ffmpeg_exe()
+    if not ff:
+        raise RuntimeError("Songs this long are written with ffmpeg, which could not be found or installed.")
+    fmt = out["format"]
+    bits = int(out.get("bits") or 24)
+    rate = 48000 if fmt == "opus" else int(out.get("sampleRate") or 0)
+    kbps = int(out.get("kbps") or 320)
+    vbr = bool(out.get("vbr"))
+    if fmt == "wav":
+        codec = ["-c:a", {16: "pcm_s16le", 24: "pcm_s24le", 32: "pcm_f32le"}.get(bits, "pcm_s24le")]
+    elif fmt == "aiff":
+        codec = ["-c:a", {16: "pcm_s16be", 24: "pcm_s24be", 32: "pcm_s32be"}.get(bits, "pcm_s24be")]
+    elif fmt == "flac":
+        codec = ["-c:a", "flac"] + (["-sample_fmt", "s16"] if bits == 16 else ["-sample_fmt", "s32", "-bits_per_raw_sample", "24"])
+    elif fmt == "alac":
+        codec = ["-c:a", "alac", "-sample_fmt", "s16p" if bits == 16 else "s32p"]
+    elif fmt == "mp3":
+        codec = ["-c:a", "libmp3lame"] + (["-q:a", "0"] if vbr else ["-b:a", f"{kbps}k"])
+    elif fmt == "aac":
+        codec = ["-c:a", "aac", "-b:a", f"{min(kbps, 320)}k"]
+    elif fmt == "ogg":
+        codec = ["-c:a", "libvorbis"] + (["-q:a", "8"] if vbr else ["-b:a", f"{kbps}k"])
+    else:
+        codec = ["-c:a", "libopus", "-b:a", f"{min(kbps, 256)}k"]
+    # TPDF dither where the bit depth is reduced (16 bit is the audible case; at 24 bit it is far below hearing)
+    af = ["-af", "aresample=dither_method=triangular"] if dither and fmt in ("wav", "aiff", "flac", "alac") and bits == 16 else []
+    cmd = [ff, "-y", "-loglevel", "error", "-i", source, "-vn", *(["-ar", str(rate)] if rate else []), *af, *codec, str(dest)]
+    r = subprocess.run(cmd, capture_output=True, text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if r.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed: {(r.stderr or '')[-240:]}")
+
+
 def tag(path: Path, fmt: str, meta: dict, cover: str | None) -> None:
     """Title, artist, album, year, ISRC, comment and the cover picture, in each format's own way."""
     meta = {k: str(v).strip() for k, v in (meta or {}).items() if v is not None and str(v).strip()}
@@ -197,7 +235,8 @@ def export(source: str, folder: str, name: str, outputs: list[dict], dither: boo
            meta: dict | None = None, cover: str | None = None) -> list[dict]:
     """Writes every requested output; returns [{format, path}] or [{format, error}] per output."""
     import soundfile as sf
-    data, sr = sf.read(source, dtype="float32", always_2d=True)
+    big = os.path.getsize(source) > BIG_SOURCE_BYTES
+    data, sr = (None, 0) if big else sf.read(source, dtype="float32", always_2d=True)
     dest_dir = Path(folder)
     dest_dir.mkdir(parents=True, exist_ok=True)
     results = []
@@ -213,7 +252,10 @@ def export(source: str, folder: str, name: str, outputs: list[dict], dither: boo
             suffix = " " + (out.get("suffix") or (f"{fmt.upper()} {out.get('bits') or ''}".strip()))
         dest = unique(dest_dir / f"{safe_name(name)}{suffix}.{ext}")
         try:
-            write_one(data, sr, out, dest, dither)
+            if big:
+                write_one_stream(source, out, dest, dither)
+            else:
+                write_one(data, sr, out, dest, dither)
             try:
                 tag(dest, fmt, meta or {}, cover)
             except Exception as e:  # noqa: BLE001 - the audio is fine; say that the tags are missing

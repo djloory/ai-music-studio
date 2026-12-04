@@ -151,6 +151,9 @@ declare global {
         exists: (paths: string[]) => Promise<boolean[]>
         saveRecording: (bytes: Uint8Array) => Promise<string>
         saveTemp: (bytes: Uint8Array, name: string) => Promise<string>
+        beginTemp: (header: Uint8Array, name: string) => Promise<string>
+        appendTemp: (path: string, bytes: Uint8Array) => Promise<void>
+        removeTemp: (path: string) => Promise<void>
         showItem: (path: string) => Promise<void>
       }
       exporter: {
