@@ -1411,3 +1411,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Einstellungen → KI-Engines: nur „ACE-Step fast" ankreuzen, auf einem PC ohne Python-Umgebung (frische Installation oder Engines-Ordner leer): Installation läuft, danach zeigt Create den schnellen Engine als bereit, ohne ACE-Step v1 zu installieren.
 - [ ] Auf einem PC mit vorhandener Umgebung: „ACE-Step fast" allein installiert wie bisher ohne Python-Schritte.
+
+## 109. Version 1.0.41: Hardware-Anzeige
+
+- [ ] Create: Song erzeugen, im Fortschrittsfeld erscheinen vier Karten GPU, VRAM, CPU, RAM; Werte ändern sich alle 2 s, Balken färben sich grün/gelb/orange/rot.
+- [ ] Menü „Cloud Rendering": unter „Coming soon" steht „This computer right now" mit den vier Karten.
+- [ ] AMD- oder Intel-Karte: GPU und VRAM zeigen Werte (Windows-Zähler); sonst „–".
+- [ ] NVIDIA-Karte: Werte stimmen ungefähr mit dem Task-Manager überein.

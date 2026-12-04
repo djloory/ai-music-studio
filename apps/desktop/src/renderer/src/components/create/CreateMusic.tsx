@@ -2,6 +2,7 @@ import { sendToMastering } from '../../stores/mastering.store'
 import { sendToStemSplitter, sendToAudioToMidi } from '../../stores/stemHandoff'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { autoStructure, hasSections, SECTION_TAGS } from '../../lib/lyrics'
+import { HardwareRings } from '../common/HardwareRings'
 import { api, type EngineState, type Lora, type MusicEngineInfo, type MusicJob, type MusicResult, type Resources, type Usage } from '../../lib/api'
 import { apiKeyFor, useAIStore } from '../../stores/ai.store'
 import { useProjectStore } from '../../stores/project.store'
@@ -268,7 +269,7 @@ function ProgressPanel({ job }: { job: MusicJob }): React.ReactElement {
     : quiet > 60 ? tr('No news from the engine for a minute. It is still computing; very long songs on slow hardware pause between steps.')
     : tr('Rendering uses the whole computer, so other programs may feel slower meanwhile.')
   return (
-    <div title={note} style={{ display: 'grid', gridTemplateColumns: '30px minmax(150px, 220px) 1fr auto', alignItems: 'center', gap: 12, padding: '8px 12px', borderBottom: '1px solid var(--border-subtle)', background: 'color-mix(in srgb, var(--accent) 6%, transparent)' }}>
+    <div title={note} style={{ display: 'grid', gridTemplateColumns: '30px minmax(150px, 220px) 1fr auto auto', alignItems: 'center', gap: 12, padding: '8px 12px', borderBottom: '1px solid var(--border-subtle)', background: 'color-mix(in srgb, var(--accent) 6%, transparent)' }}>
       <span style={{ width: 28, height: 28, borderRadius: 14, border: '2px solid var(--accent)', borderTopColor: 'transparent', animation: 'ams-spin 0.9s linear infinite', display: 'inline-block' }} />
       <style>{'@keyframes ams-spin { to { transform: rotate(360deg) } }'}</style>
       <div style={{ minWidth: 0 }}>
@@ -289,10 +290,10 @@ function ProgressPanel({ job }: { job: MusicJob }): React.ReactElement {
         <div style={{ fontSize: 10.5, color: 'var(--text-muted)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <span>{known !== null ? `${Math.round(known * 100)} %` : tr('Working…')}{eta !== null ? ` · ${tr('about')} ${mmss(eta)} ${tr('left')}` : ''} · {tr('Running')} {mmss(elapsed)}</span>
           {job.device && <span>{job.device}</span>}
-          {usage && <span>CPU {Math.round(usage.cpu_percent)} % · {tr('RAM')} {usage.ram_used_gb}/{usage.ram_total_gb} GB</span>}
           {usage && usage.swap_percent > 30 && <span style={{ color: 'var(--orange)' }}>{tr('Memory is full: the PC is swapping to disk, expect it to crawl.')}</span>}
         </div>
       </div>
+      <HardwareRings compact />
       <button className="btn btn-ghost" style={{ fontSize: 11 }} title={tr("Watch downloads in Settings \u2192 Models")}
         onClick={() => { sessionStorage.setItem('ams-settings-tab', 'models'); useUIStore.getState().setActiveView('settings') }}>{tr('Downloads')}</button>
     </div>

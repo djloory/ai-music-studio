@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.41
+
+### New
+
+- **Live hardware display.** Four cards show what your computer is doing right now: graphics card (GPU), its memory (VRAM), processor (CPU) and memory (RAM), each with a load bar that goes from green through yellow and orange to red. They sit in the progress panel of *Create music* while a song is made, and on the *Cloud Rendering* page. NVIDIA cards are read through the driver, AMD and Intel cards through Windows; if the PC cannot tell, the value shows a dash.
+
 ## 1.0.40
 
 ### Fixed

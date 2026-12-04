@@ -62,3 +62,8 @@ Steps (locked at 8 with the Turbo model, which always renders with 8 steps), son
 - **Create** starts; one job at a time, in the background. The progress shows the phase, percent, time left and what is used (graphics card or processor). It stays visible in the bottom bar when you switch menus.
 - **✕ Cancel** stops within seconds; finished songs of the job are kept.
 - **Results** (newest on top, the first take at the bottom): play, rename (name field above the player), **Into project** (onto new tracks in the [[Studio]]), **Mastering** (opens it in [[Mastering]]), **Stem Splitter** (opens it in the [[Stem Splitter]], ready to split). Every song is cut to start exactly on beat 1.
+
+
+## Hardware display
+
+While a song is being made, the progress panel shows four small cards: GPU, VRAM, CPU and RAM with their current load. If the graphics card is at its limit (red), the song just needs time; if RAM is full the PC starts swapping and becomes slow. The same cards are on the *Cloud Rendering* page, see [[Coming Soon]].

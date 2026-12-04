@@ -55,6 +55,7 @@ export interface MusicEngineInfo {
 export interface Usage {
   cpu_percent: number; engine_cpu_percent: number; ram_percent: number; ram_used_gb: number; ram_total_gb: number
   engine_ram_gb: number; swap_percent: number
+  gpu_percent: number | null; vram_used_gb: number | null; vram_total_gb: number | null
 }
 export interface CapabilityReport {
   tier: string; label: string
