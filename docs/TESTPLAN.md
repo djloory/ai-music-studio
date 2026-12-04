@@ -1440,3 +1440,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Kette ändern (Lauter, Limiter): „Nachher"-Werte erscheinen nach einigen Sekunden.
 - [ ] Export (WAV 24 bit + MP3): Fortschritt „Rendering the master… N %", danach Dateien in voller Länge; Anfang, Mitte, Ende und Nahtstellen alle 5 Minuten anhören (keine Knackser, kein Pegelsprung).
 - [ ] Datei unter ca. 2 Stunden: wie bisher, mit Schneiden/Bearbeiten.
+
+## 113. Version 1.0.45: Engine-Hinweis in Create
+
+- [ ] Nur ACE-Step 1.5 installiert, Create auf „ACE-Step 1.5 turbo": kein Hinweis „ACE-Step is not installed", Status „Engine ready".
+- [ ] Engine ohne Installation wählen (z. B. ACE-Step fast ohne Install): Hinweis nennt diesen Engine und wo man ihn installiert.

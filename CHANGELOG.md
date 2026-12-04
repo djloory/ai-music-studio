@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.45
+
+### Fixed
+
+- **Create: "ACE-Step is not installed: results are silent placeholders" with ACE-Step 1.5 selected** (#170). The engine check behind that banner is about ACE-Step v1 only, but it was shown for every engine, so with ACE-Step 1.5 (or MusicGen) selected and installed the page still claimed nothing was installed. Every engine now shows its own state; if an engine is really missing, the banner says which one and where to install it.
+
 ## 1.0.44
 
 ### New
