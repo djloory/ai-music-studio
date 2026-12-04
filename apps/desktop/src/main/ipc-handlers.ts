@@ -277,6 +277,17 @@ export function registerIpcHandlers(serverManager: ServerManager): void {
     return fs.readFileSync(path)
   })
 
+  // big files (Mastering) are read in pieces, never as one buffer
+  ipcMain.handle('fs:size', async (_, path: string) => (await fs.promises.stat(path)).size)
+  ipcMain.handle('fs:read-range', async (_, path: string, start: number, length: number) => {
+    const h = await fs.promises.open(path, 'r')
+    try {
+      const buf = Buffer.alloc(length)
+      const { bytesRead } = await h.read(buf, 0, length, start)
+      return buf.subarray(0, bytesRead)
+    } finally { await h.close() }
+  })
+
   ipcMain.handle('shell:open-path', async (_, path: string) => {
     shell.openPath(path)
   })

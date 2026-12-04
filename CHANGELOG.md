@@ -3,6 +3,16 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.42
+
+### Fixed
+
+- **Mastering: very big files.** A 1.96 GB WAV failed with "Array buffer allocation failed", and a 1.26 GB one took minutes and then showed an empty page (or froze the app). WAV files from 64 MB up are now read in pieces with a **progress bar**; the song is no longer copied several times in memory; and for songs longer than 20 minutes the loudness and tone measurements use 8 pieces spread over the song instead of the whole file (listening, editing and export still use the whole song). Other formats show a moving bar while they are decoded.
+
+### New
+
+- **Settings → Hardware** now shows the live GPU / VRAM / CPU / RAM cards at the top.
+
 ## 1.0.41
 
 ### New

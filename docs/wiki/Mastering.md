@@ -12,6 +12,8 @@ plugin needed); what you hear while playing is exactly what is written to the fi
   **Studio:** **File → Send song to Mastering** (renders the mix and opens it here).
 - Open songs are tabs at the top (× closes one); **Recent…** lists the last 12.
 
+**Big files:** a WAV from 64 MB up (a DJ set, a long recording) is read in pieces with a progress bar and needs no 2 GB limit of its own, so files of 1 to 2 GB open. A song longer than 20 minutes is measured (loudness, tone, the *after* values) on 8 pieces of 2.5 minutes spread over the song, which keeps the page responsive; listening, editing and export still use the whole song. Other formats (MP3, FLAC…) are decoded in one step and show a moving bar.
+
 ## Listen and compare
 - **▶ Play / ❚❚ Pause** (or **Space** on this page), **⏮** back to the start.
 - **After / Before (A/B):** "Before" is the original, "After" the master. The whole page follows: the numbers, the
