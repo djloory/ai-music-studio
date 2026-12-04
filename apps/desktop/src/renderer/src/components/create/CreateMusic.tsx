@@ -2,7 +2,6 @@ import { sendToMastering } from '../../stores/mastering.store'
 import { sendToStemSplitter, sendToAudioToMidi } from '../../stores/stemHandoff'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { autoStructure, hasSections, SECTION_TAGS } from '../../lib/lyrics'
-import { HardwareRings } from '../common/HardwareRings'
 import { api, type EngineState, type Lora, type MusicEngineInfo, type MusicJob, type MusicResult, type Resources, type Usage } from '../../lib/api'
 import { apiKeyFor, useAIStore } from '../../stores/ai.store'
 import { useProjectStore } from '../../stores/project.store'
@@ -293,7 +292,6 @@ function ProgressPanel({ job }: { job: MusicJob }): React.ReactElement {
           {usage && usage.swap_percent > 30 && <span style={{ color: 'var(--orange)' }}>{tr('Memory is full: the PC is swapping to disk, expect it to crawl.')}</span>}
         </div>
       </div>
-      <HardwareRings compact />
       <button className="btn btn-ghost" style={{ fontSize: 11 }} title={tr("Watch downloads in Settings \u2192 Models")}
         onClick={() => { sessionStorage.setItem('ams-settings-tab', 'models'); useUIStore.getState().setActiveView('settings') }}>{tr('Downloads')}</button>
     </div>
