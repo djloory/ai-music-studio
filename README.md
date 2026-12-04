@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.50: calmer Create page
+### New in 1.0.51: Linux updates itself
 
-- **Create** no longer shows the hardware cards while a song is made; the load is in the small display at the bottom of the left menu.
+- The **Linux AppImage** now gets the in-app update (checked at start and once a day, or by hand in Settings), like the Windows version.
+- Since 1.0.50: **Create** no longer shows the hardware cards while a song is made; the load is in the small display at the bottom of the left menu.
 - Since 1.0.49: **Mastering**: the 7-filter equalizer has no knobs any more. Its seven filters are points on the curve: drag them for frequency and gain, mouse wheel for the width, click the line for a new point.
 - Since 1.0.48: **Mastering** measures a long WAV on several processor cores at once; a 2 hour song opens in well under a minute on a many-core processor.
 - Since 1.0.47: a small **hardware display** at the bottom of the left menu shows your graphics card and the live load of GPU, VRAM, RAM and CPU.

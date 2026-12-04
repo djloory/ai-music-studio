@@ -227,7 +227,7 @@ jobs:
 
   # ── Linux AppImage: attached to the same release as the Windows installer ─────────────────────
   # Runs after the Windows job: the release (with the changelog notes the owner's rule requires)
-  # exists by then, and this job only adds the two Linux files to it.
+  # exists by then, and this job only adds the Linux files (AppImage and latest-linux.yml for the updater) to it.
   build-linux:
     name: Linux AppImage
     needs: [decide, build-windows]
@@ -288,8 +288,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ format('v{0}', needs.decide.outputs.version) }}
+          # latest-linux.yml is what the in-app updater of the AppImage reads (like latest.yml on Windows)
           files: |
             dist/*.AppImage
+            dist/latest-linux.yml
           draft: false
           prerelease: false
           make_latest: true

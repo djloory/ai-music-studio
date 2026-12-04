@@ -1473,3 +1473,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 118. Version 1.0.50: Create ohne Hardware-Karten
 
 - [ ] Song erstellen: im Fortschrittsfeld keine GPU/VRAM/CPU/RAM-Karten mehr; die Anzeige links unten im Menü läuft weiter.
+
+## 119. Version 1.0.51: Linux-Updater
+
+- [ ] Release enthält `latest-linux.yml` neben der AppImage.
+- [ ] Linux, AppImage 1.0.50 oder neuer gestartet: Einstellungen → Nach Updates suchen findet die nächste Version, Herunterladen und Installieren startet die neue AppImage.
