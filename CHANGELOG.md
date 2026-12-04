@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.47
+
+### New
+
+- **Hardware display in the left menu** (wish from #264): at the bottom of the menu, above *Settings*, a small display shows the name of your graphics card and the live load of GPU, VRAM, RAM and CPU as thin bars (green to red). It replaces the cards on the *Cloud Rendering* page; the cards stay in the progress panel of *Create music* and in *Settings → Hardware*.
+
 ## 1.0.46
 
 ### Fixed

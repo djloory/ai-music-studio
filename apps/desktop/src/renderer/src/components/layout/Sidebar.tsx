@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useUIStore } from '../../stores/ui.store'
 import type { View } from '../../types'
 import { tr } from '../../i18n/tr'
+import { HardwareMini } from '../common/HardwareRings'
 
 interface NavItem {
   view: View
@@ -94,6 +95,7 @@ export function Sidebar(): React.ReactElement {
       )}
 
       {!bar && <div style={{ flex: 1 }} />}
+      {!bar && sidebarOpen && <HardwareMini />}
 
       {button('settings', '⚙', t('app.settings', { defaultValue: 'Settings' }), 18)}
     </nav>
