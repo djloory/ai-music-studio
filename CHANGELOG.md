@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.48
+
+### Fixed
+
+- **Mastering: opening a very long song is several times faster again.** The song is cut into stretches of about 90 seconds, and several worker threads measure them at the same time (up to 8, depending on your processor); the results are put together in order, so the values are the same as before. On a processor with many cores a 2 hour song is measured in well under a minute instead of minutes.
+
 ## 1.0.47
 
 ### New

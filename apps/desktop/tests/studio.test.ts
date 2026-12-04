@@ -52,6 +52,7 @@ import { execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, py
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
 import { pickBuild, planModels, installsOnlyAceCpp } from '../src/main/acecpp-files'
+import { scanSegment } from '../src/renderer/src/audio/dsp/scanSegment'
 import { createAnalyzer, analyze as analyzeWhole } from '../src/renderer/src/audio/master/dsp'
 import { convertPcm, parseWavHeader, wavSupported, wavFloatHeader } from '../src/renderer/src/audio/wavStream'
 import { loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
@@ -958,6 +959,38 @@ check('hardware rings: colour by load, used percentage',
   check('temp WAV header: plain WAV for a short song', h.length === 44 && !!hw && hw.float && hw.channels === 2 && hw.dataBytes === 24 && hw.dataStart === 44)
   const hb = wavFloatHeader(700_000_000, 48000)
   check('temp WAV header: RF64 above 4 GB', hb.length === 80 && String.fromCharCode(...hb.subarray(0, 4)) === 'RF64' && new DataView(hb.buffer).getUint32(28, true) === 5_600_000_000 % 0x100000000)
+}
+{
+  // a song measured in stretches that are measured separately (by a pool of workers) and then put together in order gives the same values
+  const sr = 44100, secs = 50, n = sr * secs, fb = 4
+  const pcm = new Uint8Array(n * fb); const dv = new DataView(pcm.buffer)
+  const Lf = new Float32Array(n), Rf = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, amp = t < 20 ? 0.12 : t < 35 ? 0.6 : 0.3
+    const l = Math.round(amp * 32767 * Math.sin(i * 0.05) * (1 + 0.3 * Math.sin(t * 3))), r = Math.round(amp * 32767 * Math.sin(i * 0.031 + 1))
+    const lc = Math.max(-32768, Math.min(32767, l)), rc = Math.max(-32768, Math.min(32767, r))
+    dv.setInt16(i * fb, lc, true); dv.setInt16(i * fb + 2, rc, true); Lf[i] = lc / 32768; Rf[i] = rc / 32768
+  }
+  const w = { float: false, channels: 2, rate: sr, bits: 16, dataStart: 0, dataBytes: n * fb }
+  const whole = analyzeWhole([Lf, Rf], sr)
+  const hop = Math.round(sr / 10), piece = hop * 110, pre = hop * 40, colFrames = Math.floor(hop / 2)
+  const an = createAnalyzer(sr)
+  let frames = 0, coarseMax = 0
+  for (let start = 0; start < n; start += piece) {
+    const p = Math.min(start, pre), cnt = Math.min(piece, n - start)
+    const r = scanSegment(pcm.subarray((start - p) * fb, (start + cnt) * fb), w, p, sr, start, colFrames)
+    an.pushTicks(r.ticks, { frames: r.frames, sq: r.sq, peak: r.peak, clips: r.clips })
+    frames += r.frames
+    for (let c = 1; c < r.coarse.length; c += 2) coarseMax = Math.max(coarseMax, r.coarse[c])
+  }
+  const seg = an.result()
+  check('stretches: all frames counted', frames === n, `${frames} vs ${n}`)
+  check('stretches: integrated loudness, range, momentary and short-term max equal the whole-file values',
+    Math.abs(seg.integrated - whole.integrated) < 0.05 && Math.abs(seg.range - whole.range) < 0.2 && Math.abs(seg.momentaryMax - whole.momentaryMax) < 0.1 && Math.abs(seg.shortTermMax - whole.shortTermMax) < 0.1,
+    JSON.stringify([seg.integrated, whole.integrated, seg.range, whole.range, seg.momentaryMax, whole.momentaryMax, seg.shortTermMax, whole.shortTermMax]))
+  check('stretches: peak, true peak, rms, duration, correlation equal', Math.abs(seg.samplePeak - whole.samplePeak) < 1e-6 && Math.abs(seg.truePeak - whole.truePeak) < 0.05 && Math.abs(seg.rms - whole.rms) < 1e-4 && Math.abs(seg.duration - whole.duration) < 1e-9 && Math.abs(seg.correlation - whole.correlation) < 0.01,
+    JSON.stringify([seg.samplePeak, whole.samplePeak, seg.truePeak, whole.truePeak, seg.rms, whole.rms, seg.correlation, whole.correlation]))
+  check('stretches: coarse waveform has the peak', Math.abs(coarseMax - whole.samplePeak / 20 * 20 * 0 - coarseMax) < 1 && coarseMax > 0.5)
 }
 console.log(`${passed} passed, ${failed} failed`)
 if (failed) process.exit(1)

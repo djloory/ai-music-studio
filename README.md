@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.47: hardware display in the menu
+### New in 1.0.48: long songs open much faster in Mastering
 
-- A small **hardware display** at the bottom of the left menu shows your graphics card and the live load of GPU, VRAM, RAM and CPU.
+- **Mastering** measures a long WAV on several processor cores at once; a 2 hour song opens in well under a minute on a many-core processor.
+- Since 1.0.47: a small **hardware display** at the bottom of the left menu shows your graphics card and the live load of GPU, VRAM, RAM and CPU.
 - Since 1.0.46: **Mastering** measures a long WAV several times faster (a 2 hour song: minutes became about one minute).
 - Since 1.0.45: Create no longer says "ACE-Step is not installed" when ACE-Step 1.5 is selected and installed.
 - Since 1.0.44: **Mastering** plays, measures and exports WAV files of any length (a 3 hour DJ set, files above 4 GB) straight from the disk with a progress bar, like Audacity or WaveLab.
