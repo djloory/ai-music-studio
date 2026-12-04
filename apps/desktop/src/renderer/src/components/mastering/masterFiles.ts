@@ -33,9 +33,11 @@ export async function decodeFile(path: string, onProgress?: (fraction: number) =
 async function decodeBigWav(path: string, w: ReturnType<typeof parseWavHeader> & object, onProgress?: (f: number) => void): Promise<AudioBuffer> {
   const frameBytes = (w.bits / 8) * w.channels
   const frames = Math.floor(w.dataBytes / frameBytes)
-  let out: Float32Array[]
-  try { out = [new Float32Array(frames), new Float32Array(frames)] }
-  catch { throw new Error(`this song is too long to open in one piece (${(frames / w.rate / 3600).toFixed(1)} hours); cut it into parts first`) }
+  // the AudioBuffer is filled directly: a separate array first and a copy after would need twice the memory
+  let buf: AudioBuffer
+  try { buf = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, frames), sampleRate: w.rate }) }
+  catch { throw new Error(`this song is too long for the memory of this computer (${(frames / w.rate / 3600).toFixed(1)} hours, about ${(frames * 8 / 1e9).toFixed(1)} GB needed); close other programs or cut it into parts`) }
+  const out = [buf.getChannelData(0), buf.getChannelData(1)]
   const piece = Math.floor(PIECE / frameBytes) * frameBytes
   let done = 0
   while (done < frames) {
@@ -46,8 +48,6 @@ async function decodeBigWav(path: string, w: ReturnType<typeof parseWavHeader> &
     done += n
     onProgress?.(done / frames)
   }
-  const buf = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, frames), sampleRate: w.rate })
-  buf.copyToChannel(out[0] as Float32Array<ArrayBuffer>, 0); buf.copyToChannel(out[1] as Float32Array<ArrayBuffer>, 1)
   return buf
 }
 
