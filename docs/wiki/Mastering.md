@@ -56,7 +56,7 @@ The controls are big backlit knobs with a scale and a glowing ring: drag up or d
 
 | Slot | What it does |
 |---|---|
-| **Equalizer (12 bands)** | twelve faders with a light ladder and a curve you shape with the mouse, drawn over the live spectrum; (the older **Equalizer (7 filters)**: low cut, low shelf, three bands, high shelf, high cut) |
+| **Equalizer (12 bands)** | twelve faders with a light ladder and a curve you shape with the mouse, drawn over the live spectrum; (the older **Equalizer (7 filters)**: low cut, low shelf, three bands, high shelf, high cut, all seven as coloured points on the curve: drag a point for frequency and gain, mouse wheel on a band for its width (Q), double-click to reset a point, click the line to take a free band to that frequency) |
 | **Compressor (glue)** | a hardware unit: threshold, ratio, knee, attack, release, make-up, the gain-reduction needle in the middle; starting points Glue / Punch / Gentle / Loud |
 | **Multiband compressor** | a hardware unit with three bands (own colour, threshold, ratio, attack, release, level, a light for the reduction), the needle for the biggest reduction, the two split frequencies as handles you drag |
 | **Stereo / mono bass** | width (0 % mono … 200 %), bass below a frequency in mono, balance |

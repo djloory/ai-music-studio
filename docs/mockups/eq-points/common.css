@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{margin:0;background:#1c1d21;color:#d6d8de;font:12px 'Segoe UI',system-ui,sans-serif;padding:22px;width:960px}
+h1{font-size:14px;margin:0 0 3px}.sub{color:#8a8e9a;font-size:11px;margin-bottom:14px}
+.panel{background:#26272c;border:1px solid #33353c;border-radius:10px;padding:12px}
+.head{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700;font-size:13px}
+.btn{background:#2f3036;border:1px solid #3c3e46;border-radius:6px;padding:3px 9px;font-size:11px;color:#c8cad2}
+.btn.on{border-color:#f5a623;color:#f5a623}
+svg text{font:10px 'Segoe UI',sans-serif;fill:#7b7f8b}
+.hint{color:#8a8e9a;font-size:11px;margin-top:8px}
+.chip{position:absolute;background:#111216;border:1px solid #f5a623;border-radius:6px;padding:3px 8px;font-size:11px;color:#f5d28a;white-space:nowrap}
+.tile{background:#2c2d33;border:1px solid #3a3c44;border-radius:8px;padding:6px 8px;min-width:112px}
+.tile.sel{border-color:#f5a623;background:#33291a}
+.tile b{font-size:11px}.tile div{font-size:11px;color:#aeb1bb}
+.field{display:flex;justify-content:space-between;align-items:center;background:#1a1b1f;border:1px solid #3a3c44;border-radius:6px;padding:5px 9px;margin-bottom:6px;font-size:12px}
+.field span:first-child{color:#8a8e9a}

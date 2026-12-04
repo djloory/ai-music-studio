@@ -1461,3 +1461,11 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Mastering: 2,7-GB-WAV öffnen: Balken läuft schneller als mit 1.0.46 (Zeit notieren). Werte (Integrated, True Peak, Spitze) wie vorher.
 - [ ] Während des Öffnens bleibt die App bedienbar (Prozessor-Last verteilt sich auf mehrere Kerne).
+
+## 117. Version 1.0.49: EQ-Punkte auf der Kurve
+
+- [ ] Mastering: „+ Add…" → Equalizer (7 filters): Kurve mit 7 farbigen Punkten, keine Drehregler mehr.
+- [ ] Punkt ziehen ändert Frequenz und Gain, die Kurve folgt, der Klang ändert sich beim Abspielen. Ein Feld neben dem Punkt zeigt die Werte.
+- [ ] Mausrad auf einem Glocken-Punkt ändert die Breite (Q). Doppelklick auf einen Punkt setzt ihn zurück.
+- [ ] Klick auf die Linie holt ein freies Band dorthin (Geisterpunkt zeigt die Stelle). Low-/High-Cut ganz an den Rand ziehen schaltet sie aus (Punkt hohl).
+- [ ] „Before"-Ansicht: Punkte lassen sich nicht ziehen.

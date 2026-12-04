@@ -369,6 +369,7 @@
  "Click or drag to jump": "Haz clic o arrastra para saltar",
  "Click or drag: move the playhead (Alt: off the grid). Right-click: change the time signature from this bar on": "Clic o arrastrar: mover el cabezal (Alt: fuera de la cuadrícula). Clic derecho: cambiar el compás a partir de este",
  "Click or drag: move the playhead (Alt: off the grid). Right-click: change the time signature from this bar on. The small grey numbers are the time (minutes:seconds)": "Clic o arrastrar: mover el cabezal (Alt: fuera de la cuadrícula). Clic derecho: cambiar el compás a partir de este. Los números grises pequeños son el tiempo (minutos:segundos)",
+ "Click the line for a new point · drag a point: frequency and gain · mouse wheel on a point: width · double-click: reset": "Clic en la línea: nuevo punto · arrastrar un punto: frecuencia y ganancia · rueda del ratón sobre un punto: anchura · doble clic: restablecer",
  "Click to jump (the waveform could not be drawn)": "Clic para saltar (no se pudo dibujar la forma de onda)",
  "Click to play from here": "Clic para reproducir desde aquí",
  "Click to rename this song": "Clic para renombrar esta canción",

@@ -134,32 +134,10 @@ function SlotBody({ slot, set }: { slot: Slot; set: (s: Slot) => void }): React.
   const view = React.useContext(RackView)
   if (slot.type === 'eq') {
     const p = slot.p
-    const u = (k: keyof typeof p, v: number): void => set({ ...slot, p: { ...p, [k]: v } })
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <EqCurve p={view === 'before' ? d : p} />
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(176px, auto))', columnGap: 14, rowGap: 8 }}>
-          {/* each filter's controls stay together */}
-          <div style={grp}>
-            <Knob name={tr('Low cut')} off={!p.lowCut} refv={d.lowCut || 10} value={p.lowCut || 10} min={10} max={300} step={1} unit="Hz" log onChange={(v) => u('lowCut', v <= 10 ? 0 : v)} title={tr('High-pass: removes rumble below this frequency (all the way left: off)')} />
-            <Knob name={tr('High cut')} off={!p.highCut} refv={d.highCut || 22000} value={p.highCut || 22000} min={5000} max={22000} step={1} unit="Hz" log onChange={(v) => u('highCut', v >= 21900 ? 0 : v)} title={tr('Low-pass (all the way right: off)')} />
-          </div>
-          <div style={grp}>
-            <Knob name={tr('Low shelf')} refv={d.lowF} value={p.lowF} min={30} max={500} step={1} unit="Hz" log onChange={(v) => u('lowF', v)} />
-            <Knob name={tr('  gain')} refv={d.lowG} value={p.lowG} min={-12} max={12} step={0.5} unit="dB" onChange={(v) => u('lowG', v)} />
-          </div>
-          {([1, 2, 3] as const).map((n) => (
-            <div key={n} style={grp}>
-              <Knob name={trf('Band {n}', { n })} refv={d[`p${n}F`]} value={p[`p${n}F`]} min={40} max={16000} step={1} unit="Hz" log onChange={(v) => u(`p${n}F`, v)} />
-              <Knob name={tr('  gain')} refv={d[`p${n}G`]} value={p[`p${n}G`]} min={-12} max={12} step={0.5} unit="dB" onChange={(v) => u(`p${n}G`, v)} />
-              <Knob name={tr('  width (Q)')} refv={d[`p${n}Q`]} value={p[`p${n}Q`]} min={0.3} max={8} step={0.1} onChange={(v) => u(`p${n}Q`, v)} />
-            </div>
-          ))}
-          <div style={grp}>
-            <Knob name={tr('High shelf')} refv={d.highF} value={p.highF} min={2000} max={18000} step={1} unit="Hz" log onChange={(v) => u('highF', v)} />
-            <Knob name={tr('  gain')} refv={d.highG} value={p.highG} min={-12} max={12} step={0.5} unit="dB" onChange={(v) => u('highG', v)} />
-          </div>
-        </div>
+        <EqCurve p={view === 'before' ? d : p} disabled={view === 'before'} onChange={(n) => set({ ...slot, p: n })} />
+        <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>{tr('Click the line for a new point · drag a point: frequency and gain · mouse wheel on a point: width · double-click: reset')}</div>
       </div>
     )
   }

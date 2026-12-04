@@ -370,6 +370,7 @@
  "Click or drag to jump": "Нажмите или перетащите для перехода",
  "Click or drag: move the playhead (Alt: off the grid). Right-click: change the time signature from this bar on": "Щелчок или перетаскивание: переместить курсор (Alt: без сетки). Правый щелчок: изменить размер такта с этого такта",
  "Click or drag: move the playhead (Alt: off the grid). Right-click: change the time signature from this bar on. The small grey numbers are the time (minutes:seconds)": "Щелчок или перетаскивание: переместить курсор (Alt: без сетки). Правый щелчок: изменить размер такта с этого такта. Маленькие серые цифры — время (минуты:секунды)",
+ "Click the line for a new point · drag a point: frequency and gain · mouse wheel on a point: width · double-click: reset": "Щелчок по линии: новая точка · перетащите точку: частота и усиление · колесо мыши на точке: ширина · двойной щелчок: сброс",
  "Click to jump (the waveform could not be drawn)": "Нажмите для перехода (форму волны не удалось нарисовать)",
  "Click to play from here": "Щёлкните, чтобы играть отсюда",
  "Click to rename this song": "Нажмите, чтобы переименовать эту песню",
