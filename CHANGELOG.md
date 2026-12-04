@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.49
+
+### New
+
+- **Mastering: the 7-filter equalizer is now played directly on its curve.** The seven filters (low cut, low shelf, three bells, high shelf, high cut) are coloured points on the curve, drawn over the live spectrum; the rotary knobs are gone. Drag a point for frequency and gain, turn the mouse wheel on a bell for its width (Q), double-click a point to reset it, and click the line to take a free bell to that frequency (a ghost point shows where it would land). A small readout next to the point shows its exact values.
+
 ## 1.0.48
 
 ### Fixed

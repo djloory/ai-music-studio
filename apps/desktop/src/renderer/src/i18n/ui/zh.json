@@ -369,6 +369,7 @@
  "Click or drag to jump": "点击或拖动以跳转",
  "Click or drag: move the playhead (Alt: off the grid). Right-click: change the time signature from this bar on": "点击或拖动：移动播放头（Alt：不吸附网格）。右键：从这一小节起更改拍号",
  "Click or drag: move the playhead (Alt: off the grid). Right-click: change the time signature from this bar on. The small grey numbers are the time (minutes:seconds)": "点击或拖动：移动播放头（Alt：不吸附网格）。右键：从这一小节起更改拍号。小的灰色数字是时间（分:秒）",
+ "Click the line for a new point · drag a point: frequency and gain · mouse wheel on a point: width · double-click: reset": "点击曲线添加新点 · 拖动点：频率和增益 · 在点上滚动滚轮：宽度 · 双击：重置",
  "Click to jump (the waveform could not be drawn)": "点击跳转（无法绘制波形）",
  "Click to play from here": "点击从这里播放",
  "Click to rename this song": "点击重命名这首歌",
