@@ -19,6 +19,7 @@ import { Mixer } from './components/mixer/Mixer'
 import { VocalEditor } from './components/vocal-editor/VocalEditor'
 import { AIChat } from './components/ai-chat/AIChat'
 import { ComingSoon } from './components/common/ComingSoon'
+import { HardwareRings } from './components/common/HardwareRings'
 import { StemSplitter } from './components/stem-splitter/StemSplitter'
 import { AudioToMidi } from './components/audio-to-midi/AudioToMidi'
 import { VideoComposer } from './components/video-composer/VideoComposer'
@@ -193,7 +194,10 @@ export default function App(): React.ReactElement {
       case 'mastering':     return <Mastering />
       case 'karaoke':       return <ComingSoon name={tr('Karaoke Export')} icon="🎙" />
       case 'cloud':         return <ComingSoon name={tr('Cloud Rendering (Pro)')} icon="☁"
-        text={tr('Render on fast NVIDIA graphics cards in the cloud: a song in a few minutes, also on a PC without a strong graphics card. An optional paid extra; everything you have now stays free and runs on your own PC.')} />
+        text={tr('Render on fast NVIDIA graphics cards in the cloud: a song in a few minutes, also on a PC without a strong graphics card. An optional paid extra; everything you have now stays free and runs on your own PC.')}>
+          <div style={{ marginTop: 18, fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)' }}>{tr('This computer right now')}</div>
+          <HardwareRings />
+        </ComingSoon>
       case 'settings':      return <Settings />
       default:              return null
     }

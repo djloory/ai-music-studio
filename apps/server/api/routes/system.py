@@ -29,7 +29,15 @@ async def usage():
         psutil.cpu_percent(None)
         await asyncio.sleep(0.2)
     vm = psutil.virtual_memory()
+    from services import gpu_usage
+    gpu = gpu_usage.sample() or {}
+    total = gpu.get("vram_total_gb")
+    if total is None:
+        total = gpu_usage.total_vram_hint()
     return {
+        "gpu_percent": gpu.get("gpu_percent"),
+        "vram_used_gb": gpu.get("vram_used_gb"),
+        "vram_total_gb": total,
         "cpu_percent": psutil.cpu_percent(None),
         "engine_cpu_percent": round(_proc.cpu_percent(None) / (psutil.cpu_count() or 1), 1),
         "ram_percent": vm.percent,

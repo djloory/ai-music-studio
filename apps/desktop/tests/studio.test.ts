@@ -52,6 +52,7 @@ import { execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, py
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
 import { pickBuild, planModels, installsOnlyAceCpp } from '../src/main/acecpp-files'
+import { loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
@@ -898,6 +899,9 @@ check('plugins: null and nameless entries are left out', cleanPlugins([null, { i
     planModels(repo.filter((f) => !/^vae/.test(f))).missing.includes('VAE'))
 check('fast engine alone: Python-free path only when the Python environment exists',
   installsOnlyAceCpp(['acecpp'], true) && !installsOnlyAceCpp(['acecpp'], false) && !installsOnlyAceCpp(['acecpp', 'torch'], true) && !installsOnlyAceCpp([], true))
+check('hardware rings: colour by load, used percentage',
+  loadColor(10) === 'var(--green)' && loadColor(70) === 'var(--yellow)' && loadColor(85) === 'var(--orange)' && loadColor(97) === 'var(--red)' && loadColor(NaN) === 'var(--text-muted)' &&
+  usedPercent(1.9, 4) === 47.5 && usedPercent(5, 4) === 100 && usedPercent(null, 4) === null && usedPercent(1, 0) === null && usedPercent(1, null) === null)
   const rel = (tag: string, at: string, name = 'acestep-windows-x64.zip') => ({ tag_name: tag, published_at: at, assets: [{ name, browser_download_url: 'u-' + tag, size: 5 }] })
   const b = pickBuild([rel('v1.0.19', '2026-12-01T10:00:00Z'), rel('acestep-cpp-aaaa1111', '2026-12-01T05:00:00Z'), rel('acestep-cpp-bbbb2222', '2026-12-01T07:00:00Z')])
   check('fast ACE-Step: the newest acestep-cpp release is the build, app releases are ignored', b?.tag === 'acestep-cpp-bbbb2222' && b.asset.browser_download_url === 'u-acestep-cpp-bbbb2222')
