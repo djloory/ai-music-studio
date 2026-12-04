@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.44
+
+### New
+
+- **Mastering: songs of any length, like Audacity or WaveLab.** A WAV that is too big for the memory (about 2 hours 10 minutes and more at 48 kHz, for example a 3.4 hour DJ set) is no longer loaded into the memory at all. It stays on the disk: opening reads it once with a progress bar (the waveform and the loudness of the whole song are measured in that pass), playing streams it piece by piece through the chain, the waveform loads a finer picture when you zoom in, and the **export** masters the song 5 minutes at a time and writes the chosen formats with ffmpeg from the file (also files above 4 GB). Memory use stays small however long the song is. For such songs the "after" values and the assistant look at 8 pieces of one minute spread over the song, and cutting / editing is not available (the whole song is still exported).
+- Songs below that size work as before, with all edit functions.
+
 ## 1.0.43
 
 ### Fixed

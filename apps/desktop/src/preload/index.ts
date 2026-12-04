@@ -131,6 +131,9 @@ const api = {
     exists: (paths: string[]) => ipcRenderer.invoke('files:exists', paths),
     saveRecording: (bytes: Uint8Array) => ipcRenderer.invoke('files:save-recording', bytes),
     saveTemp: (bytes: Uint8Array, name: string) => ipcRenderer.invoke('files:save-temp', bytes, name),
+    beginTemp: (header: Uint8Array, name: string) => ipcRenderer.invoke('files:begin-temp', header, name),
+    appendTemp: (path: string, bytes: Uint8Array) => ipcRenderer.invoke('files:append-temp', path, bytes),
+    removeTemp: (path: string) => ipcRenderer.invoke('files:remove-temp', path),
     showItem: (path: string) => ipcRenderer.invoke('files:show-item', path)
   },
   exporter: {

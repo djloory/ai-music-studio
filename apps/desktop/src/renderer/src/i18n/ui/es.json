@@ -1964,6 +1964,7 @@
  "This plugin has no automatable parameters.": "Este plugin no tiene parámetros automatizables.",
  "This repo is gated: you have to accept its terms on huggingface.co. Downloading gated files is not supported yet.": "Este repositorio es restringido: tienes que aceptar sus condiciones en huggingface.co. Aún no se admite descargar archivos restringidos.",
  "This song is not in the library, it cannot be renamed": "Esta canción no está en la biblioteca, no se puede renombrar",
+ "This song is too long to hold in memory, so it plays and is measured from the disk. The waveform and the loudness values are of the whole song; the “after” values and the assistant look at 8 pieces spread over it. Cutting and editing are not available for such a song; the export masters the whole song piece by piece.": "Esta canción es demasiado larga para la memoria, así que se reproduce y se mide desde el disco. La forma de onda y los valores de volumen son de toda la canción; los valores «después» y el asistente miran 8 fragmentos repartidos por ella. No se puede cortar ni editar una canción así; la exportación masteriza toda la canción por partes.",
  "This track is very quiet in the mix (more than 14 dB below the loudest).": "Esta pista es muy suave en la mezcla (más de 14 dB bajo la más fuerte).",
  "This voice needs the vocoder \"{name}\" (turns the voice model into sound), downloaded once.": "Esta voz necesita el vocoder «{name}» (convierte el modelo de voz en sonido), se descarga una vez.",
  "Three instruments to try": "Tres instrumentos para probar",

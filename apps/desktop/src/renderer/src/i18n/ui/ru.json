@@ -1980,6 +1980,7 @@
  "This plugin has no automatable parameters.": "У этого плагина нет автоматизируемых параметров.",
  "This repo is gated: you have to accept its terms on huggingface.co. Downloading gated files is not supported yet.": "Этот репозиторий закрыт: нужно принять его условия на huggingface.co. Скачивание закрытых файлов пока не поддерживается.",
  "This song is not in the library, it cannot be renamed": "Этой песни нет в библиотеке, её нельзя переименовать",
+ "This song is too long to hold in memory, so it plays and is measured from the disk. The waveform and the loudness values are of the whole song; the “after” values and the assistant look at 8 pieces spread over it. Cutting and editing are not available for such a song; the export masters the whole song piece by piece.": "Этот трек слишком длинный для памяти, поэтому он воспроизводится и измеряется с диска. Волновая форма и значения громкости относятся ко всему треку; значения «после» и помощник смотрят на 8 фрагментов, распределённых по треку. Резать и редактировать такой трек нельзя; экспорт мастерит весь трек по частям.",
  "This track is very quiet in the mix (more than 14 dB below the loudest).": "Эта дорожка в миксе очень тихая (более чем на 14 дБ ниже самой громкой).",
  "This voice needs the vocoder \"{name}\" (turns the voice model into sound), downloaded once.": "Этому голосу нужен вокодер «{name}» (превращает модель голоса в звук), загружается один раз.",
  "Three instruments to try": "Три инструмента на пробу",
