@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.39: genre chips, planning switch
+### New in 1.0.40: fast ACE-Step installs on its own
 
-- **Create:** the genre chips always include techno, rock, pop, edm, soul, jazz, metal, country and latin; for fast ACE-Step the planning step can be switched off (Let the model think) and the Steps slider works (8 to 50, default 8).
+- **Fast ACE-Step** can be installed alone (Settings → AI Engines): the installer now sets up the backend's Python environment itself, so the engine shows as installed in Create without installing ACE-Step v1 first.
+- Since 1.0.39: the genre chips always include techno, rock, pop, edm, soul, jazz, metal, country and latin; the planning step can be switched off (Let the model think) and the Steps slider works (8 to 50, default 8) for fast ACE-Step.
 - **Fast ACE-Step** (since 1.0.37) makes a song instrumental by itself when the style says "no vocals" or names techno, trance, ambient and similar genres and no lyrics are written (before, the planning step invented babbling vocals).
 - **Create** (since 1.0.36): genre chips for rock, pop, edm, soul, jazz, metal, country and latin; fast ACE-Step adds the typical features of each and makes techno darker and harder.
 - **Fast ACE-Step** (since 1.0.35) plans the song on the processor on cards without fast 16-bit maths (no more babble), switches flash attention off by itself on graphics cards that calculate it wrongly (older Radeons), and asks for a prominent bassline in techno, acid and other dance styles; it needs no setting.

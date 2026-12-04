@@ -51,7 +51,7 @@ import { mmss, stopAction } from '../src/renderer/src/audio/transport'
 import { execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from '../src/main/platform'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
-import { pickBuild, planModels } from '../src/main/acecpp-files'
+import { pickBuild, planModels, installsOnlyAceCpp } from '../src/main/acecpp-files'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
@@ -896,6 +896,8 @@ check('plugins: null and nameless entries are left out', cleanPlugins([null, { i
   check('fast ACE-Step: a missing XL file is a note, a missing VAE stops the install',
     planModels(repo.filter((f) => !/xl-turbo/.test(f))).missing.length === 0 && planModels(repo.filter((f) => !/xl-turbo/.test(f))).notes.length === 1 &&
     planModels(repo.filter((f) => !/^vae/.test(f))).missing.includes('VAE'))
+check('fast engine alone: Python-free path only when the Python environment exists',
+  installsOnlyAceCpp(['acecpp'], true) && !installsOnlyAceCpp(['acecpp'], false) && !installsOnlyAceCpp(['acecpp', 'torch'], true) && !installsOnlyAceCpp([], true))
   const rel = (tag: string, at: string, name = 'acestep-windows-x64.zip') => ({ tag_name: tag, published_at: at, assets: [{ name, browser_download_url: 'u-' + tag, size: 5 }] })
   const b = pickBuild([rel('v1.0.19', '2026-12-01T10:00:00Z'), rel('acestep-cpp-aaaa1111', '2026-12-01T05:00:00Z'), rel('acestep-cpp-bbbb2222', '2026-12-01T07:00:00Z')])
   check('fast ACE-Step: the newest acestep-cpp release is the build, app releases are ignored', b?.tag === 'acestep-cpp-bbbb2222' && b.asset.browser_download_url === 'u-acestep-cpp-bbbb2222')

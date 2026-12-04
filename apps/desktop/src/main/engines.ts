@@ -7,6 +7,7 @@ import { app } from 'electron'
 import { is } from '@electron-toolkit/utils'
 import { enginesDirSetting, enginesRoot, modelsDir } from './settings'
 import { hasAceCpp, installAceCpp } from './acecpp'
+import { installsOnlyAceCpp } from './acecpp-files'
 import { lowSpaceMessage, torchSpaceNeededGb } from './diskSpace'
 import { isAiInstrumentsPython, isWindows, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from './platform'
 
@@ -899,8 +900,10 @@ export async function installGroups(
   pkgCache = null
   // no Python 3.10 to 3.12 on the PC: the app sets up its own Python 3.11 first (nothing to do by hand)
   // (ACE-Step 1.5 needs 3.11 or 3.12: a PC that only has a 3.10 gets the app's own 3.11 too)
-  // the fast ACE-Step engine (acestep.cpp) is a program with model files: no Python needed
-  if (groups.length && groups.every((g) => g === 'acecpp')) {
+  // the fast ACE-Step engine (acestep.cpp) is a program with model files: no Python needed for the engine itself, but
+  // the AI backend is a Python program: without its environment Create shows every engine as not installed. So this
+  // short path is only for a PC that has the environment; otherwise the normal path below sets it up first.
+  if (installsOnlyAceCpp(groups, hasVenv())) {
     log('=== acecpp (ACE-Step fast: AMD / Intel / NVIDIA graphics cards) ===')
     const r = await installAceCpp(log)
     if (!r.ok) log(r.error ?? 'failed')
