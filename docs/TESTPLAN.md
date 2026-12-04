@@ -1450,3 +1450,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Mastering: 2,7-GB-WAV öffnen: Balken läuft gleichmäßig, in etwa 2 bis 4 Minuten fertig (vorher 12+). Lautheitswerte plausibel.
 - [ ] Normaler 3-Minuten-Song: Werte (Integrated, True Peak) wie vorher.
+
+## 115. Version 1.0.47: Hardware-Anzeige im Menü
+
+- [ ] Linkes Menü unten über „Einstellungen": Name der Grafikkarte, darunter GPU, VRAM, RAM, CPU mit dünnen Balken (grün bis rot), Werte ändern sich alle 2 s.
+- [ ] Menü eingeklappt (»): die Anzeige ist ausgeblendet.
+- [ ] Cloud-Rendering-Seite: nur „Coming soon", keine Karten mehr.

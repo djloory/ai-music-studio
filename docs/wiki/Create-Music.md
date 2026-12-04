@@ -66,4 +66,4 @@ Steps (locked at 8 with the Turbo model, which always renders with 8 steps), son
 
 ## Hardware display
 
-While a song is being made, the progress panel shows four small cards: GPU, VRAM, CPU and RAM with their current load. If the graphics card is at its limit (red), the song just needs time; if RAM is full the PC starts swapping and becomes slow. The same cards are on the *Cloud Rendering* page, see [[Coming Soon]].
+While a song is being made, the progress panel shows four small cards: GPU, VRAM, CPU and RAM with their current load. If the graphics card is at its limit (red), the song just needs time; if RAM is full the PC starts swapping and becomes slow. A smaller version is at the bottom of the left menu (above *Settings*), always visible.

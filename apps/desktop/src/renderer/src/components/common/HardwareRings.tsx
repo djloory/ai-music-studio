@@ -40,3 +40,49 @@ export function HardwareRings({ compact = false }: { compact?: boolean }): React
     </div>
   )
 }
+
+// The small display at the bottom of the left menu (above Settings): graphics card name, then GPU, VRAM, RAM and CPU as a thin bar each.
+function Row({ label, value, percent }: { label: string; value: string; percent: number | null }): React.ReactElement {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 9.5, lineHeight: 1.2 }}>
+        <span style={{ color: 'var(--text-muted)' }}>{label}</span>
+        <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{value}</span>
+      </div>
+      <div style={{ height: 3, borderRadius: 2, background: 'var(--bg-elevated)', overflow: 'hidden' }}>
+        {percent !== null && <div style={{ width: `${percent}%`, height: '100%', background: loadColor(percent), transition: 'width 0.6s ease, background 0.6s ease' }} />}
+      </div>
+    </div>
+  )
+}
+
+export function HardwareMini(): React.ReactElement {
+  const [u, setU] = useState<Usage | null>(null)
+  const [gpuName, setGpuName] = useState('')
+  useEffect(() => {
+    let alive = true
+    const tick = (): void => { api.system.usage().then((x) => { if (alive) setU(x) }).catch(() => { /* backend busy */ }) }
+    tick()
+    const id = window.setInterval(tick, 2000)
+    api.system.capabilities(false).then((c) => {
+      const g = c.machine.gpus[0]
+      if (alive && g) setGpuName(g.name.replace(/\s*\(R\)|\s*\(TM\)/gi, ''))
+    }).catch(() => { /* no report yet */ })
+    return () => { alive = false; window.clearInterval(id) }
+  }, [])
+  const gpu = u?.gpu_percent ?? null
+  const vram = usedPercent(u?.vram_used_gb, u?.vram_total_gb)
+  const gb = (v: number | null | undefined): string => (v === null || v === undefined ? '–' : v.toFixed(1))
+  return (
+    <div title={tr('This computer right now')} style={{ margin: '6px 4px 8px', padding: '8px 10px', border: '1px solid var(--border-subtle)', borderRadius: 8, background: 'var(--bg-tertiary)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 9.5, color: 'var(--text-secondary)' }}>
+        <span style={{ width: 6, height: 6, borderRadius: '50%', background: u ? 'var(--green)' : 'var(--text-muted)', flexShrink: 0 }} />
+        <span className="truncate">{gpuName || tr('This computer right now')}</span>
+      </div>
+      <Row label={tr('GPU')} value={gpu === null ? '–' : `${Math.round(gpu)}%`} percent={gpu} />
+      <Row label={tr('VRAM')} value={u?.vram_used_gb == null ? '–' : `${gb(u.vram_used_gb)} GB / ${gb(u.vram_total_gb)} GB`} percent={vram} />
+      <Row label={tr('RAM')} value={u ? `${u.ram_used_gb} GB / ${u.ram_total_gb} GB` : '–'} percent={u ? u.ram_percent : null} />
+      <Row label={tr('CPU')} value={u ? `${Math.round(u.cpu_percent)}%` : '–'} percent={u ? u.cpu_percent : null} />
+    </div>
+  )
+}
