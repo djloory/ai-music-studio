@@ -72,8 +72,10 @@ export interface MeterReport {
 
 /** Measures loudness, peaks, RMS and stereo correlation of a stream; reports every 100 ms. */
 export class MeterCore {
-  constructor(opts: { sr: number; k: number[][]; tp: number[][]; lazyIntegrated?: number }) {
+  constructor(opts: { sr: number; k: number[][]; tp: number[][]; lazyIntegrated?: number; raw?: boolean }) {
     this.sr = opts.sr
+    this.raw = !!opts.raw                           // raw: tick() only records the sums of each 100 ms (see scanSegment); the gating happens elsewhere
+    this.rawTicks = []
     this.lazy = opts.lazyIntegrated ?? 1             // integrated loudness is recomputed every n-th report (see integratedLufs)
     this.k = opts.k
     this.tp = opts.tp
@@ -156,11 +158,18 @@ export class MeterCore {
 
   tick(): MeterReport {
     const n = this.n
-    this.sub.push(this.acc / n); this.rmsSub.push(this.sq / n)
-    this.llSub.push(this.ll); this.rrSub.push(this.rr); this.lrSub.push(this.lr)
+    const sub = this.acc / n, rms = this.sq / n, l0 = this.ll, r0 = this.rr, x0 = this.lr
+    this.acc = 0; this.sq = 0; this.ll = 0; this.rr = 0; this.lr = 0; this.n = 0
+    if (this.raw) { this.rawTicks.push(sub, rms, l0, r0, x0, this.tpk); this.pk = 0; this.tpk = 0; return null as unknown as MeterReport }
+    return this.commit(sub, rms, l0, r0, x0)
+  }
+
+  /** One finished 100 ms: K-weighted power, mean square, and the sums for the correlation; does the gating and builds the report. */
+  commit(sub: number, rms: number, l0: number, r0: number, x0: number): MeterReport {
+    this.sub.push(sub); this.rmsSub.push(rms)
+    this.llSub.push(l0); this.rrSub.push(r0); this.lrSub.push(x0)
     if (this.sub.length > 30) this.sub.shift()
     if (this.rmsSub.length > 3) { this.rmsSub.shift(); this.llSub.shift(); this.rrSub.shift(); this.lrSub.shift() }
-    this.acc = 0; this.sq = 0; this.ll = 0; this.rr = 0; this.lr = 0; this.n = 0
     this.ticks++
     const mean = (a: number[], k: number): number => {
       const s = a.slice(-k)
@@ -603,7 +612,11 @@ export interface Analysis {
 }
 
 /** Measures a song piece by piece (a 3 hour song never has to be in memory at once): push() the pieces in order, result() at the end. */
-export function createAnalyzer(sr: number): { push: (channels: Float32Array[], len: number) => void; result: () => Analysis } {
+export function createAnalyzer(sr: number): {
+  push: (channels: Float32Array[], len: number) => void
+  pushTicks: (t: Float64Array, st: { frames: number; sq: number; peak: number; clips: number[] }) => void
+  result: () => Analysis
+} {
   const meter = new MeterCore({ sr, k: kWeighting(sr), tp: truePeakTaps(), lazyIntegrated: 50 })
   const st: number[] = [], history: number[] = []
   let last: MeterReport | null = null, mMax = -Infinity, sMax = -Infinity, sq = 0, peak = 0, corr = 0, nCorr = 0
@@ -637,6 +650,23 @@ export function createAnalyzer(sr: number): { push: (channels: Float32Array[], l
     }
     n += len
   }
+  // the same, from the sums a worker made for a stretch of the song (6 numbers per 100 ms, see scanSegment)
+  const pushTicks = (t: Float64Array, stats: { frames: number; sq: number; peak: number; clips: number[] }): void => {
+    nch = 2
+    for (let i = 0; i + 5 < t.length; i += 6) {
+      meter.tpk = t[i + 5]
+      const r = meter.commit(t[i], t[i + 1], t[i + 2], t[i + 3], t[i + 4])
+      last = r
+      if (r.momentary > mMax) mMax = r.momentary
+      if (r.t >= 3) { st.push(r.shortTerm); if (r.shortTerm > sMax) sMax = r.shortTerm }
+      if (Math.round(r.t * 10) % 5 === 0) history.push(r.shortTerm)
+      if (r.rms > -60) { corr += r.correlation; nCorr++ }
+    }
+    sq += stats.sq
+    if (stats.peak > peak) peak = stats.peak
+    for (const c of stats.clips) if (clips.length < 400) clips.push((n + c) / sr)
+    n += stats.frames
+  }
   const result = (): Analysis => {
   const db = (v: number): number => (v > 0 ? 20 * Math.log10(v) : -Infinity)
   const rms = db(Math.sqrt(sq / Math.max(1, n * nch)))
@@ -668,7 +698,7 @@ export function createAnalyzer(sr: number): { push: (channels: Float32Array[], l
     clips,
   }
   }
-  return { push, result }
+  return { push, pushTicks, result }
 }
 
 /** Measures a whole file the way the live meter does (same code), plus the loudness range. */

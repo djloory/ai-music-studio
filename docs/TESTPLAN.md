@@ -1456,3 +1456,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Linkes Menü unten über „Einstellungen": Name der Grafikkarte, darunter GPU, VRAM, RAM, CPU mit dünnen Balken (grün bis rot), Werte ändern sich alle 2 s.
 - [ ] Menü eingeklappt (»): die Anzeige ist ausgeblendet.
 - [ ] Cloud-Rendering-Seite: nur „Coming soon", keine Karten mehr.
+
+## 116. Version 1.0.48: parallele Messung langer Songs
+
+- [ ] Mastering: 2,7-GB-WAV öffnen: Balken läuft schneller als mit 1.0.46 (Zeit notieren). Werte (Integrated, True Peak, Spitze) wie vorher.
+- [ ] Während des Öffnens bleibt die App bedienbar (Prozessor-Last verteilt sich auf mehrere Kerne).
