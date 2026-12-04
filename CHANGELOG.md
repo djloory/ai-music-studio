@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.50
+
+### Changed
+
+- **Create: the GPU / VRAM / CPU / RAM cards are gone from the progress panel.** The load is shown only in the small hardware display at the bottom of the left menu (and in Settings → Hardware).
+
 ## 1.0.49
 
 ### New

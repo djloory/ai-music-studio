@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.49: play the equalizer on its curve
+### New in 1.0.50: calmer Create page
 
-- **Mastering**: the 7-filter equalizer has no knobs any more. Its seven filters are points on the curve: drag them for frequency and gain, mouse wheel for the width, click the line for a new point.
+- **Create** no longer shows the hardware cards while a song is made; the load is in the small display at the bottom of the left menu.
+- Since 1.0.49: **Mastering**: the 7-filter equalizer has no knobs any more. Its seven filters are points on the curve: drag them for frequency and gain, mouse wheel for the width, click the line for a new point.
 - Since 1.0.48: **Mastering** measures a long WAV on several processor cores at once; a 2 hour song opens in well under a minute on a many-core processor.
 - Since 1.0.47: a small **hardware display** at the bottom of the left menu shows your graphics card and the live load of GPU, VRAM, RAM and CPU.
 - Since 1.0.46: **Mastering** measures a long WAV several times faster (a 2 hour song: minutes became about one minute).

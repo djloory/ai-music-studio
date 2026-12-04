@@ -1469,3 +1469,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Mausrad auf einem Glocken-Punkt ändert die Breite (Q). Doppelklick auf einen Punkt setzt ihn zurück.
 - [ ] Klick auf die Linie holt ein freies Band dorthin (Geisterpunkt zeigt die Stelle). Low-/High-Cut ganz an den Rand ziehen schaltet sie aus (Punkt hohl).
 - [ ] „Before"-Ansicht: Punkte lassen sich nicht ziehen.
+
+## 118. Version 1.0.50: Create ohne Hardware-Karten
+
+- [ ] Song erstellen: im Fortschrittsfeld keine GPU/VRAM/CPU/RAM-Karten mehr; die Anzeige links unten im Menü läuft weiter.
