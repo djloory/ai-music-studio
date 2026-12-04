@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.52
+
+### New
+
+- **Create: a [Instrumental Break] button** between [Bridge] and [Outro] under the lyrics (idea from a user).
+
 ## 1.0.51
 
 ### New
