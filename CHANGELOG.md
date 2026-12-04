@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.51
+
+### New
+
+- **Linux: the AppImage updates itself like the Windows version.** Every release now carries `latest-linux.yml`; the app (started as AppImage) checks at start and once a day, and Settings → Check for updates works the same way.
+
 ## 1.0.50
 
 ### Changed
