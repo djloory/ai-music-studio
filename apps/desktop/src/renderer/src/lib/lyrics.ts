@@ -1,6 +1,6 @@
 // Song structure for lyrics: ACE-Step sings best when the text is split into sections ([Verse], [Chorus], ...).
 
-export const SECTION_TAGS = ['Intro', 'Verse', 'Pre-Chorus', 'Chorus', 'Bridge', 'Outro'] as const
+export const SECTION_TAGS = ['Intro', 'Verse', 'Pre-Chorus', 'Chorus', 'Bridge', 'Instrumental Break', 'Outro'] as const
 
 const TAG = /^\s*\[[^\]]+\]\s*$/m
 

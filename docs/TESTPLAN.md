@@ -1478,3 +1478,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Release enthält `latest-linux.yml` neben der AppImage.
 - [ ] Linux, AppImage 1.0.50 oder neuer gestartet: Einstellungen → Nach Updates suchen findet die nächste Version, Herunterladen und Installieren startet die neue AppImage.
+
+## 120. Version 1.0.52: [Instrumental Break]
+
+- [ ] Create: unter dem Songtext gibt es den Button [Instrumental Break] vor [Outro]; Klick fügt den Abschnitt an der Cursorposition ein.
