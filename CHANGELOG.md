@@ -3,6 +3,17 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.57
+
+### New
+
+- **Stems: Space starts and stops playback** in the stem mixer.
+- The sidebar entry and the page title are now simply **Stems** (a user's suggestion).
+
+### Fixed
+
+- **Settings → AI Engines: "Light music generators" no longer show as installed when they are not.** The check needed only one common package; now all packages of the group must be there.
+
 ## 1.0.56
 
 ### Fixed

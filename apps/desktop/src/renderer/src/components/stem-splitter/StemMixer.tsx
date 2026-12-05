@@ -58,6 +58,21 @@ export function StemMixer({ stems, colors, labels, title, source }: Props): Reac
     }
   })
 
+  // Space starts / stops playback (not while typing in a field or pressing a button)
+  const toggleRef = useRef<() => void>(() => {})
+  toggleRef.current = () => (playing ? stop() : void playFrom(pos >= length ? 0 : pos))
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.code !== 'Space' || e.repeat) return
+      const el = e.target as HTMLElement | null
+      if (el && (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName) || el.isContentEditable)) return
+      e.preventDefault()
+      toggleRef.current()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   useEffect(() => {
     void load()
     return () => {

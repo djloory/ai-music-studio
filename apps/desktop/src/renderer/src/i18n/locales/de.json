@@ -32,7 +32,7 @@
     "vocalEditor": "Vokal-Editor",
     "instruments": "KI-Instrumente",
     "aiChat": "KI-Chat",
-    "stemSplitter": "Stem-Trenner",
+    "stemSplitter": "Stems",
     "videoComposer": "Video-Komponist",
     "audioToMidi": "Audio → MIDI"
   },
@@ -73,7 +73,7 @@
     "ensemble": "Ensemble-Modus"
   },
   "stemSplitter": {
-    "title": "Stem-Trenner",
+    "title": "Stems",
     "dropAudio": "Audio-Datei hier ablegen",
     "split": "Stems trennen",
     "vocals": "Gesang",

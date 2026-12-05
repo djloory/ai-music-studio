@@ -28,7 +28,7 @@
     "vocalEditor": "Редактор вокала",
     "instruments": "ИИ-инструменты",
     "aiChat": "ИИ-чат",
-    "stemSplitter": "Разделение на стемы",
+    "stemSplitter": "Стемы",
     "videoComposer": "Видеокомпозитор"
   },
   "track": {
@@ -68,7 +68,7 @@
     "ensemble": "Режим ансамбля"
   },
   "stemSplitter": {
-    "title": "Разделение на стемы",
+    "title": "Стемы",
     "dropAudio": "Перетащите сюда аудиофайл",
     "split": "Разделить на стемы",
     "vocals": "Вокал",

@@ -28,7 +28,7 @@
     "vocalEditor": "Vocal Editor",
     "instruments": "AI Instruments",
     "aiChat": "AI Chat",
-    "stemSplitter": "Stem Splitter",
+    "stemSplitter": "Stems",
     "videoComposer": "Video Composer"
   },
   "track": {
@@ -68,7 +68,7 @@
     "ensemble": "Ensemble Mode"
   },
   "stemSplitter": {
-    "title": "Stem Splitter",
+    "title": "Stems",
     "dropAudio": "Drop an audio file here",
     "split": "Split Stems",
     "vocals": "Vocals",
