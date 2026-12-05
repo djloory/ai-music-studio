@@ -1511,3 +1511,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Stems (Seitenleiste heißt jetzt „Stems“): ein Lied trennen, Leertaste startet und stoppt die Wiedergabe; in einem Textfeld getippt löst sie nichts aus.
 - [ ] Einstellungen → KI-Engines: „Light music generators“ steht nur auf „installiert“, wenn sie wirklich installiert wurden (Test mit nur ACE-Step 1.5: „nicht installiert“).
+
+## 126. Version 1.0.58: AI statt KI, Temp-Aufräumen
+
+- [ ] Oberfläche auf Deutsch: überall „AI“ statt „KI“ (z. B. „AI-Engines“, „AI-Chat“); auf Russisch „AI“ statt „ИИ“.
+- [ ] Einen Song erzeugen und in die Bibliothek speichern, App und Server beenden, die Datei in `%TEMP%\ams_music` auf älter als einen Tag setzen (Änderungsdatum), App starten: die Kopie im Temp-Ordner ist weg, der Song in der Bibliothek bleibt.
+- [ ] Eine nicht gespeicherte, alte Datei in `%TEMP%\ams_music` bleibt liegen.

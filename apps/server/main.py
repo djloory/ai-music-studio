@@ -1,4 +1,5 @@
 """AI Music Studio — local backend server."""
+import asyncio
 import os
 import sys
 import logging
@@ -79,6 +80,13 @@ except ImportError:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    try:        # leftover copies in the temp folder that already lie in the library
+        from services.library import cleanup_temp_duplicates
+        n = await asyncio.to_thread(cleanup_temp_duplicates)
+        if n:
+            logging.getLogger(__name__).info("removed %d duplicate temp files", n)
+    except Exception:
+        logging.getLogger(__name__).exception("temp cleanup failed")
     if mcp_sdk_server is None:
         yield
         return

@@ -132,6 +132,53 @@ def clean_settings(s) -> dict | None:
     return out or None
 
 
+TEMP_PREFIXES = ("ams_music", "ams_stretch", "stems_", "a2m_", "remix_", "ams_dr_", "vb_")
+
+
+def cleanup_temp_duplicates(min_age_s: float = 86400, temp_root: str | None = None) -> int:
+    """Delete leftover work files in the temp folder that are really duplicates of a library file:
+    older than a day AND the same size as a file in the library. Anything not in the library stays.
+    Returns the number of files removed."""
+    import tempfile
+    root = Path(temp_root or tempfile.gettempdir())
+    with _lock:
+        items = _read()
+    base = library_dir()
+    sizes = set()
+    for e in items:
+        try:
+            sizes.add((base / e["file"]).stat().st_size)
+        except OSError:
+            pass
+    if not sizes:
+        return 0
+    removed = 0
+    now = time.time()
+    try:
+        entries = [x for x in root.iterdir() if x.name.startswith(TEMP_PREFIXES)]
+    except OSError:
+        return 0
+    for top in entries:
+        files = [top] if top.is_file() else [f for f in top.rglob("*") if f.is_file()]
+        for f in files:
+            if f.suffix.lower() not in (".wav", ".mp3", ".flac", ".ogg", ".m4a"):
+                continue
+            try:
+                st = f.stat()
+                if now - st.st_mtime >= min_age_s and st.st_size in sizes:
+                    f.unlink()
+                    removed += 1
+            except OSError:
+                pass
+        if top.is_dir():
+            for d in sorted((x for x in top.rglob("*") if x.is_dir()), reverse=True) + [top]:
+                try:
+                    d.rmdir()          # only empty folders go
+                except OSError:
+                    pass
+    return removed
+
+
 def _public(e: dict) -> dict:
     d = dict(e)
     d["path"] = str(library_dir() / e["file"])
