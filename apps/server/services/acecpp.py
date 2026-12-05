@@ -468,6 +468,85 @@ def vae_chunk_for(vram_gb: float) -> int:
     return 1024
 
 
+def remix_cap_seconds(vram_gb: float) -> float:
+    """Longest piece of a source song the music model takes in one go for a remix: the source is part of the model's
+    working memory, so it grows with the length (480 s needed a 1.5 GB buffer and failed on a 4 GB card)."""
+    if vram_gb <= 0:
+        return 90.0
+    if vram_gb <= 4.5:
+        return 30.0
+    if vram_gb <= 6.5:
+        return 60.0
+    if vram_gb <= 8.5:
+        return 90.0
+    if vram_gb <= 12.5:
+        return 150.0
+    if vram_gb <= 16.5:
+        return 240.0
+    return 600.0
+
+
+REMIX_OVERLAP = 2.0       # seconds of cross-fade between two pieces of a long remix
+
+
+def cut_source(path: str, start: float, seconds: float) -> str:
+    """`seconds` of the source song from `start` as a wav in the temp folder (the original stays untouched)."""
+    import tempfile
+    from services.master_export import ffmpeg_exe
+    ff = ffmpeg_exe(install=False)
+    if not ff:
+        raise RuntimeError("ffmpeg is needed to split a long source song.")
+    out = os.path.join(tempfile.gettempdir(), "ams_music", "remix_src_%d_%d_%d.wav" % (int(start), int(seconds), os.getpid()))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
+    r = subprocess.run([ff, "-y", "-ss", str(start), "-i", path, "-t", str(seconds), "-ac", "2", out], capture_output=True, creationflags=flags)
+    if r.returncode != 0 or not os.path.isfile(out):
+        raise RuntimeError("The source song could not be split.")
+    return out
+
+
+def remix_pieces(total: float, cap: float, overlap: float = REMIX_OVERLAP) -> list[tuple[float, float]]:
+    """(start, length) of the pieces a long source song is remixed in; neighbours overlap by `overlap` seconds."""
+    if total <= cap * 1.1 or cap <= overlap * 2:
+        return [(0.0, total)]
+    out: list[tuple[float, float]] = []
+    start, step = 0.0, cap - overlap
+    while True:
+        length = min(cap, total - start)
+        out.append((start, length))
+        if start + length >= total - 0.01:
+            return out
+        start += step
+
+
+def join_wavs(parts: list[bytes], overlap: float = REMIX_OVERLAP) -> bytes:
+    """Pieces of one song (16-bit wav) one after another with a linear cross-fade over the overlap."""
+    import io
+    import wave
+    import numpy as np
+    rate = ch = 0
+    out = None
+    for raw in parts:
+        with wave.open(io.BytesIO(raw), "rb") as w:
+            rate, ch = w.getframerate(), w.getnchannels()
+            data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch).astype(np.float32)
+        if out is None:
+            out = data
+            continue
+        n = min(int(overlap * rate), len(out), len(data))
+        if n > 0:
+            fade = np.linspace(0.0, 1.0, n, dtype=np.float32)[:, None]
+            out[-n:] = out[-n:] * (1.0 - fade) + data[:n] * fade
+        out = np.concatenate([out, data[n:]])
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(ch)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(np.clip(out, -32768, 32767).astype(np.int16).tobytes())
+    return buf.getvalue()
+
+
 def explain(tail: str) -> str:
     """The cause in plain words, from the last lines of the engine program."""
     t = tail.lower()
@@ -507,7 +586,9 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
     if not use_lm and not source_audio and os.environ.get("AMS_ACECPP_LM", "") != "0" and song.get("plan", True) is not False and on_warning:
         on_warning("The planning step needs the small language model (0.6B): open Settings → AI Engines, tick ACE-Step fast "
                    "and press Install selected once more. The song was made without it and may sound less like your style.")
-    state: dict = {"srv": None, "lm": "", "dit": "", "adapter": adapter, "lm_cpu": lm_on_cpu_remembered(), "no_fa": no_fa_enabled(), "chunk": int(os.environ.get("AMS_ACECPP_VAE_CHUNK") or vae_chunk_for(gpu_vram_gb()))}
+    state: dict = {"srv": None, "lm": "", "dit": "", "adapter": adapter, "lm_cpu": lm_on_cpu_remembered(), "no_fa": no_fa_enabled(), "chunk": int(os.environ.get("AMS_ACECPP_VAE_CHUNK") or vae_chunk_for(gpu_vram_gb())),
+             "src_secs": float(song.get("source_seconds") or song.get("seconds") or 0),
+             "cap": remix_cap_seconds(gpu_vram_gb())}
 
     def start() -> Server:
         old = state["srv"]
@@ -633,16 +714,34 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
             item.pop("adapter_scale", None)
         stage("render", prefix + "making the music")
         srv = state["srv"]                                          # the engine may have been restarted above
-        files = None
         if source_audio:
             task, strength = cover_params(song.get("source_strength", 0.7))
             item.update(task_type=task, audio_cover_strength=strength)
-            files = {"audio": source_audio}
-            if task == "cover-nofsq":
-                files["ref_audio"] = source_audio                    # "pass the same file as the reference for the best result"
-            log("[acestep.cpp] remix of %s: %s, source strength %s" % (os.path.basename(source_audio), task, strength))
-        ctype, raw = srv.job("/synth", item, files=files, cancelled=cancelled, on_wait=lambda s: stage("render", prefix + "making the music, %d s" % s))
-        audio = audio_from_multipart(ctype, raw)
+            pieces = remix_pieces(state["src_secs"], state["cap"])
+            log("[acestep.cpp] remix of %s: %s, source strength %s, %d piece(s) of at most %d s" % (
+                os.path.basename(source_audio), task, strength, len(pieces), state["cap"]))
+            parts: list[bytes] = []
+            for k, (p_start, length) in enumerate(pieces):
+                label = prefix + ("making the music, part %d of %d" % (k + 1, len(pieces)) if len(pieces) > 1 else "making the music")
+                stage("render", label)
+                src = source_audio if len(pieces) == 1 else cut_source(source_audio, p_start, length)
+                files = {"audio": src}
+                if task == "cover-nofsq":
+                    files["ref_audio"] = src                         # "pass the same file as the reference for the best result"
+                piece = dict(item)
+                if len(pieces) > 1:
+                    piece["duration"] = length
+                ctype, raw = srv.job("/synth", piece, files=files, cancelled=cancelled, on_wait=lambda s, l=label: stage("render", "%s, %d s" % (l, s)))
+                parts.append(audio_from_multipart(ctype, raw))
+                if len(pieces) > 1:
+                    try:
+                        os.remove(src)
+                    except OSError:
+                        pass
+            audio = parts[0] if len(parts) == 1 else join_wavs(parts)
+        else:
+            ctype, raw = srv.job("/synth", item, cancelled=cancelled, on_wait=lambda s: stage("render", prefix + "making the music, %d s" % s))
+            audio = audio_from_multipart(ctype, raw)
         os.makedirs(os.path.dirname(os.path.abspath(take["out"])), exist_ok=True)
         with open(take["out"], "wb") as f:
             f.write(audio)
@@ -682,6 +781,10 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
                         srv = start()
                         continue
                     memory = any(w in text for w in MEMORY_WORDS)
+                    if memory and source_audio and state["cap"] > 20:
+                        # a remix needs more memory the longer the piece of the source: the next try uses smaller pieces
+                        state["cap"] = max(20.0, float(int(state["cap"] * 0.6)))
+                        log("[acestep.cpp] remix pieces are now at most %d s" % state["cap"])
                     if memory and state["chunk"] > 128:
                         state["chunk"] = max(128, state["chunk"] // 2)
                     msg = "The graphics card failed during song %d (%s); the engine was started again%s and the song is tried again." % (

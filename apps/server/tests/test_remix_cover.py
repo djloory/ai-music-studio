@@ -20,3 +20,34 @@ def test_multipart_has_every_part_and_the_audio_bytes():
     assert body.count(b"--" + boundary) == 3          # two parts and the closing line
     assert b'name="request"' in body and b'name="audio"' in body and b"RIFFdata" in body
     assert body.endswith(b"--" + boundary + b"--\r\n")
+
+
+def test_remix_cap_by_graphics_memory():
+    from services.acecpp import remix_cap_seconds
+    assert remix_cap_seconds(4) == 30
+    assert remix_cap_seconds(8) == 90
+    assert remix_cap_seconds(24) == 600
+    assert remix_cap_seconds(0) == 90
+
+
+def test_long_remix_is_split_and_joined():
+    import io
+    import wave
+    import numpy as np
+    from services.acecpp import remix_pieces, join_wavs
+    assert remix_pieces(25, 30) == [(0.0, 25)]
+    pieces = remix_pieces(480, 30)
+    assert pieces[0] == (0.0, 30) and len(pieces) > 15
+    assert abs(sum(l for _, l in pieces) - 2 * (len(pieces) - 1) - 480) < 0.01      # overlaps of 2 s: the pieces cover the song
+    for (s1, l1), (s2, _) in zip(pieces, pieces[1:]):
+        assert abs((s1 + l1) - s2 - 2) < 0.01
+
+    def wav(sec, val):
+        b = io.BytesIO()
+        with wave.open(b, "wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(1000)
+            w.writeframes(np.full((sec * 1000, 2), val, dtype=np.int16).tobytes())
+        return b.getvalue()
+    out = join_wavs([wav(10, 1000), wav(10, 1000)], overlap=2)
+    with wave.open(io.BytesIO(out)) as w:
+        assert w.getnframes() == 18000

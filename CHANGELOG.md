@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.64
+
+### Fixed
+
+- **Remix ran out of graphics memory on small cards** (reported with an XL Turbo remix of an 8-minute song on a 4 GB card: "Device memory allocation failed"). The source song is part of the music model's working memory, so a long song needs a lot of it. The fast Turbo engine now remixes a long song **in pieces** that fit the card (about 30 s on a 4 GB card, 60 s on 6 GB, 90 s on 8 GB, up to 10 minutes at once on 24 GB), blends the pieces with a short cross-fade and gives you the **whole song**. If memory still runs out, the next try automatically uses smaller pieces. Songs longer than 10 minutes work too with the fast Turbo models.
+- A remix on a small card takes longer, because every piece is made one after another.
+
 ## 1.0.63
 
 ### New

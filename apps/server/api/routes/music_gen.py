@@ -1145,7 +1145,7 @@ def _run_ace15_job(job_id: str, req: GenerateMusicRequest) -> None:
             from services.library import _duration
             src_len = _duration(Path(req.source_track))
             source = {"source_audio": req.source_track, "source_strength": req.source_strength, "source_seconds": src_len}
-            if src_len and src_len > 600:
+            if src_len and src_len > 600 and not cpp:
                 warnings.append("The source song is longer than 10 minutes: only about the first 10 minutes are used.")
     total = req.songs * req.variations * req.queue
     base_seed = req.seed if req.seed is not None else random.randint(0, 2**31 - 1)
@@ -1182,7 +1182,7 @@ def _run_ace15_job(job_id: str, req: GenerateMusicRequest) -> None:
             if source:                       # the length of a remix is the length of the song it comes from
                 song.update(source)
                 if source.get("source_seconds"):
-                    song["seconds"] = min(600.0, float(source["source_seconds"]))
+                    song["seconds"] = float(source["source_seconds"]) if cpp else min(600.0, float(source["source_seconds"]))
 
             def done(i: int, secs: float) -> None:
                 wav = wavs[i]
