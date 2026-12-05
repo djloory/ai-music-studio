@@ -33,9 +33,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.63: Remix with every ACE-Step model
+### New in 1.0.64: Remix on small graphics cards
 
-- **Create → ⇄ Remix** (tab right of Loops): step by step to another version of a song. Works with ACE-Step v1, ACE-Step 1.5 Turbo and the fast Turbo models. Mashup and "same notes, new instruments" follow.
+- **Remix** no longer fails with "graphics card ran out of memory": the fast Turbo engine uses as much of the source song as the card can take (about 30 s on 4 GB, 60 s on 6 GB, 90 s on 8 GB) and says so; if it is still too much, it shortens automatically and tries again. Remix itself (Create → ⇄ Remix) works with ACE-Step v1, 1.5 Turbo and the fast Turbo models.
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.

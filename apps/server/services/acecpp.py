@@ -468,6 +468,40 @@ def vae_chunk_for(vram_gb: float) -> int:
     return 1024
 
 
+def remix_cap_seconds(vram_gb: float) -> float:
+    """Longest piece of a source song the music model takes in one go for a remix: the source is part of the model's
+    working memory, so it grows with the length (480 s needed a 1.5 GB buffer and failed on a 4 GB card)."""
+    if vram_gb <= 0:
+        return 90.0
+    if vram_gb <= 4.5:
+        return 30.0
+    if vram_gb <= 6.5:
+        return 60.0
+    if vram_gb <= 8.5:
+        return 90.0
+    if vram_gb <= 12.5:
+        return 150.0
+    if vram_gb <= 16.5:
+        return 240.0
+    return 600.0
+
+
+def trim_source(path: str, seconds: float) -> str:
+    """The first `seconds` of the source song as a wav in the temp folder (the original stays untouched)."""
+    import tempfile
+    from services.master_export import ffmpeg_exe
+    ff = ffmpeg_exe(install=False)
+    if not ff:
+        raise RuntimeError("ffmpeg is needed to shorten the source song.")
+    out = os.path.join(tempfile.gettempdir(), "ams_music", "remix_src_%d_%d.wav" % (int(seconds), os.getpid()))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
+    r = subprocess.run([ff, "-y", "-i", path, "-t", str(int(seconds)), "-ac", "2", out], capture_output=True, creationflags=flags)
+    if r.returncode != 0 or not os.path.isfile(out):
+        raise RuntimeError("The source song could not be shortened.")
+    return out
+
+
 def explain(tail: str) -> str:
     """The cause in plain words, from the last lines of the engine program."""
     t = tail.lower()
@@ -507,7 +541,19 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
     if not use_lm and not source_audio and os.environ.get("AMS_ACECPP_LM", "") != "0" and song.get("plan", True) is not False and on_warning:
         on_warning("The planning step needs the small language model (0.6B): open Settings → AI Engines, tick ACE-Step fast "
                    "and press Install selected once more. The song was made without it and may sound less like your style.")
-    state: dict = {"srv": None, "lm": "", "dit": "", "adapter": adapter, "lm_cpu": lm_on_cpu_remembered(), "no_fa": no_fa_enabled(), "chunk": int(os.environ.get("AMS_ACECPP_VAE_CHUNK") or vae_chunk_for(gpu_vram_gb()))}
+    state: dict = {"srv": None, "lm": "", "dit": "", "adapter": adapter, "lm_cpu": lm_on_cpu_remembered(), "no_fa": no_fa_enabled(), "chunk": int(os.environ.get("AMS_ACECPP_VAE_CHUNK") or vae_chunk_for(gpu_vram_gb())),
+             "src": source_audio, "src_secs": float(song.get("source_seconds") or song.get("seconds") or 0)}
+    if source_audio:
+        cap = remix_cap_seconds(gpu_vram_gb())
+        if state["src_secs"] > cap:
+            try:
+                state["src"], state["src_secs"] = trim_source(source_audio, cap), cap
+                msg = "Remix: only the first %d s of the song are used (the graphics card has too little memory for more)." % cap
+                log("[acestep.cpp] " + msg)
+                if on_warning:
+                    on_warning(msg)
+            except RuntimeError as e:
+                log("[acestep.cpp] %s" % e)
 
     def start() -> Server:
         old = state["srv"]
@@ -559,7 +605,7 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
 
     def one_take(i: int, take: dict, prefix: str) -> float:
         srv = state["srv"]
-        body = build_request(dict(song, seed=take["seed"]), lm_model=state["lm"], synth_model=state["dit"],
+        body = build_request(dict(song, seed=take["seed"], **({"seconds": state["src_secs"]} if source_audio and state["src_secs"] else {})), lm_model=state["lm"], synth_model=state["dit"],
                              adapter=state["adapter"], adapter_scale=scale)
         item = dict(body)
         if use_lm:
@@ -637,9 +683,9 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
         if source_audio:
             task, strength = cover_params(song.get("source_strength", 0.7))
             item.update(task_type=task, audio_cover_strength=strength)
-            files = {"audio": source_audio}
+            files = {"audio": state["src"]}
             if task == "cover-nofsq":
-                files["ref_audio"] = source_audio                    # "pass the same file as the reference for the best result"
+                files["ref_audio"] = state["src"]                    # "pass the same file as the reference for the best result"
             log("[acestep.cpp] remix of %s: %s, source strength %s" % (os.path.basename(source_audio), task, strength))
         ctype, raw = srv.job("/synth", item, files=files, cancelled=cancelled, on_wait=lambda s: stage("render", prefix + "making the music, %d s" % s))
         audio = audio_from_multipart(ctype, raw)
@@ -682,6 +728,17 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
                         srv = start()
                         continue
                     memory = any(w in text for w in MEMORY_WORDS)
+                    if memory and source_audio and state["src_secs"] > 20:
+                        # a remix needs more memory the longer the source: the next try uses a shorter piece of it
+                        newlen = max(20.0, float(int(state["src_secs"] * 0.6)))
+                        try:
+                            state["src"], state["src_secs"] = trim_source(source_audio, newlen), newlen
+                            msg = "Not enough graphics memory for the whole song: the remix now uses the first %d s." % newlen
+                            log("[acestep.cpp] " + msg)
+                            if on_warning:
+                                on_warning(msg)
+                        except RuntimeError as e2:
+                            log("[acestep.cpp] %s" % e2)
                     if memory and state["chunk"] > 128:
                         state["chunk"] = max(128, state["chunk"] // 2)
                     msg = "The graphics card failed during song %d (%s); the engine was started again%s and the song is tried again." % (

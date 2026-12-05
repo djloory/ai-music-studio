@@ -20,3 +20,11 @@ def test_multipart_has_every_part_and_the_audio_bytes():
     assert body.count(b"--" + boundary) == 3          # two parts and the closing line
     assert b'name="request"' in body and b'name="audio"' in body and b"RIFFdata" in body
     assert body.endswith(b"--" + boundary + b"--\r\n")
+
+
+def test_remix_cap_by_graphics_memory():
+    from services.acecpp import remix_cap_seconds
+    assert remix_cap_seconds(4) == 30
+    assert remix_cap_seconds(8) == 90
+    assert remix_cap_seconds(24) == 600
+    assert remix_cap_seconds(0) == 90

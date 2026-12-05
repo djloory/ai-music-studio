@@ -1546,3 +1546,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Häkchen „Instrumental-Remix“: ohne Stimme. Ohne Häkchen mit eingefügtem Text: Gesang nach dem Text.
 - [ ] Mit ACE-Step 1.5 (nicht fast): derselbe Ablauf; falls die installierte Version den Quell-Song nicht kennt, erscheint die Warnung mit dem Hinweis auf das Update.
 - [ ] Mit MusicGen gewählt: Warnung, Knopf gesperrt, „Wechseln zu …“ schaltet auf ein installiertes ACE-Step-Modell.
+
+## 132. Version 1.0.64: Remix auf kleinen Grafikkarten
+
+- [ ] Karte mit 4 GB: Remix eines langen Songs (z. B. 8 Minuten) mit „ACE-Step 1.5 Turbo XL, fast“: kein Speicherfehler mehr, es erscheint der Hinweis „only the first 30 s of the song are used“; der Remix ist ca. 30 s lang.
+- [ ] Im Log (Diagnose) steht „Remix: only the first … s“; bei weiterem Speicherfehler „the remix now uses the first … s“ und der nächste Versuch klappt.
+- [ ] Karte mit viel Speicher (≥ 24 GB): keine Kürzung, der ganze Song wird remixt.
