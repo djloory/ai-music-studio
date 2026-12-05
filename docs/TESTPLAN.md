@@ -1567,3 +1567,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 135. Version 1.0.70: Backend sofort erreichbar
 
 - [ ] App starten und sofort Create öffnen: keine Meldung „Das AI-Backend ist offline“ (bei vielen Dateien im Temp-Ordner vorher möglich); nach wenigen Sekunden steht die Engine auf „bereit“.
+
+## 136. Version 1.0.71: Zahlenfelder bei Takes
+
+- [ ] Create → Takes: Songs, Versions (und im Studio/Loops/Remix auch Queue) sind drei Zahlenfelder in einer Zeile, ohne Plus und Minus, auch bei schmalem Fenster.
+- [ ] Zahl direkt eintippen (z. B. 3): „3 takes will be made“ stimmt; Werte außerhalb des Bereichs (Songs/Versions 1–8, Queue 1–16) werden beim Verlassen des Feldes begrenzt; leeres Feld springt auf den alten Wert zurück.

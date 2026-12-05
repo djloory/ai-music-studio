@@ -788,15 +788,11 @@ export function CreateMusic(): React.ReactElement {
                 onChange={(e) => set(fast ? 'fastSteps' : 'steps', Number(e.target.value))} style={{ flex: 1, accentColor: 'var(--accent)', opacity: p.engine === 'ace-step-1.5' ? 0.45 : 1 }} />
               <span style={{ ...lcdBox, width: 44, textAlign: 'center' }}>{p.engine === 'ace-step-1.5' ? 8 : fast ? p.fastSteps : p.steps}</span>
             </RackRow>
-            <RackRow wrap k={tr("Takes")} help={hp("Takes")} title={tr("How many songs and how many versions of each song to make. Songs are separate plans, versions are renders of each plan with the next seeds.")}>
+            <RackRow k={tr("Takes")} help={hp("Takes")} title={tr("How many songs and how many versions of each song to make. Songs are separate plans, versions are renders of each plan with the next seeds.")}>
               <LabeledStepper label={tr('Songs')} value={p.songs} min={1} max={8} onChange={(v) => set('songs', v)} />
-              <span style={{ fontSize: 10.5, color: 'var(--text-muted)', paddingTop: 12 }}>×</span>
               <LabeledStepper label={tr('Versions')} value={p.variations} min={1} max={8} onChange={(v) => set('variations', v)} />
               {studio && (
-                <>
-                  <span style={{ fontSize: 10.5, color: 'var(--text-muted)', paddingTop: 12 }}>×</span>
-                  <LabeledStepper label={tr('Queue')} value={p.queue} min={1} max={16} onChange={(v) => set('queue', v)} />
-                </>
+                <LabeledStepper label={tr('Queue')} value={p.queue} min={1} max={16} onChange={(v) => set('queue', v)} />
               )}
             </RackRow>
             <div style={{ padding: '0 12px 8px', fontSize: 10.5, lineHeight: 1.4, color: 'var(--text-muted)' }}>
@@ -1092,25 +1088,25 @@ function MiniSeg({ value, onChange, options, title }: {
   )
 }
 
-function Stepper({ value, min, max, onChange, title }: { value: number; min: number; max: number; onChange: (v: number) => void; title: string }): React.ReactElement {
-  return (
-    <span title={title} style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid var(--border-mid)', borderRadius: 5, overflow: 'hidden' }}>
-      <button onClick={() => onChange(Math.max(min, value - 1))} style={stepBtn}>−</button>
-      <span style={{ ...lcdBox, border: 'none', borderRadius: 0, minWidth: 26, textAlign: 'center', padding: '2px 4px' }}>{value}</span>
-      <button onClick={() => onChange(Math.min(max, value + 1))} style={stepBtn}>+</button>
-    </span>
-  )
-}
-// A stepper with its name above it: the number of songs, of versions and of queue runs must be readable at a glance.
+// A number field with its name above it (type the number): the number of songs, versions and queue runs, side by side on one line.
 function LabeledStepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (v: number) => void }): React.ReactElement {
+  const [text, setText] = useState(String(value))
+  useEffect(() => { setText(String(value)) }, [value])
+  const commit = (raw: string): void => {
+    const n = parseInt(raw, 10)
+    if (Number.isFinite(n)) onChange(Math.max(min, Math.min(max, n)))
+  }
   return (
-    <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
-      <span style={{ fontSize: 9.5, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</span>
-      <Stepper value={value} min={min} max={max} onChange={onChange} title={label} />
+    <span title={`${label} (${min}-${max})`} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'stretch', gap: 3, flex: '1 1 0', minWidth: 0 }}>
+      <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
+      <input type="text" inputMode="numeric" value={text} aria-label={label}
+        onChange={(e) => { const v = e.target.value.replace(/[^0-9]/g, '').slice(0, 2); setText(v); commit(v) }}
+        onBlur={() => setText(String(value))}
+        onFocus={(e) => e.target.select()}
+        style={{ ...lcdBox, width: '100%', boxSizing: 'border-box', textAlign: 'center', padding: '4px 4px' }} />
     </span>
   )
 }
-const stepBtn: React.CSSProperties = { border: 'none', background: 'var(--bg-tertiary)', color: 'var(--text-primary)', width: 20, cursor: 'pointer', fontSize: 12, padding: '2px 0' }
 
 // The lyrics like a code editor: line numbers on the left, section lines ([Verse]) in the accent colour.
 function LyricsEditor({ value, onChange, inputRef, placeholder }: {
