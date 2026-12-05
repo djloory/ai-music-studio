@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.60
+
+### Fixed
+
+- **Create: engines that are not installed no longer look usable.** MusicGen, AudioLDM 2 and MusicLDM were listed as "runs well" or "slow here" even when their packages were missing. They now say "not installed" and cannot be picked until you install them in Settings → AI Engines → Light music generators (reported by a user).
+
 ## 1.0.59
 
 ### Fixed

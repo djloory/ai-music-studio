@@ -93,6 +93,19 @@ ENGINES: list[EngineInfo] = [
 ]
 
 
+def _packages_missing(engine_id: str) -> bool:
+    """The light generators (MusicGen, AudioLDM 2, MusicLDM) run from the main environment: are their packages there?
+    (Looked up without importing them, which would load PyTorch.)"""
+    if not (engine_id.startswith("musicgen") or engine_id in ("audioldm2-music", "musicldm")):
+        return False
+    import importlib.util
+    need = ["torch", "transformers", "scipy"] + (["diffusers"] if engine_id in ("audioldm2-music", "musicldm") else [])
+    try:
+        return any(importlib.util.find_spec(n) is None for n in need)
+    except Exception:
+        return False
+
+
 def rate(e: EngineInfo, m: Machine) -> dict:
     v = m.vram_gb if m.cuda else 0.0
     r = m.ram_gb * 1.05
@@ -135,8 +148,12 @@ def rate(e: EngineInfo, m: Machine) -> dict:
             and e.id in dml_engines():
         status, why = "ready", "Runs on your AMD / Intel graphics card through DirectML (enough graphics memory)."
         gpu_note = "gpu"
+    missing = _packages_missing(e.id) and gpu_note != "gpu"      # the DirectML environment has its own packages
+    if missing and status != "unavailable":
+        why = (why + " Not installed yet: Settings → AI Engines → Light music generators.").strip()
     d = asdict(e)
-    d.update(status=status, reason=why, usable=(e.kind == "built-in" and status != "unavailable"), accel=gpu_note)
+    d.update(status=status, reason=why, usable=(e.kind == "built-in" and status != "unavailable" and not missing),
+             accel=gpu_note, installed=not missing)
     return d
 
 

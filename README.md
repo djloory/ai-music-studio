@@ -33,10 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.59: safe temp cleanup
+### New in 1.0.60: honest engine list
 
-- Duplicate copies in the temp folder are deleted only when they are byte-for-byte identical to a library file (SHA-256).
-- Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
+- **Create**: MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
+- Since 1.0.59: Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.
 - Since 1.0.56: Lead and Backing now lie together with the other stems of the song.
 - Since 1.0.55: **Settings → Audio → Sound packs → Add your own SoundFont…** loads a `.sf2` / `.sf3` file (e.g. Timbres Of Heaven); its instruments play first.
