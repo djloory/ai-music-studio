@@ -135,22 +135,32 @@ def clean_settings(s) -> dict | None:
 TEMP_PREFIXES = ("ams_music", "ams_stretch", "stems_", "a2m_", "remix_", "ams_dr_", "vb_")
 
 
+def _sha256(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def cleanup_temp_duplicates(min_age_s: float = 86400, temp_root: str | None = None) -> int:
     """Delete leftover work files in the temp folder that are really duplicates of a library file:
-    older than a day AND the same size as a file in the library. Anything not in the library stays.
+    older than a day AND byte-for-byte identical (size, then SHA-256) to a file in the library. Anything not in the library stays.
     Returns the number of files removed."""
     import tempfile
     root = Path(temp_root or tempfile.gettempdir())
     with _lock:
         items = _read()
     base = library_dir()
-    sizes = set()
+    by_size: dict[int, list[Path]] = {}      # size -> library files; the content is compared by checksum
     for e in items:
         try:
-            sizes.add((base / e["file"]).stat().st_size)
+            p = base / e["file"]
+            by_size.setdefault(p.stat().st_size, []).append(p)
         except OSError:
             pass
-    if not sizes:
+    if not by_size:
         return 0
     removed = 0
     now = time.time()
@@ -165,9 +175,12 @@ def cleanup_temp_duplicates(min_age_s: float = 86400, temp_root: str | None = No
                 continue
             try:
                 st = f.stat()
-                if now - st.st_mtime >= min_age_s and st.st_size in sizes:
-                    f.unlink()
-                    removed += 1
+                cands = by_size.get(st.st_size)
+                if cands and now - st.st_mtime >= min_age_s:
+                    h = _sha256(f)
+                    if any(_sha256(c) == h for c in cands):     # really the same bytes
+                        f.unlink()
+                        removed += 1
             except OSError:
                 pass
         if top.is_dir():

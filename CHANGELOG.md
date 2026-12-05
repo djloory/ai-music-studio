@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.59
+
+### Fixed
+
+- **Cleaning up duplicate work files is now certain:** a leftover copy in the temp folder is deleted only when its content is identical to a file in your library (checked with a SHA-256 checksum, not just the size). Before, the same file size was enough.
+
 ## 1.0.58
 
 ### New
