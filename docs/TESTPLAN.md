@@ -1553,3 +1553,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Karte mit weniger als 8 GB (z. B. 4 GB) und ein schnelles Turbo-Modell: Hinweis „Diese Grafikkarte hat … GB Speicher …“, der Knopf „Remix erstellen“ ist gesperrt.
 - [ ] Karte mit ≥ 8 GB: Remix eines Songs bis ca. 150 s (8-12 GB), 240 s (16 GB) bzw. 600 s (24 GB) läuft in einem Stück, ohne Übergänge; zu langer Song: klare Meldung „This song is … s long …“.
 - [ ] Der Fortschrittsbalken bewegt sich während des Remix.
+
+## 133. Version 1.0.68: Layout in Create
+
+- [ ] Create (Remix, Studio, Loops) bei schmalem Fenster: in der Zeile „Takes“ sind alle drei Zähler (Songs, Versions, Queue) mit „+“ und „−“ komplett zu sehen (sie brechen in eine zweite Zeile um).
+- [ ] Unter dem Parameter-Kasten rechts ist kein waagerechter Balken mehr.
