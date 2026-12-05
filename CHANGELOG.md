@@ -3,6 +3,16 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.58
+
+### New
+
+- **"AI" instead of "KI" / "ИИ"** in the German and Russian interface (a user's suggestion), e.g. "AI-Engines".
+
+### Fixed
+
+- **Duplicate work files are cleaned up.** At start the app deletes leftover copies in the Windows temp folder (`ams_music`, stems, remixes) that are older than a day and are the same size as a file in your library. Files that are not in the library are never touched.
+
 ## 1.0.57
 
 ### New
