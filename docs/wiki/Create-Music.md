@@ -67,3 +67,7 @@ Steps (locked at 8 with the Turbo model, which always renders with 8 steps), son
 ## Hardware display
 
 At the bottom of the left menu (above *Settings*) a small display always shows your graphics card and the live load of GPU, VRAM, CPU and RAM. While a song is being made, a red GPU bar means the card is at its limit and the song just needs time; if RAM is full the PC starts swapping and becomes slow. The larger cards are in *Settings → Hardware*.
+
+## Remix (tab ⇄ Remix)
+Next to *Loops*: a step-by-step page that makes another version of a song. **1** what you want (*a remix of one song*; *mashup of two songs* and *same notes, new instruments* follow), **2** choose the song (a file, or drag a song from the [[Library]] or the takes onto the button), **3** the style (chips or your own words) and *how close to the original* (a slider from free to close), **4** *Make remix*. The result appears in the takes list with the buttons for the [[Studio]], [[Mastering]] and the Library.
+For now the remix uses the ACE-Step *cover* mode, which only the model **ACE-Step v1 (3.5B)** supports (an NVIDIA graphics card is recommended). With another model the page says so and offers *Use ACE-Step v1*.

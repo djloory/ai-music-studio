@@ -1,0 +1,96 @@
+import React from 'react'
+import { tr } from '../../i18n/tr'
+
+// Create → Remix, step by step (layout option 3): what, which song, which style, make it.
+// Today only "a remix of one song" is built (ACE-Step cover); mashup and exact notes follow.
+interface Props {
+  songPicker: React.ReactNode
+  hasSong: boolean
+  prompt: string
+  onPrompt: (v: string) => void
+  chips: string[]
+  strength: number
+  onStrength: (v: number) => void
+  engineName: string
+  canCover: boolean               // the chosen model can work from a source track
+  canSwitchToCover: boolean
+  onUseCoverEngine: () => void
+  busy: boolean
+  canCreate: boolean
+  onCreate: () => void
+}
+
+const stepNum: React.CSSProperties = {
+  width: 22, height: 22, borderRadius: '50%', background: 'var(--accent)', color: '#1a1204', fontWeight: 700, fontSize: 12,
+  display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'
+}
+const hintStyle: React.CSSProperties = { fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.4 }
+
+export function RemixWizard(p: Props): React.ReactElement {
+  const step = (n: number, title: string, body: React.ReactNode): React.ReactElement => (
+    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+      <div style={stepNum}>{n}</div>
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <b style={{ fontSize: 13 }}>{title}</b>
+        {body}
+      </div>
+    </div>
+  )
+  const pill = (label: string, on: boolean, soon = false): React.ReactElement => (
+    <span title={soon ? tr('Comes in one of the next versions') : undefined}
+      style={{ padding: '2px 10px', borderRadius: 999, fontSize: 11, border: `1px solid ${on ? 'var(--accent)' : 'var(--border)'}`,
+        color: on ? 'var(--accent-light)' : 'var(--text-muted)', opacity: soon ? 0.55 : 1 }}>
+      {label}{soon ? ` (${tr('soon')})` : ''}
+    </span>
+  )
+  return (
+    <div style={{ padding: '14px 18px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {step(1, tr('What do you want?'), (
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {pill(tr('A remix of one song'), true)}
+          {pill(tr('A mashup of two songs'), false, true)}
+          {pill(tr('Same notes, new instruments'), false, true)}
+        </div>
+      ))}
+      {step(2, tr('Choose the song'), (
+        <>
+          {p.songPicker}
+          <span style={hintStyle}>{tr('A file of your computer, or drag a song from the Library or the takes onto the button.')}</span>
+        </>
+      ))}
+      {step(3, tr('Which style?'), (
+        <>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {p.chips.map((g) => (
+              <button key={g} className="btn btn-ghost" style={{ fontSize: 11, padding: '2px 9px' }}
+                onClick={() => p.onPrompt(p.prompt.trim() ? `${p.prompt.trim()}, ${g}` : g)}>{g}</button>
+            ))}
+          </div>
+          <textarea value={p.prompt} onChange={(e) => p.onPrompt(e.target.value)} rows={2} style={{ width: '100%', resize: 'vertical' }}
+            placeholder={tr('e.g. dark techno, 130 bpm, rolling bass')} />
+          <label style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+            {tr('How close to the original')}: {Math.round(p.strength * 100)} %
+            <input type="range" min={0.1} max={1} step={0.05} value={p.strength} onChange={(e) => p.onStrength(Number(e.target.value))} style={{ width: '100%' }} />
+            <span style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)' }}><span>{tr('Free')}</span><span>{tr('Close')}</span></span>
+          </label>
+        </>
+      ))}
+      {step(4, tr('Make the remix'), (
+        <>
+          {!p.canCover && (
+            <div style={{ fontSize: 11.5, color: 'var(--yellow)', lineHeight: 1.45 }}>
+              {p.engineName} {tr('cannot work from a source song yet, so it would ignore your song.')} {tr('A remix needs the model "ACE-Step v1 (3.5B)" (an NVIDIA graphics card is recommended).')}{' '}
+              {p.canSwitchToCover && <button className="btn btn-ghost" style={{ fontSize: 11, padding: '1px 8px' }} onClick={p.onUseCoverEngine}>{tr('Use ACE-Step v1')}</button>}
+            </div>
+          )}
+          <div>
+            <button className="btn btn-primary" disabled={!p.canCreate || p.busy || !p.hasSong || !p.canCover} onClick={p.onCreate}>
+              {p.busy ? tr('Working…') : `⇄ ${tr('Make remix')}`}
+            </button>
+          </div>
+          <span style={hintStyle}>{tr('The finished remix appears in the list on the right, with the buttons for the Studio, Mastering and the Library.')}</span>
+        </>
+      ))}
+    </div>
+  )
+}
