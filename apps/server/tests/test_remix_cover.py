@@ -22,34 +22,9 @@ def test_multipart_has_every_part_and_the_audio_bytes():
     assert body.endswith(b"--" + boundary + b"--\r\n")
 
 
-def test_remix_cap_by_graphics_memory():
+def test_remix_needs_a_big_card_and_limits_the_song_length():
     from services.acecpp import remix_cap_seconds
-    assert remix_cap_seconds(4) == 30
-    assert remix_cap_seconds(8) == 90
+    assert remix_cap_seconds(4) == 0                      # too small: no remix
+    assert remix_cap_seconds(8) == 150
     assert remix_cap_seconds(24) == 600
-    assert remix_cap_seconds(0) == 90
-
-
-def test_long_remix_is_split_and_joined():
-    import io
-    import wave
-    import numpy as np
-    from services.acecpp import remix_pieces, join_wavs
-    assert remix_pieces(25, 30) == [(0.0, 25)]
-    pieces = remix_pieces(480, 60)
-    assert pieces[0] == (0.0, 60) and len(pieces) > 8
-    assert abs(sum(l for _, l in pieces) - 10 * (len(pieces) - 1) - 480) < 0.01      # overlaps of 2 s: the pieces cover the song
-    for (s1, l1), (s2, _) in zip(pieces, pieces[1:]):
-        assert abs((s1 + l1) - s2 - 10) < 0.01
-
-    def wav(sec, val):
-        b = io.BytesIO()
-        with wave.open(b, "wb") as w:
-            w.setnchannels(2); w.setsampwidth(2); w.setframerate(1000)
-            w.writeframes(np.full((sec * 1000, 2), val, dtype=np.int16).tobytes())
-        return b.getvalue()
-    out = join_wavs([wav(20, 1000), wav(20, 1000)], overlap=10, fade=2)
-    with wave.open(io.BytesIO(out)) as w:
-        assert w.getnframes() == 30000                              # 20 s + 20 s sharing 10 s = 30 s
-        data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
-        assert abs(int(data.min()) - 1000) < 30 and abs(int(data.max()) - 1000) < 30   # linear fade of equal signals: no dip
+    assert remix_cap_seconds(0) == 600                    # unknown memory: the engine's own error is shown if it fails

@@ -1547,20 +1547,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Mit ACE-Step 1.5 (nicht fast): derselbe Ablauf; falls die installierte Version den Quell-Song nicht kennt, erscheint die Warnung mit dem Hinweis auf das Update.
 - [ ] Mit MusicGen gewählt: Warnung, Knopf gesperrt, „Wechseln zu …“ schaltet auf ein installiertes ACE-Step-Modell.
 
-## 132. Version 1.0.64: Remix langer Songs auf kleinen Grafikkarten
+## 132. Version 1.0.67: Remix nur für große Modelle und Karten (nicht getestet)
 
-- [ ] Karte mit 4 GB: Remix eines langen Songs (8 Minuten) mit „ACE-Step 1.5 Turbo XL, fast“: kein Speicherfehler; die Fortschrittsanzeige zeigt „part 3 of 17“; am Ende ist der Remix so lang wie das Original (8 Minuten).
-- [ ] An den Übergängen der Stücke (alle ca. 28 s) keine Knackser, Melodie und Tempo laufen durch.
-- [ ] Im Log (Diagnose) steht „remix of …, N piece(s) of at most 30 s“; bei weiterem Speicherfehler „remix pieces are now at most … s“ und der nächste Versuch klappt.
-- [ ] Song über 10 Minuten: wird komplett geremixt (schnelle Turbo-Modelle).
-
-## 133. Version 1.0.65: Fortschrittsbalken beim Remix
-
-- [ ] Remix mit „ACE-Step 1.5 Turbo XL, fast“ eines langen Songs: der Balken füllt sich mit jedem Stück („part 3 of 17“), nach dem ersten Stück erscheint „about … left“; er springt nicht zurück.
-- [ ] Kurzer Song (ein Stück): der Balken läuft weich bis kurz vor Schluss und ist am Ende voll.
-
-## 134. Version 1.0.66: Glattere lange Remixe
-
-- [ ] Remix des 8-Minuten-Songs (4-GB-Karte): im Log steht „source: … bpm, key …“; Tempo und Tonart bleiben über den ganzen Remix gleich.
-- [ ] Keine Lautstärke-Einbrüche mehr an den Übergängen (vorher bei ca. 53 s, 122 s, …). Der Remix läuft von Anfang bis Ende als ein Track.
-- [ ] Der Stil driftet zwischen den Stücken nicht mehr stark; kleine Unterschiede sind möglich (jedes Stück wird einzeln gemacht).
+- [ ] Remix-Seite zeigt oben den gelben Hinweis „Noch nicht getestet“ mit der Bitte um Feedback.
+- [ ] Karte mit weniger als 8 GB (z. B. 4 GB) und ein schnelles Turbo-Modell: Hinweis „Diese Grafikkarte hat … GB Speicher …“, der Knopf „Remix erstellen“ ist gesperrt.
+- [ ] Karte mit ≥ 8 GB: Remix eines Songs bis ca. 150 s (8-12 GB), 240 s (16 GB) bzw. 600 s (24 GB) läuft in einem Stück, ohne Übergänge; zu langer Song: klare Meldung „This song is … s long …“.
+- [ ] Der Fortschrittsbalken bewegt sich während des Remix.

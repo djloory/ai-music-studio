@@ -3,6 +3,14 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.67
+
+### Changed
+
+- **Remix is for large ACE-Step models and graphics cards with enough memory.** A remix keeps the whole source song in the graphics memory, so it needs a card with at least 8 GB with the fast Turbo models (about 150 s of source song at 8-12 GB, 240 s at 16 GB, up to 10 minutes at 24 GB). On smaller cards the button is switched off with an explanation, and a song that is too long for the card is refused with a clear message.
+- The long-song splitting of 1.0.64-1.0.66 is removed again: pieces made on their own changed tempo and style at every join and did not sound like a remix.
+- Remix says **"Not tested yet"** on its page and asks for feedback (text is best).
+
 ## 1.0.66
 
 ### Fixed

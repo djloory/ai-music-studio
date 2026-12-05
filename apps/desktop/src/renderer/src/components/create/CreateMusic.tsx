@@ -623,6 +623,8 @@ export function CreateMusic(): React.ReactElement {
               strength={p.sourceStrength} onStrength={(v) => set('sourceStrength', v)}
               engineName={cur?.name ?? p.engine}
               canCover={COVER_ENGINES.includes(p.engine)}
+              tooSmall={fast && !!res?.vram_gb && res.vram_gb < 8}
+              vramGb={Math.round(res?.vram_gb ?? 0)}
               switchName={coverAlt?.name ?? ''}
               onUseCoverEngine={() => coverAlt && set('engine', coverAlt.id)}
               instrumental={p.instrumental} onInstrumental={(v) => set('instrumental', v)}

@@ -13,6 +13,8 @@ interface Props {
   onStrength: (v: number) => void
   engineName: string
   canCover: boolean               // the chosen model can work from a source track
+  tooSmall: boolean               // the fast engines: the graphics card has less than 8 GB (a remix keeps the whole song in its memory)
+  vramGb: number
   switchName: string               // a model that can do it and is usable here ('' = none)
   onUseCoverEngine: () => void
   instrumental: boolean
@@ -56,6 +58,10 @@ export function RemixWizard(p: Props): React.ReactElement {
           {pill(tr('Same notes, new instruments'), false, true)}
         </div>
       ))}
+      <div style={{ fontSize: 11.5, lineHeight: 1.45, padding: '7px 10px', borderRadius: 6, border: '1px solid var(--yellow)', color: 'var(--text-secondary)' }}>
+        <b style={{ color: 'var(--yellow)' }}>{tr('Not tested yet.')}</b>{' '}
+        {tr('Remix is new and could not be tested on every graphics card. It needs a large ACE-Step model and a graphics card with at least 8 GB of memory (the whole song is kept in it). Please tell us how it worked: github.com/pierrecinema/ai-music-studio/issues (text is best).')}
+      </div>
       {step(2, tr('Choose the song'), (
         <>
           {p.songPicker}
@@ -95,8 +101,13 @@ export function RemixWizard(p: Props): React.ReactElement {
               {p.switchName && <button className="btn btn-ghost" style={{ fontSize: 11, padding: '1px 8px' }} onClick={p.onUseCoverEngine}>{tr('Switch to')} {p.switchName}</button>}
             </div>
           )}
+          {p.canCover && p.tooSmall && (
+            <div style={{ fontSize: 11.5, color: 'var(--yellow)', lineHeight: 1.45 }}>
+              {tr('This graphics card has')} {p.vramGb} GB {tr('of memory. A remix needs at least 8 GB with the fast Turbo models, so it is switched off here.')}
+            </div>
+          )}
           <div>
-            <button className="btn btn-primary" disabled={!p.canCreate || p.busy || !p.hasSong || !p.canCover} onClick={p.onCreate}>
+            <button className="btn btn-primary" disabled={!p.canCreate || p.busy || !p.hasSong || !p.canCover || p.tooSmall} onClick={p.onCreate}>
               {p.busy ? tr('Working…') : `⇄ ${tr('Make remix')}`}
             </button>
           </div>
