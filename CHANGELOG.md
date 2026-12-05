@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.71
+
+### Changed
+
+- **Create → Takes:** Songs, Versions and Queue are now three number fields on one line (type the number directly) instead of steppers with plus and minus buttons that did not fit in a narrow window.
+
 ## 1.0.70
 
 ### Fixed

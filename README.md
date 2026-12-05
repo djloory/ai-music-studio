@@ -33,9 +33,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.70: Backend ready faster at start
+### New in 1.0.71: Number fields for Takes
 
-- The cleanup of leftover temp files no longer delays the start of the AI backend ("backend is offline" right after starting). Since 1.0.69: in **Create → ⇄ Remix** the big Create button is locked for models that cannot work from a song. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
+- In **Create** the number of songs, versions and queue runs are three number fields on one line: type the number directly. Since 1.0.70 the AI backend is ready sooner after the start (no "backend is offline" right away). Since 1.0.69: in **Create → ⇄ Remix** the big Create button is locked for models that cannot work from a song. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.
