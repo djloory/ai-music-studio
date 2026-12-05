@@ -16,7 +16,9 @@ const STEM_COLORS: Record<string, string> = {
   piano: '#d97706',
   guitar: '#059669',
   other: '#6b7280',
-  instrumental: '#0891b2'
+  instrumental: '#0891b2',
+  lead: '#a855f7',
+  backing: '#ec4899'
 }
 
 export function StemSplitter(): React.ReactElement {
@@ -31,6 +33,7 @@ export function StemSplitter(): React.ReactElement {
   const [result, setResult] = useState<StemResult | null>(null)
   const [model, setModel] = useState<'htdemucs' | 'htdemucs_ft' | 'mdx_extra' | 'htdemucs_6s' | 'mdx_vocals' | 'mdx_4stems'>('htdemucs_ft')
   const [stems, setStems] = useState<string[]>(['vocals', 'drums', 'bass', 'other'])
+  const [leadBacking, setLeadBacking] = useState(false)
   const dropRef = useRef<HTMLDivElement>(null)
   const [error, setError] = useState<string | null>(null)
   const [title, setTitle] = useState('')
@@ -88,7 +91,7 @@ export function StemSplitter(): React.ReactElement {
     setError(null); setSaved(null); setResult(null)
     setStage('Starting'); setElapsed(0)
     try {
-      const { job_id } = await api.stems.start({ filePath: file, model, stems })
+      const { job_id } = await api.stems.start({ filePath: file, model, stems, leadBacking: leadBacking && stems.includes('vocals') })
       jobId.current = job_id
       for (;;) {                                             // poll the backend once a second
         await new Promise((r) => setTimeout(r, 1000))
@@ -185,6 +188,13 @@ export function StemSplitter(): React.ReactElement {
                       {stemWord(st)}
                     </button>
                   ))}
+                  {stems.includes('vocals') && (
+                    <button disabled={isProcessing} onClick={() => setLeadBacking((v) => !v)}
+                      title={tr('Splits the vocals further into the lead voice and the backing voices. Needs "Fast vocal separation" in Settings → AI Engines; adds a little time.')}
+                      style={{ padding: '4px 10px', borderRadius: 4, border: `1px solid ${STEM_COLORS.backing}`, background: leadBacking ? STEM_COLORS.backing + '33' : 'transparent', color: leadBacking ? STEM_COLORS.backing : 'var(--text-muted)', cursor: 'pointer', fontSize: 11, fontWeight: leadBacking ? 600 : 400 }}>
+                      {tr('Lead + Backing')}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

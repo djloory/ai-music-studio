@@ -17,6 +17,8 @@ Drop a file on the page or choose one, or send a song here with the **Stem Split
 | **Quality** | 4 stems | processor / NVIDIA | Demucs |
 | **6 Stems** | adds piano and guitar | processor / NVIDIA | Demucs |
 
+**Lead + Backing:** next to the stem buttons, this option splits the *vocals* further into **Lead** (the main voice) and **Backing** (the backing voices). It needs *Fast vocal separation* (a small extra model of about 50 MB is downloaded the first time) and adds some time after the normal split; the two lanes replace the Vocals lane.
+
 Install the packages in [[Settings]] → AI Engines. A progress bar shows the percent and the device ("Done (DirectML)" = graphics card). **✕ Cancel** stops; one split runs at a time.
 
 ## The page
