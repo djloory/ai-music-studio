@@ -1502,3 +1502,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Löschen: der Eintrag verschwindet, die Instrumente spielen wieder aus den anderen Packs.
 - [ ] Eine falsche Datei (z. B. .txt umbenannt in .sf2) und eine Datei über 1,2 GB: verständliche Fehlermeldung, nichts wird kopiert.
 - [ ] Das RAM-Verhalten bei einem großen SoundFont (mehrere hundert MB) beobachten; App bleibt bedienbar.
+
+## 124. Version 1.0.56: Lead/Backing im selben Ordner
+
+- [ ] Stem-Splitter mit „Lead + Backing": Lead, Backing und die übrigen Spuren (Instrumental/Schlagzeug/Bass) liegen im selben Ordner (z. B. beim Speichern in die Bibliothek oder beim Öffnen des Ordners); alle Spuren spielen im Mixer.
