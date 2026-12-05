@@ -1547,8 +1547,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Mit ACE-Step 1.5 (nicht fast): derselbe Ablauf; falls die installierte Version den Quell-Song nicht kennt, erscheint die Warnung mit dem Hinweis auf das Update.
 - [ ] Mit MusicGen gewählt: Warnung, Knopf gesperrt, „Wechseln zu …“ schaltet auf ein installiertes ACE-Step-Modell.
 
-## 132. Version 1.0.64: Remix auf kleinen Grafikkarten
+## 132. Version 1.0.64: Remix langer Songs auf kleinen Grafikkarten
 
-- [ ] Karte mit 4 GB: Remix eines langen Songs (z. B. 8 Minuten) mit „ACE-Step 1.5 Turbo XL, fast“: kein Speicherfehler mehr, es erscheint der Hinweis „only the first 30 s of the song are used“; der Remix ist ca. 30 s lang.
-- [ ] Im Log (Diagnose) steht „Remix: only the first … s“; bei weiterem Speicherfehler „the remix now uses the first … s“ und der nächste Versuch klappt.
-- [ ] Karte mit viel Speicher (≥ 24 GB): keine Kürzung, der ganze Song wird remixt.
+- [ ] Karte mit 4 GB: Remix eines langen Songs (8 Minuten) mit „ACE-Step 1.5 Turbo XL, fast“: kein Speicherfehler; die Fortschrittsanzeige zeigt „part 3 of 17“; am Ende ist der Remix so lang wie das Original (8 Minuten).
+- [ ] An den Übergängen der Stücke (alle ca. 28 s) keine Knackser, Melodie und Tempo laufen durch.
+- [ ] Im Log (Diagnose) steht „remix of …, N piece(s) of at most 30 s“; bei weiterem Speicherfehler „remix pieces are now at most … s“ und der nächste Versuch klappt.
+- [ ] Song über 10 Minuten: wird komplett geremixt (schnelle Turbo-Modelle).
