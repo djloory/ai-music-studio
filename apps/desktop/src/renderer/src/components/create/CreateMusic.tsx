@@ -165,6 +165,9 @@ function Segmented<T extends string>({ value, onChange, options }: {
   )
 }
 
+// the models that can make a remix (cover) of a source song: ACE-Step v1, 1.5 Turbo and the fast (acestep.cpp) Turbo models
+const COVER_ENGINES = ['ace-step-cpp-xl', 'ace-step-cpp', 'ace-step-1.5', 'ace-step']
+
 const AUDIO_FILE = /\.(wav|mp3|flac|ogg|m4a|aac|aiff?|opus)$/i
 
 // A file of the computer: chosen with the dialog, or dragged in from the Explorer or from the takes below.
@@ -559,6 +562,7 @@ export function CreateMusic(): React.ReactElement {
   }
 
   const unusedLoras = loras.filter((l) => !(l.id in p.selectedLoras))
+  const coverAlt = COVER_ENGINES.map((id) => engines.find((e) => e.id === id)).find((e) => e && e.usable && e.installed !== false)
   const studio = mode !== 'simple'          // the loop mode has all settings of the studio mode
   const loopMode = mode === 'loop'
 
@@ -618,9 +622,11 @@ export function CreateMusic(): React.ReactElement {
               prompt={p.prompt} onPrompt={(v) => set('prompt', v)} chips={chips}
               strength={p.sourceStrength} onStrength={(v) => set('sourceStrength', v)}
               engineName={cur?.name ?? p.engine}
-              canCover={p.engine === 'ace-step'}
-              canSwitchToCover={engines.some((e) => e.id === 'ace-step' && e.usable)}
-              onUseCoverEngine={() => set('engine', 'ace-step')}
+              canCover={COVER_ENGINES.includes(p.engine)}
+              switchName={coverAlt?.name ?? ''}
+              onUseCoverEngine={() => coverAlt && set('engine', coverAlt.id)}
+              instrumental={p.instrumental} onInstrumental={(v) => set('instrumental', v)}
+              lyrics={p.lyrics} onLyrics={(v) => set('lyrics', v)}
               busy={busy} canCreate={!!canCreate} onCreate={create} />
           </section>
         ) : (

@@ -1538,3 +1538,11 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Mit einem anderen Modell als ACE-Step v1 (z. B. ACE-Step 1.5): gelbe Warnung, der Knopf „Remix erstellen“ ist gesperrt; „ACE-Step v1 verwenden“ schaltet um (nur wenn installiert).
 - [ ] (nur mit NVIDIA-Karte und ACE-Step v1) Einen Song wählen, Stil „dark techno“, Regler 70 %: der Remix erscheint in den Takes mit den Knöpfen für Studio, Mastering und Bibliothek; Regler weiter links = freier, weiter rechts = näher am Original.
 - [ ] Wechsel zurück auf Simple / Studio / Loops: die Seiten funktionieren wie vorher.
+
+## 131. Version 1.0.63: Remix mit allen ACE-Step-Modellen
+
+- [ ] Create → ⇄ Remix mit „ACE-Step 1.5 Turbo, fast“ (oder XL): einen kurzen Song (1 bis 2 Minuten) wählen, Stil „dark techno“, Regler auf 80 %: der Remix klingt nach dem Stil, die Melodie ist erkennbar; die Länge entspricht dem Original.
+- [ ] Regler auf 20 % („frei“): deutlich freier; Regler 100 %: sehr nah am Original. Im Log (Einstellungen → Diagnose) steht „remix of … cover-nofsq / cover, source strength …“.
+- [ ] Häkchen „Instrumental-Remix“: ohne Stimme. Ohne Häkchen mit eingefügtem Text: Gesang nach dem Text.
+- [ ] Mit ACE-Step 1.5 (nicht fast): derselbe Ablauf; falls die installierte Version den Quell-Song nicht kennt, erscheint die Warnung mit dem Hinweis auf das Update.
+- [ ] Mit MusicGen gewählt: Warnung, Knopf gesperrt, „Wechseln zu …“ schaltet auf ein installiertes ACE-Step-Modell.
