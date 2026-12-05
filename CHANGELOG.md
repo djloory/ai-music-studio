@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.61
+
+### Fixed
+
+- **Create: ACE-Step v1 is greyed out and marked "not installed" when it is not installed**, like MusicGen, AudioLDM 2 and MusicLDM since 1.0.60 (reported by a user: engines that are not installed looked selectable and the header said "Engine ready").
+
 ## 1.0.60
 
 ### Fixed

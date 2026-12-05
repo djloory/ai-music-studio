@@ -1527,3 +1527,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Nur ACE-Step 1.5 installiert: im Create-Dropdown stehen MusicGen (small/medium/large), AudioLDM 2 und MusicLDM als „nicht installiert“ und sind nicht wählbar.
 - [ ] Nach „Light music generators“ installieren (Einstellungen → AI-Engines) sind sie wählbar.
+
+## 129. Version 1.0.61: ACE-Step v1 in Create
+
+- [ ] Nur ACE-Step 1.5 installiert: „ACE-Step v1 (3.5B)“ steht im Create-Dropdown als „nicht installiert“ und ist ausgegraut; die Kopfzeile zeigt nicht „Engine bereit“, wenn so eine Engine gewählt wäre.
