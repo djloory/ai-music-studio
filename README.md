@@ -30,12 +30,13 @@ No programming, no command line: just the installer. **Windows 10/11 (64-bit) on
 AI Music Studio is free and stays free, made in my spare time. If it saves you time or makes you a track you love, you can buy me a coffee. It keeps the project going: new features, more AI models and code signing for the installer. A ⭐ on GitHub helps too!
 
 [![Buy me a coffee with PayPal](https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-PayPal-0070ba?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/djpedroflores)
+[![Buy me a coffee with Buy Me a Coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/pierrecityu)
 
 ## What's new
 
-### New in 1.0.72: Three looks, shortcuts "Ableton Live"
+### New in 1.0.73: Buy me a coffee
 
-- The *Swiss* look is gone: Settings → Appearance has Dark, Light and Hardware rack. The shortcut layout is called *Ableton Live*. Since 1.0.71: Songs, Versions and Queue in Create are number fields on one line. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
+- *Settings → About* has a second way to support the project next to PayPal. Since 1.0.72: the *Swiss* look is gone and the shortcut layout is called *Ableton Live*. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.

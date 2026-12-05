@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.73
+
+### New
+
+- **Settings → About:** next to *Donate with PayPal* there is now a **Buy me a coffee** button (Buy Me a Coffee page of the project).
+
 ## 1.0.72
 
 ### Changed
