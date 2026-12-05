@@ -1517,3 +1517,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Oberfläche auf Deutsch: überall „AI“ statt „KI“ (z. B. „AI-Engines“, „AI-Chat“); auf Russisch „AI“ statt „ИИ“.
 - [ ] Einen Song erzeugen und in die Bibliothek speichern, App und Server beenden, die Datei in `%TEMP%\ams_music` auf älter als einen Tag setzen (Änderungsdatum), App starten: die Kopie im Temp-Ordner ist weg, der Song in der Bibliothek bleibt.
 - [ ] Eine nicht gespeicherte, alte Datei in `%TEMP%\ams_music` bleibt liegen.
+
+## 127. Version 1.0.59: Temp-Aufräumen mit Prüfsumme
+
+- [ ] Wie Abschnitt 126: eine identische, alte Kopie in `%TEMP%\ams_music` ist nach dem Start weg.
+- [ ] Eine alte Datei in `%TEMP%\ams_music`, die genauso groß ist wie ein Song der Bibliothek, aber anderen Inhalt hat (z. B. andere Datei umbenennen und auf gleiche Größe bringen), bleibt liegen.
