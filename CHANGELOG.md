@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.65
+
+### Fixed
+
+- **Remix with the fast Turbo models showed no progress bar and no time left.** The engine reports no steps, so the bar now follows the pieces of the song that are done (a long song is remixed in pieces) and, inside a piece, the elapsed time; the "about … left" estimate appears after the first piece.
+
 ## 1.0.64
 
 ### Fixed

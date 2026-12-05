@@ -1553,3 +1553,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] An den Übergängen der Stücke (alle ca. 28 s) keine Knackser, Melodie und Tempo laufen durch.
 - [ ] Im Log (Diagnose) steht „remix of …, N piece(s) of at most 30 s“; bei weiterem Speicherfehler „remix pieces are now at most … s“ und der nächste Versuch klappt.
 - [ ] Song über 10 Minuten: wird komplett geremixt (schnelle Turbo-Modelle).
+
+## 133. Version 1.0.65: Fortschrittsbalken beim Remix
+
+- [ ] Remix mit „ACE-Step 1.5 Turbo XL, fast“ eines langen Songs: der Balken füllt sich mit jedem Stück („part 3 of 17“), nach dem ersten Stück erscheint „about … left“; er springt nicht zurück.
+- [ ] Kurzer Song (ein Stück): der Balken läuft weich bis kurz vor Schluss und ist am Ende voll.
