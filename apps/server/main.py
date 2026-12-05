@@ -80,13 +80,17 @@ except ImportError:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    try:        # leftover copies in the temp folder that already lie in the library
-        from services.library import cleanup_temp_duplicates
-        n = await asyncio.to_thread(cleanup_temp_duplicates)
-        if n:
-            logging.getLogger(__name__).info("removed %d duplicate temp files", n)
-    except Exception:
-        logging.getLogger(__name__).exception("temp cleanup failed")
+    def _temp_cleanup() -> None:        # leftover copies in the temp folder that already lie in the library
+        try:
+            from services.library import cleanup_temp_duplicates
+            n = cleanup_temp_duplicates()
+            if n:
+                logging.getLogger(__name__).info("removed %d duplicate temp files", n)
+        except Exception:
+            logging.getLogger(__name__).exception("temp cleanup failed")
+    # in the background: with many large files in the temp folder the checksums take a while, and the app must not wait for them
+    # to find the server (it showed "the AI backend is offline" meanwhile)
+    asyncio.get_running_loop().run_in_executor(None, _temp_cleanup)
     if mcp_sdk_server is None:
         yield
         return
