@@ -14,7 +14,7 @@
 - **Take songs apart:** every stem in its own lane ([[Stem Splitter]]); a whole song, melody, bass or drums into MIDI with tempo, key and chords ([[Audio to MIDI]]).
 - **Mix and master:** a mixer with a mix assistant, a full mastering workspace with an assistant, and album mastering ([[Mixer]], [[Mastering]]).
 - **Ask and automate:** an AI chat that can use the app ([[AI Chat]]) and an MCP server for AI agents ([[MCP]]).
-- **Easy to run:** a setup assistant installs the AI engines, automatic updates, eight languages, four looks, Ableton Live 12 or Cubase shortcuts ([[Installation and Setup]], [[Settings]]).
+- **Easy to run:** a setup assistant installs the AI engines, automatic updates, eight languages, three looks, Ableton Live or Cubase shortcuts ([[Installation and Setup]], [[Settings]]).
 
 All changes: [release notes](https://github.com/pierrecinema/ai-music-studio/releases).
 
@@ -46,7 +46,7 @@ The menu on the left of the app, from top to bottom:
 | ☁ Cloud Rendering (Pro) | [[Coming Soon]] (optional, everything else stays free and local) |
 | ⚙ [[Settings]] | Language, AI keys, AI engines, hardware, models, shortcuts, audio, MIDI, looks, updates, about |
 
-Also: the [[Top Bar]] (File menu, transport, BPM, AUTO SYNC, metronome), [[Keyboard Shortcuts]] (Ableton Live 12 or Cubase layout), [[Feedback and Troubleshooting]] and [[MCP]] (let AI agents use the app).
+Also: the [[Top Bar]] (File menu, transport, BPM, AUTO SYNC, metronome), [[Keyboard Shortcuts]] (Ableton Live or Cubase layout), [[Feedback and Troubleshooting]] and [[MCP]] (let AI agents use the app).
 
 ---
 *This wiki is generated from the folder `docs/wiki` in the repository and updated with every release.*

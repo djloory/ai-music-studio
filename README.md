@@ -33,9 +33,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.71: Number fields for Takes
+### New in 1.0.72: Three looks, shortcuts "Ableton Live"
 
-- In **Create** the number of songs, versions and queue runs are three number fields on one line: type the number directly. Since 1.0.70 the AI backend is ready sooner after the start (no "backend is offline" right away). Since 1.0.69: in **Create → ⇄ Remix** the big Create button is locked for models that cannot work from a song. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
+- The *Swiss* look is gone: Settings → Appearance has Dark, Light and Hardware rack. The shortcut layout is called *Ableton Live*. Since 1.0.71: Songs, Versions and Queue in Create are number fields on one line. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.
@@ -79,7 +79,7 @@ Everything below works today, on your own PC, without an account. The menu on th
 |---|---|
 | **✨ Create Music** | Songs from a style description and lyrics (with vocals, instrumental or a cappella), seamless loops of 1–16 bars that start on beat 1, in *Simple*, *Studio* or *Loops* mode. Lyrics editor with section buttons, auto structure and AI lyrics; the built-in singers of the Vocal Editor can sing your song; three 10-second voice previews; LoRA styles (import, search on Hugging Face, train your own); a source or reference song by drag and drop; several takes with waveforms, seeds and a queue. Every take goes to the Studio, Mastering, the Stem Splitter or Audio → MIDI with one click. |
 | **🎵 Library** | Every song, loop, stem and sample with tempo, tags and its prompt; search by name, tag or BPM (`120-130`); favourites; your Ableton library and other sample folders; export as WAV 16/24/32 bit, AIFF, FLAC or MP3; *Start on beat 1*; to the Studio, Mastering, Stem Splitter or MIDI. |
-| **⊞ Studio** | The arrangement (DAW): audio and MIDI tracks, drag and drop from the Library or Explorer, loop range, markers, tempo and time-signature track, snap grid with a magnet, scissors tool, warp markers, AUTO SYNC of everything to the project tempo, multi-select, copy / paste / duplicate, clip fades and gain, volume / pan / plugin automation lanes, return tracks with sends, group tracks, track colours, undo / redo, save and open projects. Recording: arm tracks, count-in, punch in / out, loop recording with comping, audio input choice, MIDI keyboard recording. The **Piano Roll sits right under the tracks**; the effects of the selected track are rack modules with knobs at the right. VST3 / VST2 effects (64-bit and 32-bit) and instruments on tracks and the master, ASIO output. Shortcuts of Ableton Live 12 or Cubase. |
+| **⊞ Studio** | The arrangement (DAW): audio and MIDI tracks, drag and drop from the Library or Explorer, loop range, markers, tempo and time-signature track, snap grid with a magnet, scissors tool, warp markers, AUTO SYNC of everything to the project tempo, multi-select, copy / paste / duplicate, clip fades and gain, volume / pan / plugin automation lanes, return tracks with sends, group tracks, track colours, undo / redo, save and open projects. Recording: arm tracks, count-in, punch in / out, loop recording with comping, audio input choice, MIDI keyboard recording. The **Piano Roll sits right under the tracks**; the effects of the selected track are rack modules with knobs at the right. VST3 / VST2 effects (64-bit and 32-bit) and instruments on tracks and the master, ASIO output. Shortcuts of Ableton Live or Cubase. |
 | **🎹 Piano Roll** | Draw, select, move, quantize (strength, swing) and erase notes, velocity lane, note length, **keys on the left or a keyboard below with the notes coming down**, record from the screen keys or a MIDI keyboard, import and export MIDI files. |
 | **🎤 Vocal Editor** | Your MIDI melody sung with your lyrics: **39 built-in voices of 20 singers with names**, in the styles Pop, Rock, Ballad, Soul and Rap; hear every voice and every style first; the syllables sit right on the notes; DiffSinger voices for exact notes; the finished vocal lands on a new track with the style's effects. |
 | **🎻 AI Instruments** | A stage with six musicians: **Composer** (writes a MIDI song), **Drummer**, **Bass player** and **Guitarist** (a virtual band that follows your chords), **Orchestra** (13 AI-played instruments) and **AI soloist**. Preview before it goes into the song, *3 ideas*, *Add the whole band*, and *AI render* for a real-sounding recording. Sound packs with recorded instruments (Band, GeneralUser GS, MuseScore General, Salamander piano, VSCO-2 orchestra). |
@@ -88,7 +88,7 @@ Everything below works today, on your own PC, without an account. The menu on th
 | **♪ Audio → MIDI** | A whole song, or just its melody, bassline or drums, becomes editable MIDI: each part with the method that suits it (one-voice lines for vocals and bass, chords for piano and guitar, kick / snare / hi-hat for drums), on the bars and beats of the song, with its tempo, key and chords. A table shows every part with note preview, instrument and how sure the detection is; into the Studio with an optional chord track and chord markers. |
 | **◎ Mastering** | A full mastering workspace: an AI assistant that measures the song against the genre and suggests settings with reasons; EQ, dynamic EQ, compressor, multiband, saturation / exciter, stereo, true-peak limiter to a loudness target, master gain; cut, fade, normalise; LUFS / true peak / spectrum / goniometer before and after with same-loudness A/B; reference match; **album mastering** (several songs on one timeline, even loudness, transitions); export in 8 formats with metadata. |
 | **💬 AI Chat** (panel on the right) | A music assistant for chords, lyrics and ideas that can also use the app (make a track, add notes, change the tempo). Claude, ChatGPT, Gemini, Grok, Ollama or a local server (LM Studio, KoboldCpp, llama.cpp). |
-| **⚙ Settings** | Language (English, German, French, Spanish, Italian, Portuguese, Russian, Chinese), VST plugins, AI keys, **AI Engines** (install the local models with one click), hardware rating of your PC, models folder and disk space, shortcuts, audio (devices, ASIO, sample rate, buffer, test tone, CPU load, sound packs), MIDI devices with ready mappings and MIDI learn, four looks, updates. |
+| **⚙ Settings** | Language (English, German, French, Spanish, Italian, Portuguese, Russian, Chinese), VST plugins, AI keys, **AI Engines** (install the local models with one click), hardware rating of your PC, models folder and disk space, shortcuts, audio (devices, ASIO, sample rate, buffer, test tone, CPU load, sound packs), MIDI devices with ready mappings and MIDI learn, three looks, updates. |
 
 **Also:** the top bar with File menu, transport, BPM, AUTO SYNC, metronome and time signature; a **setup assistant** that installs the AI engines for you on the first start; automatic updates; and an **MCP server** so AI agents can use the whole app (`http://127.0.0.1:38765/mcp`). It runs on the CPU and is faster on NVIDIA (CUDA) and AMD / Intel graphics cards (DirectML), also on 8 GB VRAM / 12 GB RAM PCs. [Every menu and function in detail: the wiki.](https://github.com/pierrecinema/ai-music-studio/wiki)
 
@@ -165,18 +165,13 @@ These menu items are dimmed in the app and open a *Coming soon* page.
 
 ### Looks
 
-*Settings → Appearance* has four looks. Here is the same Studio project in each of them:
-
-<img src="docs/screenshots/looks-all-v1.png" alt="The Studio in all four looks" width="100%">
+*Settings → Appearance* has three looks:
 
 <img src="docs/screenshots/layout-dark-v1.png" alt="Look: Dark" width="100%">
 **Dark** – the standard look.
 
 <img src="docs/screenshots/layout-light-v1.png" alt="Look: Light" width="100%">
 **Light** – the same layout on a light background.
-
-<img src="docs/screenshots/layout-swiss-v1.png" alt="Look: Swiss" width="100%">
-**Swiss** – white and black, big heavy numbers for position and tempo, the transport as big black blocks, large capital track names, no rounded corners, orange as the only colour, the menu as a bar along the bottom.
 
 <img src="docs/screenshots/layout-rack-v1.png" alt="Look: Hardware rack" width="100%">
 **Hardware rack** – grey device fronts with screws, a wide green LCD for position and tempo, the menu at the side as rack keys, the selected track's effects as rack modules with knobs at the right.
@@ -188,8 +183,8 @@ These menu items are dimmed in the app and open a *Coming soon* page.
 | <img src="docs/screenshots/settings-ai-engines-v1.png" alt="Settings → AI Engines" width="100%"><br>**AI Engines** – install the local AI models with one click | <img src="docs/screenshots/settings-hardware-v1.png" alt="Settings → Hardware" width="100%"><br>**Hardware** – what this PC can run, and how fast |
 | <img src="docs/screenshots/settings-audio-v1.png" alt="Settings → Audio" width="100%"><br>**Audio** – devices, export sample rate, buffer size and sound packs | <img src="docs/screenshots/settings-plugins-v1.png" alt="Settings → Plugins" width="100%"><br>**Plugins** – your VST3 and VST2 plugins, found automatically |
 | <img src="docs/screenshots/settings-models-v1.png" alt="Settings → Models" width="100%"><br>**Models** – downloaded models, sizes and the models folder | <img src="docs/screenshots/settings-ai-v1.png" alt="Settings → AI" width="100%"><br>**AI** – Claude, ChatGPT, Gemini, Grok, Ollama or a local server for the AI chat |
-| <img src="docs/screenshots/settings-shortcuts-v1.png" alt="Settings → Shortcuts" width="100%"><br>**Shortcuts** – Ableton Live 12 or Cubase key layout | <img src="docs/screenshots/settings-general-v1.png" alt="Settings → General" width="100%"><br>**General** – language |
-| <img src="docs/screenshots/settings-appearance-v1.png" alt="Settings → Appearance" width="100%"><br>**Appearance** – Dark, Light, Swiss or Hardware rack | <img src="docs/screenshots/settings-updates-v1.png" alt="Settings → Updates" width="100%"><br>**Updates** – automatic updates from GitHub releases |
+| <img src="docs/screenshots/settings-shortcuts-v1.png" alt="Settings → Shortcuts" width="100%"><br>**Shortcuts** – Ableton Live or Cubase key layout | <img src="docs/screenshots/settings-general-v1.png" alt="Settings → General" width="100%"><br>**General** – language |
+| <img src="docs/screenshots/settings-appearance-v1.png" alt="Settings → Appearance" width="100%"><br>**Appearance** – Dark, Light or Hardware rack | <img src="docs/screenshots/settings-updates-v1.png" alt="Settings → Updates" width="100%"><br>**Updates** – automatic updates from GitHub releases |
 
 **Found a problem?** ([guide, German](docs/TESTING.md)) Reports are very welcome, especially from PCs with **NVIDIA cards**: open *Feedback → Record a detailed log*, reproduce the problem, then attach the saved log to a GitHub issue. Nothing is sent automatically.
 

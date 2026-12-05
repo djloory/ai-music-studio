@@ -156,7 +156,7 @@ export function ShortcutsTab(): React.ReactElement {
       </div>
 
       <div style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.5 }}>
-        {tr('Only shortcuts for features this app has are included (no loop, quantize or comping yet). “—” means that DAW has no default key for the action.\n        Ableton keys follow the Live 12 manual; Cubase keys are the default key commands (Cubase 11 list, newer versions may differ).\n        Undo and redo cover project changes (tracks, clips, notes, tempo).')}
+        {tr('Only shortcuts for features this app has are included (no loop, quantize or comping yet). “—” means that DAW has no default key for the action.\n        Ableton keys follow the Live manual; Cubase keys are the default key commands (Cubase 11 list, newer versions may differ).\n        Undo and redo cover project changes (tracks, clips, notes, tempo).')}
       </div>
     </div>
   )

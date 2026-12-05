@@ -81,11 +81,11 @@ export interface Preset {
   keys: Record<string, string[]>
 }
 
-// Ableton Live 12: official manual, chapter "Live Keyboard Shortcuts" (Windows).
+// Ableton Live: official manual, chapter "Live Keyboard Shortcuts" (Windows).
 // Cubase: default key commands (Steinberg forum list, Cubase 11; newer versions may differ).
 export const PRESETS: Record<PresetId, Preset> = {
   ableton: {
-    name: 'Ableton Live 12',
+    name: 'Ableton Live',
     description: 'Space, F9 record, O metronome, Ctrl+T new audio track, B draw mode, Ctrl+Y redo',
     keys: {
       'transport.playStop': ['Space'],
