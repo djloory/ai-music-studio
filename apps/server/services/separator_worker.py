@@ -17,6 +17,7 @@ import inspect
 import json
 import logging
 import os
+import re
 import sys
 
 
@@ -112,10 +113,15 @@ def main() -> int:
             for stem in FOUR:
                 if f"({stem})" in name:
                     result[stem] = f
-        elif "(vocals)" in name or ("vocals" in name and "instrumental" not in name):
-            result["vocals"] = f
-        elif "(instrumental)" in name or "instrumental" in name:
-            result["instrumental"] = f
+        else:
+            # the stem is named in the LAST (...) of the file name: an input that was itself a "(Vocals)" stem
+            # (Lead + Backing splits that file again) makes "(vocals)" appear twice in the output name
+            tags = re.findall(r"\(([^()]+)\)", name)
+            tag = tags[-1] if tags else ""
+            if tag == "vocals" or (not tags and "vocals" in name and "instrumental" not in name):
+                result["vocals"] = f
+            elif tag == "instrumental" or "instrumental" in name:
+                result["instrumental"] = f
     if not result:
         say(error=f"No output files were found ({files}).")
         return 1
