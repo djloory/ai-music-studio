@@ -93,6 +93,11 @@ def run_mdx(req: StemSplitRequest, report, job: dict | None = None, input_path: 
     os.makedirs(out_dir, exist_ok=True)
     model_dir = os.environ.get("AMS_SEP_MODELS") or os.path.join(os.path.expanduser("~"), ".ai-music-studio", "separator")
     reqfile = os.path.join(out_dir, "request.json")
+    if input_path:                                                   # a neutral file name: the output names add "(Vocals)" etc.
+        import shutil
+        neutral = os.path.join(out_dir, "karaoke_in.wav")
+        shutil.copyfile(input_path, neutral)
+        input_path = neutral
     with open(reqfile, "w", encoding="utf-8") as f:
         json.dump({"input": input_path or req.filePath, "out_dir": out_dir, "model_dir": model_dir, "fast": True,
                    "mode": "4stems" if req.model == "mdx_4stems" and not model else "vocals",

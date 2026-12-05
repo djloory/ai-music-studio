@@ -1488,3 +1488,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Stem-Splitter: Modell „Vocals + Instrumental" oder „4 Stems auf der Grafikkarte", Button „Lead + Backing" einschalten, Song trennen: statt „Vocals" erscheinen die Spuren „Lead" und „Backing" (beim ersten Mal lädt ein kleines Modell, ca. 50 MB).
 - [ ] Hörprobe: Lead hat die Hauptstimme, Backing die Begleitstimmen (Qualität bewerten); Instrumental/Drums/Bass wie vorher.
 - [ ] Ohne Häkchen läuft alles wie bisher. Mit Demucs-Modellen ohne „Fast vocal separation" kommt eine verständliche Meldung.
+
+## 122. Version 1.0.54: Lead + Backing korrigiert
+
+- [ ] Stem-Splitter, „Lead + Backing" an: es erscheinen Lead (Hauptstimme, deutlich hörbar), Backing (Begleit-/Chorstimmen) und Instrumental. Lead ist nicht mehr fast stumm.
+- [ ] ▶-Knopf der Spuren: das Dreieck sitzt mittig im Kreis, beim Abspielen ein Quadrat.

@@ -237,8 +237,11 @@ export function StemMixer({ stems, colors, labels, title, source }: Props): Reac
               <StemWave buffer={loaded ? (loaded[names.indexOf(n)] ?? null) : null} color={c} height={40} time={pos} onSeek={seek} dim={!on} />
               <input type="range" min={0} max={1.5} step={0.01} value={s.volume} style={{ width: 90 }} title={`${tr('Volume')}: ${Math.round(s.volume * 100)} %`}
                 onChange={(e) => set(n, { volume: Number(e.target.value) })} onDoubleClick={() => set(n, { volume: 1 })} />
-              <button className="btn btn-ghost" style={{ ...small, borderRadius: '50%', width: 28, height: 28, padding: 0, background: only && playing ? c : undefined, color: only && playing ? 'white' : undefined }}
-                title={tr('Hear only this stem')} onClick={() => hearOnly(n)}>{only && playing ? '■' : '▶'}</button>
+              <button className="btn btn-ghost" style={{ ...small, borderRadius: '50%', width: 28, height: 28, padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: only && playing ? c : undefined, color: only && playing ? 'white' : undefined }}
+                title={tr('Hear only this stem')} onClick={() => hearOnly(n)}>
+                {/* drawn, not a text glyph: the glyph sits off-centre in the circle (the triangle is nudged right so it looks centred) */}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{only && playing ? <rect x="2" y="2" width="8" height="8" rx="1" /> : <path d="M3.5 1.5 L10.5 6 L3.5 10.5 Z" />}</svg>
+              </button>
               <button className="btn btn-ghost" style={{ ...small, padding: '3px 9px' }} title={tr('More: MIDI, Studio, Mastering')} onClick={() => setMenu(menu === n ? null : n)}>⋯</button>
               {menu === n && (
                 <div style={{ position: 'absolute', right: 10, top: 'calc(100% - 4px)', zIndex: 20, display: 'flex', flexDirection: 'column', gap: 2, padding: 6, borderRadius: 8,

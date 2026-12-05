@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.53: lead and backing vocals
+### New in 1.0.54: Lead + Backing fixed
 
-- **Stem Splitter** can split the vocals into the **lead voice** and the **backing voices** (button *Lead + Backing*).
+- **Stem Splitter**: *Lead + Backing* now returns the main voice and the backing voices correctly; the ▶ button of a lane is centred.
+- Since 1.0.53: the Stem Splitter can split the vocals into the **lead voice** and the **backing voices** (button *Lead + Backing*).
 - Since 1.0.52: **Create** has a new section button **[Instrumental Break]** under the lyrics.
 - Since 1.0.51: the **Linux AppImage** gets the in-app update (checked at start and once a day, or by hand in Settings), like the Windows version.
 - Since 1.0.50: **Create** no longer shows the hardware cards while a song is made; the load is in the small display at the bottom of the left menu.
