@@ -49,7 +49,7 @@ export interface MusicJob {
 }
 export interface MusicEngineInfo {
   id: string; name: string; kind: 'built-in' | 'planned'; description: string; license: string
-  vocals: boolean; max_seconds: number; status: 'ready' | 'slow' | 'unavailable'; reason: string; usable: boolean
+  vocals: boolean; max_seconds: number; status: 'ready' | 'slow' | 'unavailable'; reason: string; usable: boolean; installed?: boolean
   min_ram: number; vram: number; note: string; recommended?: boolean; accel?: string
 }
 export interface Usage {

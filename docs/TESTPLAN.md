@@ -1522,3 +1522,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Wie Abschnitt 126: eine identische, alte Kopie in `%TEMP%\ams_music` ist nach dem Start weg.
 - [ ] Eine alte Datei in `%TEMP%\ams_music`, die genauso groß ist wie ein Song der Bibliothek, aber anderen Inhalt hat (z. B. andere Datei umbenennen und auf gleiche Größe bringen), bleibt liegen.
+
+## 128. Version 1.0.60: nicht installierte Engines in Create
+
+- [ ] Nur ACE-Step 1.5 installiert: im Create-Dropdown stehen MusicGen (small/medium/large), AudioLDM 2 und MusicLDM als „nicht installiert“ und sind nicht wählbar.
+- [ ] Nach „Light music generators“ installieren (Einstellungen → AI-Engines) sind sie wählbar.
