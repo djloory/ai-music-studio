@@ -1531,3 +1531,10 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 129. Version 1.0.61: ACE-Step v1 in Create
 
 - [ ] Nur ACE-Step 1.5 installiert: „ACE-Step v1 (3.5B)“ steht im Create-Dropdown als „nicht installiert“ und ist ausgegraut; die Kopfzeile zeigt nicht „Engine bereit“, wenn so eine Engine gewählt wäre.
+
+## 130. Version 1.0.62: Create → Remix
+
+- [ ] Create hat rechts von Loops den Tab „⇄ Remix“: vier Schritte (Was möchtest du? / Song wählen / Welcher Stil? / Remix erstellen). Mashup und „Gleiche Noten, neue Instrumente“ stehen blass mit „(bald)“.
+- [ ] Mit einem anderen Modell als ACE-Step v1 (z. B. ACE-Step 1.5): gelbe Warnung, der Knopf „Remix erstellen“ ist gesperrt; „ACE-Step v1 verwenden“ schaltet um (nur wenn installiert).
+- [ ] (nur mit NVIDIA-Karte und ACE-Step v1) Einen Song wählen, Stil „dark techno“, Regler 70 %: der Remix erscheint in den Takes mit den Knöpfen für Studio, Mastering und Bibliothek; Regler weiter links = freier, weiter rechts = näher am Original.
+- [ ] Wechsel zurück auf Simple / Studio / Loops: die Seiten funktionieren wie vorher.

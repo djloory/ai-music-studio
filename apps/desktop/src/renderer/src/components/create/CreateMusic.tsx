@@ -7,6 +7,7 @@ import { apiKeyFor, useAIStore } from '../../stores/ai.store'
 import { useProjectStore } from '../../stores/project.store'
 import { useUIStore } from '../../stores/ui.store'
 import { TakeRow } from './TakeRow'
+import { RemixWizard } from './RemixWizard'
 import { HelpMark } from './HelpMark'
 import { hp } from './createHelp'
 import { LoraBrowser } from './LoraBrowser'
@@ -325,7 +326,7 @@ function SingerVoiceSelect({ value, onChange }: { value: string; onChange: (v: s
 
 export function CreateMusic(): React.ReactElement {
   const [p, setP] = useState<MusicParams>(DEFAULT_PARAMS)
-  const [mode, setModeRaw] = useState<'simple' | 'studio' | 'loop'>('studio')
+  const [mode, setModeRaw] = useState<'simple' | 'studio' | 'loop' | 'remix'>('studio')
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const [engine, setEngine] = useState<EngineState | null>(null)
   const [engineError, setEngineError] = useState('')
@@ -364,8 +365,9 @@ export function CreateMusic(): React.ReactElement {
     setP((s) => ({ ...s, [k]: v })), [])
   // Loop is a mode of its own (one of our main functions): it makes loops, instrumental by default; the other modes
   // make songs
-  const setMode = (m: 'simple' | 'studio' | 'loop'): void => {
+  const setMode = (m: 'simple' | 'studio' | 'loop' | 'remix'): void => {
     setModeRaw(m)
+    if (m === 'remix') setP((s) => ({ ...s, loop: false, sourceTask: 'cover', instrumental: false, acapella: false }))
     if (m === 'loop') setP((s) => ({ ...s, loop: true, instrumental: s.loop ? s.instrumental : true, acapella: false, bpm: s.bpm || '120' }))
     else setP((s) => (s.loop ? { ...s, loop: false } : s))
   }
@@ -596,8 +598,8 @@ export function CreateMusic(): React.ReactElement {
             style={{ fontSize: 11, color: 'var(--orange)', whiteSpace: 'nowrap' }}>● {tr('Low-memory mode')}</span>
         )}
         <div style={{ marginLeft: 'auto' }}>
-          <MiniSeg value={mode} onChange={(v) => setMode(v as 'simple' | 'studio' | 'loop')}
-            options={[['simple', tr("Simple")], ['studio', tr("Studio")], ['loop', `⟳ ${tr("Loops")}`]]}
+          <MiniSeg value={mode} onChange={(v) => setMode(v as 'simple' | 'studio' | 'loop' | 'remix')}
+            options={[['simple', tr("Simple")], ['studio', tr("Studio")], ['loop', `⟳ ${tr("Loops")}`], ['remix', `⇄ ${tr("Remix")}`]]}
             title={tr("Simple and Studio make songs; Loops makes loops of exactly 1 to 16 bars that repeat without a gap")} />
         </div>
       </div>
@@ -607,6 +609,22 @@ export function CreateMusic(): React.ReactElement {
 
       {/* ── song (left) and parameters (right) ── */}
       <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: 14, padding: '14px 18px' }}>
+        {mode === 'remix' ? (
+          <section style={{ ...card, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+            <header style={panelHead}><Lbl name={tr("Remix")} help={hp("Song")} /></header>
+            <RemixWizard
+              songPicker={<FilePick value={p.sourceTrack} onChange={(v) => set('sourceTrack', v)} placeholder={tr("Choose a song…")} />}
+              hasSong={!!p.sourceTrack}
+              prompt={p.prompt} onPrompt={(v) => set('prompt', v)} chips={chips}
+              strength={p.sourceStrength} onStrength={(v) => set('sourceStrength', v)}
+              engineName={cur?.name ?? p.engine}
+              canCover={p.engine === 'ace-step'}
+              canSwitchToCover={engines.some((e) => e.id === 'ace-step' && e.usable)}
+              onUseCoverEngine={() => set('engine', 'ace-step')}
+              busy={busy} canCreate={!!canCreate} onCreate={create} />
+          </section>
+        ) : (
+        <>
         {/* song: title, style, lyrics */}
         <section style={{ ...card, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
           <header style={panelHead}>
@@ -676,6 +694,8 @@ export function CreateMusic(): React.ReactElement {
             </>
           )}
         </section>
+        </>
+        )}
 
         {/* parameters: a compact device-like column; the rare ones under Advanced */}
         <section style={{ ...card, display: 'flex', flexDirection: 'column', minHeight: 0 }}>

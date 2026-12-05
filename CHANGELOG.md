@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.62
+
+### New
+
+- **Create → ⇄ Remix** (new tab right of Loops): a step-by-step page that makes another version of a song. 1 What do you want, 2 choose the song, 3 choose the style and how close to the original, 4 make the remix. The finished remix appears in the takes list with the buttons for the Studio, Mastering and the Library.
+- For now the remix uses the ACE-Step cover mode, which only the model **ACE-Step v1 (3.5B)** supports (an NVIDIA graphics card is recommended); with any other model the page says so and offers to switch. *Mashup of two songs* and *Same notes, new instruments* are shown as "soon" and follow in the next versions.
+
 ## 1.0.61
 
 ### Fixed
