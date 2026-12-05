@@ -1558,3 +1558,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Create (Remix, Studio, Loops) bei schmalem Fenster: in der Zeile „Takes“ sind alle drei Zähler (Songs, Versions, Queue) mit „+“ und „−“ komplett zu sehen (sie brechen in eine zweite Zeile um).
 - [ ] Unter dem Parameter-Kasten rechts ist kein waagerechter Balken mehr.
+
+## 134. Version 1.0.69: Remix sperrt Modelle ohne Remix-Fähigkeit
+
+- [ ] Create → ⇄ Remix mit MusicGen (oder AudioLDM) gewählt: der große Knopf unten ist gesperrt, die Seite zeigt die Warnung und „Wechseln zu …“; es entsteht kein Song.
+- [ ] Ohne gewählten Song ist der Knopf unten ebenfalls gesperrt. Mit ACE-Step-Modell und Song ist er frei.
