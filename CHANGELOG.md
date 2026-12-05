@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.54
+
+### Fixed
+
+- **Stem Splitter: Lead + Backing gave the wrong result.** The second step took its own output for the lead voice and left the backing voices out; now **Lead** is the main voice and **Backing** the backing voices.
+- The **▶ button** of a stem lane is centred in its circle (drawn icon instead of a text character).
+
 ## 1.0.53
 
 ### New
