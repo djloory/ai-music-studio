@@ -94,8 +94,14 @@ ENGINES: list[EngineInfo] = [
 
 
 def _packages_missing(engine_id: str) -> bool:
-    """The light generators (MusicGen, AudioLDM 2, MusicLDM) run from the main environment: are their packages there?
+    """ACE-Step v1 and the light generators (MusicGen, AudioLDM 2, MusicLDM) run from the main environment: are their packages there?
     (Looked up without importing them, which would load PyTorch.)"""
+    if engine_id == "ace-step":
+        import importlib.util
+        try:
+            return importlib.util.find_spec("acestep") is None
+        except Exception:
+            return False
     if not (engine_id.startswith("musicgen") or engine_id in ("audioldm2-music", "musicldm")):
         return False
     import importlib.util
@@ -150,7 +156,8 @@ def rate(e: EngineInfo, m: Machine) -> dict:
         gpu_note = "gpu"
     missing = _packages_missing(e.id) and gpu_note != "gpu"      # the DirectML environment has its own packages
     if missing and status != "unavailable":
-        why = (why + " Not installed yet: Settings → AI Engines → Light music generators.").strip()
+        where = "Music generator (ACE-Step)" if e.id == "ace-step" else "Light music generators"
+        why = (why + f" Not installed yet: Settings → AI Engines → {where}.").strip()
     d = asdict(e)
     d.update(status=status, reason=why, usable=(e.kind == "built-in" and status != "unavailable" and not missing),
              accel=gpu_note, installed=not missing)
