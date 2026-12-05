@@ -721,6 +721,7 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
             log("[acestep.cpp] remix of %s: %s, source strength %s, %d piece(s) of at most %d s" % (
                 os.path.basename(source_audio), task, strength, len(pieces), state["cap"]))
             parts: list[bytes] = []
+            took: list[float] = []                                   # seconds each finished piece needed: the guess for the next one
             for k, (p_start, length) in enumerate(pieces):
                 label = prefix + ("making the music, part %d of %d" % (k + 1, len(pieces)) if len(pieces) > 1 else "making the music")
                 stage("render", label)
@@ -731,8 +732,20 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
                 piece = dict(item)
                 if len(pieces) > 1:
                     piece["duration"] = length
-                ctype, raw = srv.job("/synth", piece, files=files, cancelled=cancelled, on_wait=lambda s, l=label: stage("render", "%s, %d s" % (l, s)))
+                est = (sum(took) / len(took)) if took else max(60.0, 2.0 * length)
+
+                def waiting(sec: float, l=label, k=k, est=est) -> None:
+                    # the engine reports no steps: the bar moves with the pieces done and, inside a piece, with the time (never full before it ends)
+                    inside = 1.0 - 2.718281828 ** (-sec / est)
+                    stage("render", "%s, %d s" % (l, sec))
+                    if on_step:
+                        on_step(int((k + min(0.95, inside)) * 100), len(pieces) * 100)
+                t_piece = time.time()
+                ctype, raw = srv.job("/synth", piece, files=files, cancelled=cancelled, on_wait=waiting)
+                took.append(time.time() - t_piece)
                 parts.append(audio_from_multipart(ctype, raw))
+                if on_step:
+                    on_step((k + 1) * 100, len(pieces) * 100)
                 if len(pieces) > 1:
                     try:
                         os.remove(src)
