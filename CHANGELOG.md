@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.72
+
+### Changed
+
+- **Settings → Appearance:** the *Swiss* look is removed (Dark, Light and Hardware rack remain). Whoever had Swiss selected gets Dark.
+- **Settings → Shortcuts:** the key layout is now called *Ableton Live* (not "Ableton Live 12"); the keys are the same.
+
 ## 1.0.71
 
 ### Changed

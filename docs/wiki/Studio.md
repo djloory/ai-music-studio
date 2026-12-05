@@ -5,7 +5,7 @@
 ![The selected track's effects as rack modules](https://raw.githubusercontent.com/pierrecinema/ai-music-studio/main/docs/screenshots/studio-v1.png)
 
 
-The arrangement view (DAW), with the shortcuts of Ableton Live 12 or Cubase ([[Keyboard Shortcuts]]).
+The arrangement view (DAW), with the shortcuts of Ableton Live or Cubase ([[Keyboard Shortcuts]]).
 
 ## Toolbar
 One row, the functions in groups (on a narrow window it wraps):

@@ -211,7 +211,6 @@ function UpdatesTab(): React.ReactElement {
 const THEME_LIST: Array<[Theme, string, string[]]> = [
   ['dark', 'Dark', ['#111214', '#1a1c20', '#7c3aed', '#333']],
   ['light', 'Light', ['#f0f1f3', '#ffffff', '#7c3aed', '#ccc']],
-  ['swiss', 'Swiss', ['#ffffff', '#ffffff', '#ff4f00', '#000000']],
   ['rack', 'Hardware rack', ['#17181b', '#3b3e44', '#f5a623', '#9db48a']],
 ]
 
@@ -470,7 +469,7 @@ export function Settings(): React.ReactElement {
                     {/* a small picture of the look: background, panel, accent */}
                     <div style={{ height: 54, background: sw[0], display: 'flex', alignItems: 'flex-end', gap: 4, padding: 6 }}>
                       <div style={{ flex: 1, height: 26, background: sw[1], border: `1px solid ${sw[3]}` }} />
-                      <div style={{ width: 22, height: 22, borderRadius: th === 'swiss' ? 0 : 11, background: sw[2] }} />
+                      <div style={{ width: 22, height: 22, borderRadius: 11, background: sw[2] }} />
                     </div>
                     <div style={{ padding: '6px 10px', fontSize: 12, color: theme === th ? 'var(--accent-light)' : 'var(--text-secondary)', fontWeight: theme === th ? 700 : 500 }}>{label}</div>
                   </button>

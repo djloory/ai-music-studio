@@ -151,7 +151,7 @@ export default function App(): React.ReactElement {
   const [base, setBase] = useState('')
   const setActiveView = useUIStore(s => s.setActiveView)
 
-  // keyboard shortcuts (Ableton Live 12 or Cubase layout, chosen in Settings → Shortcuts)
+  // keyboard shortcuts (Ableton Live or Cubase layout, chosen in Settings → Shortcuts)
   useShortcuts()
 
   // Settings → Audio → ASIO: the plugin host plays the sound on the chosen device

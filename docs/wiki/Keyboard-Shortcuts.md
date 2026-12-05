@@ -3,13 +3,13 @@
 ![Settings, Shortcuts](https://raw.githubusercontent.com/pierrecinema/ai-music-studio/main/docs/screenshots/settings-shortcuts-v1.png)
 
 
-Choose the layout in [[Settings]] → Shortcuts: **Ableton Live 12** or **Cubase**. Shortcuts do not act while you type in a text field (function keys excepted). In the [[Piano Roll]], Ctrl+A selects all notes; elsewhere in the [[Studio]] it selects all clips.
+Choose the layout in [[Settings]] → Shortcuts: **Ableton Live** or **Cubase**. Shortcuts do not act while you type in a text field (function keys excepted). In the [[Piano Roll]], Ctrl+A selects all notes; elsewhere in the [[Studio]] it selects all clips.
 
 **Your own keys:** the column **Yours** in Settings → Shortcuts. Press **+ Key** in the row of an action, then the keys. Only keys that are not used yet (by the chosen layout or your other keys) are accepted. A key that is taken is refused with the action that uses it. Your keys work in addition to the layout; **×** removes one, **Esc** cancels.
 
 ### Transport
 
-| Action | Ableton Live 12 | Cubase |
+| Action | Ableton Live | Cubase |
 |---|---|---|
 | Play / pause (on the Mastering page: the song there) | Space | Space |
 | Play (continue) | Shift+Space | NumEnter |
@@ -27,7 +27,7 @@ Choose the layout in [[Settings]] → Shortcuts: **Ableton Live 12** or **Cubase
 
 ### Edit
 
-| Action | Ableton Live 12 | Cubase |
+| Action | Ableton Live | Cubase |
 |---|---|---|
 | Undo | Ctrl+Z | Ctrl+Z |
 | Redo | Ctrl+Y | Ctrl+Shift+Z |
@@ -58,7 +58,7 @@ Choose the layout in [[Settings]] → Shortcuts: **Ableton Live 12** or **Cubase
 
 ### Tracks
 
-| Action | Ableton Live 12 | Cubase |
+| Action | Ableton Live | Cubase |
 |---|---|---|
 | Add audio track | Ctrl+T | T |
 | Add MIDI track | Ctrl+Shift+T | – |
@@ -70,7 +70,7 @@ Choose the layout in [[Settings]] → Shortcuts: **Ableton Live 12** or **Cubase
 
 ### Tools
 
-| Action | Ableton Live 12 | Cubase |
+| Action | Ableton Live | Cubase |
 |---|---|---|
 | Piano roll: toggle draw mode | B | – |
 | Piano roll: draw tool | – | 8 |
@@ -79,14 +79,14 @@ Choose the layout in [[Settings]] → Shortcuts: **Ableton Live 12** or **Cubase
 
 ### Zoom
 
-| Action | Ableton Live 12 | Cubase |
+| Action | Ableton Live | Cubase |
 |---|---|---|
 | Zoom in | + / = | H |
 | Zoom out | - | G |
 
 ### Views
 
-| Action | Ableton Live 12 | Cubase |
+| Action | Ableton Live | Cubase |
 |---|---|---|
 | Show / hide piano roll | Shift+Tab / F12 | Ctrl+E |
 | Show / hide mixer | Ctrl+Alt+M | F3 |
@@ -96,7 +96,7 @@ Choose the layout in [[Settings]] → Shortcuts: **Ableton Live 12** or **Cubase
 
 ### App
 
-| Action | Ableton Live 12 | Cubase |
+| Action | Ableton Live | Cubase |
 |---|---|---|
 
 *This table is generated from the app's shortcut list.*

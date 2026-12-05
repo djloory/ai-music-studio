@@ -1572,3 +1572,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Create → Takes: Songs, Versions (und im Studio/Loops/Remix auch Queue) sind drei Zahlenfelder in einer Zeile, ohne Plus und Minus, auch bei schmalem Fenster.
 - [ ] Zahl direkt eintippen (z. B. 3): „3 takes will be made“ stimmt; Werte außerhalb des Bereichs (Songs/Versions 1–8, Queue 1–16) werden beim Verlassen des Feldes begrenzt; leeres Feld springt auf den alten Wert zurück.
+
+## 137. Version 1.0.72: ohne Swiss, „Ableton Live“
+
+- [ ] Einstellungen → Erscheinungsbild zeigt nur Dunkel, Hell und Hardware-Rack; jeder Look sieht wie vorher aus, das Menü steht bei allen links.
+- [ ] Wer vorher Swiss gewählt hatte, startet mit Dunkel (keine kaputte Oberfläche).
+- [ ] Einstellungen → Tastenkürzel: die Auswahl heißt „Ableton Live“ (nicht „Live 12“), die Tasten sind unverändert (Leertaste, F9 usw.).
