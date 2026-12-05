@@ -1135,8 +1135,18 @@ def _run_ace15_job(job_id: str, req: GenerateMusicRequest) -> None:
     if req.duration is None:
         warnings.append("Length 'Auto' uses 60 s with this engine (plus a few seconds for a clean ending).")
     lora = _ace15_lora(req, warnings)
+    source: dict | None = None             # a remix / cover of a song: the Turbo models work from the source audio
     if req.source_track:
-        warnings.append("ACE-Step 1.5 cannot work from a source track here yet; it was ignored.")
+        if req.source_task != "cover":
+            warnings.append(f"Source task '{req.source_task}' is not supported by this engine; only cover / remix.")
+        elif not Path(req.source_track).is_file():
+            warnings.append("The source song was not found; the song is made from the style text alone.")
+        else:
+            from services.library import _duration
+            src_len = _duration(Path(req.source_track))
+            source = {"source_audio": req.source_track, "source_strength": req.source_strength, "source_seconds": src_len}
+            if src_len and src_len > 600:
+                warnings.append("The source song is longer than 10 minutes: only about the first 10 minutes are used.")
     total = req.songs * req.variations * req.queue
     base_seed = req.seed if req.seed is not None else random.randint(0, 2**31 - 1)
     out_dir = Path(tempfile.gettempdir()) / "ams_music"
@@ -1169,6 +1179,10 @@ def _run_ace15_job(job_id: str, req: GenerateMusicRequest) -> None:
                     "time_signature": (req.time_signature or "").split("/")[0], "language": req.language,
                     "seed": seeds[0], "steps": req.steps if req.engine in ("ace-step-cpp", "ace-step-cpp-xl") else 8,
                     "plan": req.think if req.engine in ("ace-step-cpp", "ace-step-cpp-xl") else True, **(lora or {})}
+            if source:                       # the length of a remix is the length of the song it comes from
+                song.update(source)
+                if source.get("source_seconds"):
+                    song["seconds"] = min(600.0, float(source["source_seconds"]))
 
             def done(i: int, secs: float) -> None:
                 wav = wavs[i]

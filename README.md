@@ -33,9 +33,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.62: Create → Remix
+### New in 1.0.63: Remix with every ACE-Step model
 
-- **Create → ⇄ Remix** (tab right of Loops): step by step to another version of a song (ACE-Step cover; needs the model ACE-Step v1). Mashup and "same notes, new instruments" follow.
+- **Create → ⇄ Remix** (tab right of Loops): step by step to another version of a song. Works with ACE-Step v1, ACE-Step 1.5 Turbo and the fast Turbo models. Mashup and "same notes, new instruments" follow.
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.

@@ -3,6 +3,16 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.63
+
+### New
+
+- **Create → ⇄ Remix now works with every ACE-Step model**: ACE-Step 1.5 Turbo and the fast Turbo models (ACE-Step 1.5 Turbo / XL Turbo, fast, AMD / Intel / NVIDIA) as well as ACE-Step v1. Before, only v1 (which needs an NVIDIA card) could work from a source song; the other models ignored it. The page offers to switch to a model that can do it.
+- The slider *How close to the original* now steers the engine's cover modes: *free* uses the loose cover mode, *close* uses the "no FSQ" mode that stays near the original melody and structure (fast Turbo models); with ACE-Step 1.5 it sets how many steps see the source.
+- **Instrumental remix** tick box and a lyrics field in the Remix page (the voice is sung again from the lyrics).
+- A remix is as long as the song it comes from (up to 10 minutes).
+- Not tested on real hardware yet (written from the engines' documentation): please report what you hear.
+
 ## 1.0.62
 
 ### New

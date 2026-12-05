@@ -2,7 +2,7 @@ import React from 'react'
 import { tr } from '../../i18n/tr'
 
 // Create → Remix, step by step (layout option 3): what, which song, which style, make it.
-// Today only "a remix of one song" is built (ACE-Step cover); mashup and exact notes follow.
+// Today only "a remix of one song" is built (ACE-Step cover mode, all ACE-Step models); mashup and exact notes follow.
 interface Props {
   songPicker: React.ReactNode
   hasSong: boolean
@@ -13,8 +13,12 @@ interface Props {
   onStrength: (v: number) => void
   engineName: string
   canCover: boolean               // the chosen model can work from a source track
-  canSwitchToCover: boolean
+  switchName: string               // a model that can do it and is usable here ('' = none)
   onUseCoverEngine: () => void
+  instrumental: boolean
+  onInstrumental: (v: boolean) => void
+  lyrics: string
+  onLyrics: (v: string) => void
   busy: boolean
   canCreate: boolean
   onCreate: () => void
@@ -68,6 +72,14 @@ export function RemixWizard(p: Props): React.ReactElement {
           </div>
           <textarea value={p.prompt} onChange={(e) => p.onPrompt(e.target.value)} rows={2} style={{ width: '100%', resize: 'vertical' }}
             placeholder={tr('e.g. dark techno, 130 bpm, rolling bass')} />
+          <label style={{ fontSize: 11.5, color: 'var(--text-secondary)', display: 'flex', gap: 6, alignItems: 'center' }}>
+            <input type="checkbox" checked={p.instrumental} onChange={(e) => p.onInstrumental(e.target.checked)} />
+            {tr('Instrumental remix (no voice)')}
+          </label>
+          {!p.instrumental && (
+            <textarea value={p.lyrics} onChange={(e) => p.onLyrics(e.target.value)} rows={3} style={{ width: '100%', resize: 'vertical' }}
+              placeholder={tr('Lyrics of the song (the voice is sung again from them; leave empty to let the model decide)')} />
+          )}
           <label style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
             {tr('How close to the original')}: {Math.round(p.strength * 100)} %
             <input type="range" min={0.1} max={1} step={0.05} value={p.strength} onChange={(e) => p.onStrength(Number(e.target.value))} style={{ width: '100%' }} />
@@ -79,8 +91,8 @@ export function RemixWizard(p: Props): React.ReactElement {
         <>
           {!p.canCover && (
             <div style={{ fontSize: 11.5, color: 'var(--yellow)', lineHeight: 1.45 }}>
-              {p.engineName} {tr('cannot work from a source song yet, so it would ignore your song.')} {tr('A remix needs the model "ACE-Step v1 (3.5B)" (an NVIDIA graphics card is recommended).')}{' '}
-              {p.canSwitchToCover && <button className="btn btn-ghost" style={{ fontSize: 11, padding: '1px 8px' }} onClick={p.onUseCoverEngine}>{tr('Use ACE-Step v1')}</button>}
+              {p.engineName} {tr('cannot work from a source song yet, so it would ignore your song.')} {tr('A remix needs an ACE-Step model: v1, 1.5 Turbo or one of the fast Turbo models.')}{' '}
+              {p.switchName && <button className="btn btn-ghost" style={{ fontSize: 11, padding: '1px 8px' }} onClick={p.onUseCoverEngine}>{tr('Switch to')} {p.switchName}</button>}
             </div>
           )}
           <div>

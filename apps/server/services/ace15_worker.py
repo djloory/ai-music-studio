@@ -130,7 +130,16 @@ def free_memory(torch) -> None:
 def render(dit, llm, req: dict, take: dict, GenerationParams, GenerationConfig, generate_music) -> float | None:
     """One song with the loaded model; prints the error and returns None when it fails."""
     seed = int(take.get("seed", -1))
+    cover: dict = {}
+    if req.get("source_audio"):                                    # a remix: the model works from this song
+        cover = {"task_type": "cover", "src_audio": req["source_audio"],
+                 "audio_cover_strength": float(req.get("source_strength", 0.7))}
+        if "src_audio" not in only_known(GenerationParams, {"src_audio": 1}):
+            say(warning="This ACE-Step 1.5 version cannot work from a source song: update it (Settings → AI Engines → "
+                        "ACE-Step 1.5 → Install selected). The song was made from the style text alone.")
+            cover = {}
     params = GenerationParams(**only_known(GenerationParams, {
+        **cover,
         "caption": req.get("caption", "")[:512],
         "lyrics": (req.get("lyrics") or "")[:4096] or ("[Instrumental]" if req.get("instrumental") else ""),
         "instrumental": bool(req.get("instrumental")),

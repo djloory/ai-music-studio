@@ -184,6 +184,31 @@ def not_installed_text(engine: str) -> str:
     return ("These model files are missing: " + ", ".join(miss) + ". Open Settings → AI Engines and install again.") if miss else ""
 
 
+# ── remix / cover: the song to work from goes to /synth as multipart ─────────
+
+def cover_params(closeness: float) -> tuple[str, float]:
+    """(task_type, audio_cover_strength) for "how close to the original" 0.1 (free) .. 1.0 (close).
+    "cover" runs the source through a lossy tokeniser first, so the music model reinterprets it freely; "cover-nofsq" gives it
+    the clean source (stays close to the melody and structure) and, per the engine's documentation, works at 0.2 to 0.5."""
+    c = max(0.05, min(1.0, float(closeness)))
+    if c < 0.6:
+        return "cover", round(0.1 + c * 0.9, 2)                       # 0.15 .. 0.64
+    return "cover-nofsq", round(0.2 + (c - 0.6) / 0.4 * 0.3, 2)        # 0.2 .. 0.5
+
+
+def encode_multipart(parts: list[tuple[str, str, bytes, str]]) -> tuple[bytes, str]:
+    """multipart/form-data body from (field, file name, bytes, content type); returns (body, content type header)."""
+    import uuid
+    boundary = "----ams" + uuid.uuid4().hex
+    out = bytearray()
+    for field, name, data, ctype in parts:
+        out += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{field}\"; filename=\"{name}\"\r\n"
+                f"Content-Type: {ctype}\r\n\r\n").encode()
+        out += data + b"\r\n"
+    out += f"--{boundary}--\r\n".encode()
+    return bytes(out), f"multipart/form-data; boundary={boundary}"
+
+
 # ── request ───────────────────────────────────────────────────────────────────
 
 def build_request(song: dict, *, lm_model: str = "", synth_model: str = "", adapter: str = "",
@@ -375,9 +400,21 @@ class Server:
         with self._open(req, timeout) as r:
             return json.loads(r.read())
 
-    def job(self, path: str, body, on_wait=None, poll: float = 0.5, cancelled=None):
-        """Submit to /lm or /synth, wait for the job and return (content type, bytes) of its result."""
-        job_id = str(self.post_json(path, body)["id"])
+    def post_multipart(self, path: str, request: dict, files: dict[str, str], timeout: float = 600):
+        """POST the request JSON and audio files (field -> path) as multipart/form-data (the cover / remix modes of /synth)."""
+        parts = [("request", "request.json", json.dumps(request).encode(), "application/json")]
+        for field, file_path in files.items():
+            with open(file_path, "rb") as f:
+                parts.append((field, os.path.basename(file_path) or "audio", f.read(), "application/octet-stream"))
+        data, ctype = encode_multipart(parts)
+        req = urllib.request.Request(self.base + path, data=data, headers={"Content-Type": ctype}, method="POST")
+        with self._open(req, timeout) as r:
+            return json.loads(r.read())
+
+    def job(self, path: str, body, on_wait=None, poll: float = 0.5, cancelled=None, files: dict[str, str] | None = None):
+        """Submit to /lm or /synth, wait for the job and return (content type, bytes) of its result.
+        `files` (field -> path) sends the body as multipart together with those audio files."""
+        job_id = str(self.post_multipart(path, body, files)["id"] if files else self.post_json(path, body)["id"])
         started = time.time()
         while True:
             if cancelled and cancelled():
@@ -465,8 +502,9 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
     # language model: without the audio codes the music model makes blurry songs that miss the style (an XL song asked
     # for techno sounded like a ballad). The 1.7B model wrote nonsense on an older Radeon, so the step is skipped (with a
     # note) when only a bigger model is installed. AMS_ACECPP_LM=0 switches it off.
-    use_lm = bool(lm and "0.6b" in lm.lower()) and os.environ.get("AMS_ACECPP_LM", "") != "0" and song.get("plan", True) is not False
-    if not use_lm and os.environ.get("AMS_ACECPP_LM", "") != "0" and song.get("plan", True) is not False and on_warning:
+    source_audio = song.get("source_audio") or ""                   # a remix: no planning step, the model works from this song
+    use_lm = bool(lm and "0.6b" in lm.lower()) and os.environ.get("AMS_ACECPP_LM", "") != "0" and song.get("plan", True) is not False and not source_audio
+    if not use_lm and not source_audio and os.environ.get("AMS_ACECPP_LM", "") != "0" and song.get("plan", True) is not False and on_warning:
         on_warning("The planning step needs the small language model (0.6B): open Settings → AI Engines, tick ACE-Step fast "
                    "and press Install selected once more. The song was made without it and may sound less like your style.")
     state: dict = {"srv": None, "lm": "", "dit": "", "adapter": adapter, "lm_cpu": lm_on_cpu_remembered(), "no_fa": no_fa_enabled(), "chunk": int(os.environ.get("AMS_ACECPP_VAE_CHUNK") or vae_chunk_for(gpu_vram_gb()))}
@@ -595,7 +633,15 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
             item.pop("adapter_scale", None)
         stage("render", prefix + "making the music")
         srv = state["srv"]                                          # the engine may have been restarted above
-        ctype, raw = srv.job("/synth", item, cancelled=cancelled, on_wait=lambda s: stage("render", prefix + "making the music, %d s" % s))
+        files = None
+        if source_audio:
+            task, strength = cover_params(song.get("source_strength", 0.7))
+            item.update(task_type=task, audio_cover_strength=strength)
+            files = {"audio": source_audio}
+            if task == "cover-nofsq":
+                files["ref_audio"] = source_audio                    # "pass the same file as the reference for the best result"
+            log("[acestep.cpp] remix of %s: %s, source strength %s" % (os.path.basename(source_audio), task, strength))
+        ctype, raw = srv.job("/synth", item, files=files, cancelled=cancelled, on_wait=lambda s: stage("render", prefix + "making the music, %d s" % s))
         audio = audio_from_multipart(ctype, raw)
         os.makedirs(os.path.dirname(os.path.abspath(take["out"])), exist_ok=True)
         with open(take["out"], "wb") as f:
