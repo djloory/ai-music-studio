@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.68
+
+### Fixed
+
+- **Create → parameters:** with a narrow window the "+" of the Queue stepper (Takes row) was cut off; the steppers now wrap into a second line. A stray horizontal scroll bar at the bottom of the parameter panel is gone.
+
 ## 1.0.67
 
 ### Changed

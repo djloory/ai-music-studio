@@ -716,7 +716,7 @@ export function CreateMusic(): React.ReactElement {
               }))}>↺</IconBtn>
             </span>
           </header>
-          <div style={{ overflowY: 'auto', flex: 1 }}>
+          <div style={{ overflowY: 'auto', overflowX: 'hidden', flex: 1 }}>
             {engines.length > 0 && (
               <RackRow k={tr("Model")} help={hp("Model")} title={cur ? `${cur.description}${cur.reason ? ` ${cur.reason}` : ''}${cur.license ? ` ${tr('Licence')}: ${cur.license}.` : ''}${!cur.vocals ? ` ${tr('Instrumental only.')}` : ''}` : undefined}>
                 <select value={p.engine} onChange={(e) => { try { localStorage.setItem('ams-engine-chosen', '1') } catch { /* private mode */ } set('engine', e.target.value) }} style={full}>
@@ -784,7 +784,7 @@ export function CreateMusic(): React.ReactElement {
                 onChange={(e) => set(fast ? 'fastSteps' : 'steps', Number(e.target.value))} style={{ flex: 1, accentColor: 'var(--accent)', opacity: p.engine === 'ace-step-1.5' ? 0.45 : 1 }} />
               <span style={{ ...lcdBox, width: 44, textAlign: 'center' }}>{p.engine === 'ace-step-1.5' ? 8 : fast ? p.fastSteps : p.steps}</span>
             </RackRow>
-            <RackRow k={tr("Takes")} help={hp("Takes")} title={tr("How many songs and how many versions of each song to make. Songs are separate plans, versions are renders of each plan with the next seeds.")}>
+            <RackRow wrap k={tr("Takes")} help={hp("Takes")} title={tr("How many songs and how many versions of each song to make. Songs are separate plans, versions are renders of each plan with the next seeds.")}>
               <LabeledStepper label={tr('Songs')} value={p.songs} min={1} max={8} onChange={(v) => set('songs', v)} />
               <span style={{ fontSize: 10.5, color: 'var(--text-muted)', paddingTop: 12 }}>×</span>
               <LabeledStepper label={tr('Versions')} value={p.variations} min={1} max={8} onChange={(v) => set('variations', v)} />
@@ -1061,13 +1061,13 @@ const lcdText: React.CSSProperties = {
 }
 const msgStyle = (color: string): React.CSSProperties => ({ padding: '7px 12px', fontSize: 12, color, borderBottom: '1px solid var(--border-subtle)' })
 
-function RackRow({ k, title, children, help }: { k: string; title?: string; children: React.ReactNode; help?: string }): React.ReactElement {
+function RackRow({ k, title, children, help, wrap }: { k: string; title?: string; children: React.ReactNode; help?: string; wrap?: boolean }): React.ReactElement {
   return (
     <div title={title} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 12px', borderBottom: '1px solid var(--border-subtle)' }}>
       <span style={{ width: 84, flexShrink: 0, display: 'flex', alignItems: 'center', gap: 4 }}>
         <span style={{ ...label, fontSize: 9.5 }}>{k}</span>{help && <HelpMark text={help} label={k} />}
       </span>
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 6 }}>{children}</div>
+      <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 6, flexWrap: wrap ? 'wrap' : 'nowrap' }}>{children}</div>
     </div>
   )
 }
