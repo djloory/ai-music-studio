@@ -13,6 +13,8 @@ class StemSplitRequest(BaseModel):
     model: str = "htdemucs_ft"
     # htdemucs_6s additionally yields "piano" and "guitar"
     stems: list[str] = ["vocals", "drums", "bass", "other", "piano", "guitar"]
+    # split the vocals stem further into the lead voice and the backing voices ("lead", "backing")
+    leadBacking: bool = False
 
 
 def read_audio(path: str) -> tuple[np.ndarray, int]:
@@ -75,7 +77,11 @@ class _Progress:
             self.report(5 + done * 90)
 
 
-def run_mdx(req: StemSplitRequest, report, job: dict | None = None) -> dict:
+KARAOKE_MODEL = "UVR_MDXNET_KARA_2.onnx"             # main voice / backing voices (audio-separator model list)
+
+
+def run_mdx(req: StemSplitRequest, report, job: dict | None = None, input_path: str | None = None,
+            model: str | None = None) -> dict:
     """Vocals + instrumental with an MDX-Net ONNX model in the separator environment (services/separator_worker.py):
     much faster than Demucs and on AMD / Intel it can use the graphics card through DirectML."""
     import json, subprocess, sys
@@ -88,8 +94,9 @@ def run_mdx(req: StemSplitRequest, report, job: dict | None = None) -> dict:
     model_dir = os.environ.get("AMS_SEP_MODELS") or os.path.join(os.path.expanduser("~"), ".ai-music-studio", "separator")
     reqfile = os.path.join(out_dir, "request.json")
     with open(reqfile, "w", encoding="utf-8") as f:
-        json.dump({"input": req.filePath, "out_dir": out_dir, "model_dir": model_dir, "fast": True,
-                   "mode": "4stems" if req.model == "mdx_4stems" else "vocals"}, f)
+        json.dump({"input": input_path or req.filePath, "out_dir": out_dir, "model_dir": model_dir, "fast": True,
+                   "mode": "4stems" if req.model == "mdx_4stems" and not model else "vocals",
+                   **({"model": model} if model else {})}, f)
     worker = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                           "services", "separator_worker.py")
     report(3, "Starting fast vocal separation")
@@ -136,7 +143,28 @@ def run_mdx(req: StemSplitRequest, report, job: dict | None = None) -> dict:
 
 
 def run_split(req: StemSplitRequest, report=lambda pct, text=None: None, job: dict | None = None) -> dict:
-    """Separate the song; report(percent, text) is called along the way. Returns {stem: wav path}."""
+    """Separate the song; report(percent, text) is called along the way. Returns {stem: wav path}.
+    With leadBacking the "vocals" stem is split further into "lead" and "backing"."""
+    if not req.leadBacking:
+        return run_split_once(req, report, job)
+    result = run_split_once(req, lambda pct, text=None: report(pct * 0.75, text), job)
+    vocals = result.get("vocals")
+    if not vocals:
+        return result                                              # no vocals stem was asked for: nothing to split
+    report(76, "Splitting the lead voice from the backing voices")
+    _take_lock(job, report)
+    try:
+        parts = run_mdx(req, lambda pct, text=None: report(75 + pct * 0.25, text), job, input_path=vocals, model=KARAOKE_MODEL)
+    finally:
+        _split_lock.release()
+    out = {k: v for k, v in result.items() if k != "vocals"}
+    out["lead"] = parts.get("vocals") or vocals
+    if parts.get("instrumental"):
+        out["backing"] = parts["instrumental"]
+    return out
+
+
+def run_split_once(req: StemSplitRequest, report=lambda pct, text=None: None, job: dict | None = None) -> dict:
     if not os.path.exists(req.filePath):
         raise HTTPException(400, f"File not found: {req.filePath}")
     if req.model in ("mdx_vocals", "mdx_4stems"):

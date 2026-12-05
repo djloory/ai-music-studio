@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.53
+
+### New
+
+- **Stem Splitter: Lead + Backing.** A new button next to the stems splits the vocals further into the lead voice and the backing voices (two lanes instead of Vocals). It uses the "Fast vocal separation" engine and a small extra model that is downloaded the first time (idea from a user).
+
 ## 1.0.52
 
 ### New
