@@ -1506,3 +1506,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 124. Version 1.0.56: Lead/Backing im selben Ordner
 
 - [ ] Stem-Splitter mit „Lead + Backing": Lead, Backing und die übrigen Spuren (Instrumental/Schlagzeug/Bass) liegen im selben Ordner (z. B. beim Speichern in die Bibliothek oder beim Öffnen des Ordners); alle Spuren spielen im Mixer.
+
+## 125. Version 1.0.57: Leertaste, „Stems“, Light-Generatoren
+
+- [ ] Stems (Seitenleiste heißt jetzt „Stems“): ein Lied trennen, Leertaste startet und stoppt die Wiedergabe; in einem Textfeld getippt löst sie nichts aus.
+- [ ] Einstellungen → KI-Engines: „Light music generators“ steht nur auf „installiert“, wenn sie wirklich installiert wurden (Test mit nur ACE-Step 1.5: „nicht installiert“).

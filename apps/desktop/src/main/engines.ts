@@ -46,10 +46,13 @@ const GROUP_PROBE: Record<string, string[]> = {
   whisper: ['faster-whisper'],
   acestep: ['ace-step', 'acestep'],
   muscriptor: ['muscriptor'],
-  musicgen: ['transformers'],   // MusicGen runs as soon as transformers is there (ACE-Step brings it)
+  musicgen: ['transformers', 'diffusers', 'sentencepiece'],   // all three must be there (see GROUP_PROBE_ALL); transformers alone comes with other packages
   training: ['peft', 'pytorch-lightning'],
   video: ['opencv-python-headless', 'opencv-python']
 }
+
+/** groups that count as installed only when every listed package is present */
+const GROUP_PROBE_ALL = new Set(['musicgen'])
 
 export function serverDir(): string {
   return is.dev ? join(app.getAppPath(), '../server') : join(process.resourcesPath, 'server')
@@ -364,7 +367,7 @@ export async function getStatus(serverReady: boolean): Promise<EngineStatus> {
   const [py, have, gpu] = await Promise.all([findPython(), installedPackages(), detectGpu()])
   const minor = py ? Number(py.version.split('.')[1]) : 0
   const installed: Record<string, boolean> = {}
-  for (const [g, names] of Object.entries(GROUP_PROBE)) installed[g] = names.some((n) => have.has(n))
+  for (const [g, names] of Object.entries(GROUP_PROBE)) installed[g] = GROUP_PROBE_ALL.has(g) ? names.every((n) => have.has(n)) : names.some((n) => have.has(n))
   installed.gpuamd = hasDml()
   installed.diffrhythm = hasDr()
   installed.singer = hasSinger()

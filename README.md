@@ -33,9 +33,11 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.56: Lead + Backing in one folder
+### New in 1.0.57: Space plays in Stems
 
-- **Stem Splitter**: Lead and Backing now lie together with the other stems of the song.
+- **Stems** (formerly Stem Splitter): the **Space** key starts and stops playback; the page is simply called *Stems*.
+- **Settings → AI Engines**: the *Light music generators* no longer show as installed when they are not.
+- Since 1.0.56: Lead and Backing now lie together with the other stems of the song.
 - Since 1.0.55: **Settings → Audio → Sound packs → Add your own SoundFont…** loads a `.sf2` / `.sf3` file (e.g. Timbres Of Heaven); its instruments play first.
 - Since 1.0.54: **Stem Splitter** *Lead + Backing* returns the main voice and the backing voices correctly; the ▶ button of a lane is centred.
 - Since 1.0.53: the Stem Splitter can split the vocals into the **lead voice** and the **backing voices** (button *Lead + Backing*).

@@ -1,5 +1,7 @@
 # Stem Splitter ✂
 
+*(In the app the sidebar entry is called **Stems**.)*
+
 ![Stem Splitter with a lane per stem](https://raw.githubusercontent.com/pierrecinema/ai-music-studio/main/docs/screenshots/stem-splitter-v1.png)
 
 
@@ -26,6 +28,7 @@ The song is drawn as a waveform at the top (drag another song onto the page or p
 
 ## Stem lanes
 After splitting, every stem has its own coloured lane under the song: name, **M** (mute), **S** (solo), its waveform, volume, **▶** (hear only this stem; press again to stop) and **⋯** (→ MIDI, → Studio, Mastering, save as file). **▶ Play all** plays them together; a white line runs through all lanes, click or drag in any waveform to jump.
+- **Space** starts and stops playback of all lanes together (not while you type in a field).
 - **Export remix…:** mixes the stems you hear at these levels, e.g. mute Vocals for a karaoke version ("… – no vocals").
 - **→ MIDI** (in the **⋯** menu): turns a stem (bass, vocals, piano…) into notes on a new MIDI track, opened in the [[Piano Roll]].
 - **All stems → MIDI:** all stems at once on the [[Audio to MIDI]] page, with the drums, tempo, key and chords.
