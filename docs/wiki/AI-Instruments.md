@@ -23,6 +23,8 @@ step through an **LCD** with ◀ ▶ or click it for the list. With the AI assis
 
 The song generator, the band and every MIDI track sound much better with the **sound packs**: recorded instruments instead of the simple synthesizer. Install them once in [[Settings]] → *Audio* → *Sound packs* (or with **Install** at the top of this page while none is installed): **Band** (a recorded drum kit with soft and hard hits, electric bass, electric, acoustic and nylon guitar: the AI band plays them, about 47 MB), **Salamander Grand Piano** (concert grand, 22 MB), **VSCO-2 Orchestra** (strings and brass, about 330 MB), **MuseScore General** (48 MB) and **GeneralUser GS** (28 MB). The best installed pack plays each instrument; the instrument list in the Studio shows which one. The song generator then picks a band for each genre (for example funk: clavinet, slap bass, brass section; jazz: alto sax, upright bass, piano, jazz kit; ballad: piano, strings, brushes) and sets a first mix: levels per part and a little room reverb. Any track can switch to another instrument in the Studio: *Channel → Instrument*.
 
+**Your own SoundFont:** in the same place, *Add your own SoundFont…* takes a `.sf2` or `.sf3` file (for example Timbres Of Heaven). The app copies it, shows it in the list and plays its instruments first; the limit is 1.2 GB (SF3 is compressed). Files you add are not part of the app and are not shared.
+
 ## Song generator (0.81, every PC)
 
 A whole song as MIDI. Choose the **genre** (pop, rock, ballad, house, tech house, **acid / rave**, afro house, trap / rap, funk,

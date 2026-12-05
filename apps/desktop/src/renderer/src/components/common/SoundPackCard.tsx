@@ -28,6 +28,16 @@ export function SoundPackCard({ compact = false }: { compact?: boolean }): React
     refresh()
   }
   const remove = async (id: string): Promise<void> => { await window.api.sounds!.remove(id); setSoundBank(null, id); refresh() }
+  const addOwn = async (): Promise<void> => {
+    setError((e) => ({ ...e, own: '' }))
+    const r = await window.api.sounds!.addCustom()
+    if (r.canceled) return
+    if (!r.ok) { setError((e) => ({ ...e, own: r.error ?? '' })); return }
+    setBusy((b) => ({ ...b, own: { text: tr('Loading the instruments…'), pct: 100 } }))
+    await loadSoundPack()
+    setBusy((b) => { const n = { ...b }; delete n.own; return n })
+    refresh()
+  }
   const total = packs.filter((p) => p.installed).reduce((a, p) => a + p.diskMb, 0)
 
   return (
@@ -46,7 +56,7 @@ export function SoundPackCard({ compact = false }: { compact?: boolean }): React
             <span style={{ width: 9, height: 9, borderRadius: '50%', background: p.installed ? '#3ddc84' : '#3a4654', boxShadow: p.installed ? '0 0 6px #3ddc84' : 'none', flexShrink: 0 }} />
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
               <span><b>{p.name}</b> <span style={{ color: '#9fb0c2' }}>· {tr(p.what)}</span></span>
-              <span style={{ color: '#7f90a3', fontSize: 11 }}>{trf('{dl} MB download, {disk} MB on disk', { dl: p.downloadMb, disk: p.diskMb })} · {p.licence}</span>
+              <span style={{ color: '#7f90a3', fontSize: 11 }}>{p.id.startsWith('custom:') ? trf('{mb} MB on disk', { mb: p.diskMb }) : trf('{dl} MB download, {disk} MB on disk', { dl: p.downloadMb, disk: p.diskMb })} · {tr(p.licence)}</span>
               {b && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <div style={{ width: 180, height: 6, borderRadius: 3, background: '#0d141b', overflow: 'hidden' }}><div style={{ width: `${b.pct ?? 0}%`, height: '100%', background: '#f59e0b' }} /></div>
@@ -60,6 +70,13 @@ export function SoundPackCard({ compact = false }: { compact?: boolean }): React
           </div>
         )
       })}
+      {!compact && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <button className="btn btn-ghost" style={{ fontSize: 11.5 }} disabled={!!busy.own} onClick={() => void addOwn()}>{busy.own ? tr('Loading the instruments…') : tr('Add your own SoundFont…')}</button>
+          <span style={{ color: '#7f90a3', fontSize: 11 }}>{tr('A .sf2 or .sf3 file, e.g. Timbres Of Heaven. Its instruments play first; up to 1.2 GB.')}</span>
+          {error.own && <span style={{ color: '#f87171', fontSize: 11, width: '100%' }}>{tr(error.own)}</span>}
+        </div>
+      )}
     </div>
   )
 }

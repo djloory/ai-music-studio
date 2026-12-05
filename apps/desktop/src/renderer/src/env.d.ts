@@ -111,6 +111,7 @@ declare global {
         status: () => Promise<{ installed: boolean; path: string; name: string; sizeMb: number; packs?: SoundPackInfo[] }>
         install: (id?: string) => Promise<{ ok: boolean; error?: string }>
         remove: (id?: string) => Promise<boolean>
+        addCustom: () => Promise<{ ok: boolean; id?: string; error?: string; canceled?: boolean }>
         onProgress: (cb: (p: { id?: string; text: string; pct?: number }) => void) => () => void
       }
       shell: { openPath: (path: string) => Promise<void>; openProject: (page: 'home' | 'releases' | 'issues' | 'newIssue' | 'discussions' | 'donate' | 'micPrivacy') => Promise<void> }

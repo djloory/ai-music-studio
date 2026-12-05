@@ -33,9 +33,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.54: Lead + Backing fixed
+### New in 1.0.55: your own SoundFonts
 
-- **Stem Splitter**: *Lead + Backing* now returns the main voice and the backing voices correctly; the ▶ button of a lane is centred.
+- **Settings → Audio → Sound packs → Add your own SoundFont…** loads a `.sf2` / `.sf3` file (e.g. Timbres Of Heaven); its instruments play first on MIDI tracks, in the song generator and in the band.
+- Since 1.0.54: **Stem Splitter** *Lead + Backing* returns the main voice and the backing voices correctly; the ▶ button of a lane is centred.
 - Since 1.0.53: the Stem Splitter can split the vocals into the **lead voice** and the **backing voices** (button *Lead + Backing*).
 - Since 1.0.52: **Create** has a new section button **[Instrumental Break]** under the lyrics.
 - Since 1.0.51: the **Linux AppImage** gets the in-app update (checked at start and once a day, or by hand in Settings), like the Windows version.

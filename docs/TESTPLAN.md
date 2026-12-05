@@ -1493,3 +1493,12 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Stem-Splitter, „Lead + Backing" an: es erscheinen Lead (Hauptstimme, deutlich hörbar), Backing (Begleit-/Chorstimmen) und Instrumental. Lead ist nicht mehr fast stumm.
 - [ ] ▶-Knopf der Spuren: das Dreieck sitzt mittig im Kreis, beim Abspielen ein Quadrat.
+
+## 123. Version 1.0.55: eigene SoundFonts
+
+- [ ] Einstellungen → Audio → Sound packs: unten der Button „Eigenen SoundFont hinzufügen…“.
+- [ ] Eine .sf2- oder .sf3-Datei wählen (z. B. Timbres Of Heaven): sie erscheint in der Liste mit Name und Größe, grüner Punkt, Knopf „Löschen“.
+- [ ] Auf einer MIDI-Spur (Studio) ein GM-Instrument spielen: es klingt nach dem eigenen SoundFont (nach dem Hinzufügen kurz warten, bis „Loading the instruments…“ weg ist).
+- [ ] Löschen: der Eintrag verschwindet, die Instrumente spielen wieder aus den anderen Packs.
+- [ ] Eine falsche Datei (z. B. .txt umbenannt in .sf2) und eine Datei über 1,2 GB: verständliche Fehlermeldung, nichts wird kopiert.
+- [ ] Das RAM-Verhalten bei einem großen SoundFont (mehrere hundert MB) beobachten; App bleibt bedienbar.

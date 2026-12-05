@@ -26,7 +26,7 @@ const real = {
       const gu = (packs as SoundPackInfo[]).find((x) => x.id === 'generaluser')
       return { installed: !!gu?.installed, path: gu?.main ?? '', name: 'GeneralUser GS 1.471', sizeMb: 28, packs }
     },
-    install: async () => ({ ok: false, error: 'browser preview' }), remove: async () => true, onProgress: () => () => undefined,
+    install: async () => ({ ok: false, error: 'browser preview' }), remove: async () => true, addCustom: async () => ({ ok: false, error: 'browser preview' }), onProgress: () => () => undefined,
   },
   files: {
     exists: async (paths: string[]) => paths.map(() => true),
