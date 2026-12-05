@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.70
+
+### Fixed
+
+- **"The AI backend is offline" when opening Create right after the start** (reported with 1.0.68). The cleanup of duplicate files in the temp folder, done at every start, ran before the server was ready and could keep the app waiting for a long time when the temp folder held many large files. It now runs in the background after the server is ready.
+
 ## 1.0.69
 
 ### Fixed

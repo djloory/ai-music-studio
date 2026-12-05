@@ -1563,3 +1563,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Create → ⇄ Remix mit MusicGen (oder AudioLDM) gewählt: der große Knopf unten ist gesperrt, die Seite zeigt die Warnung und „Wechseln zu …“; es entsteht kein Song.
 - [ ] Ohne gewählten Song ist der Knopf unten ebenfalls gesperrt. Mit ACE-Step-Modell und Song ist er frei.
+
+## 135. Version 1.0.70: Backend sofort erreichbar
+
+- [ ] App starten und sofort Create öffnen: keine Meldung „Das AI-Backend ist offline“ (bei vielen Dateien im Temp-Ordner vorher möglich); nach wenigen Sekunden steht die Engine auf „bereit“.
