@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.66
+
+### Fixed
+
+- **Long remixes had dips in the volume and changes of tempo and style every minute or so** (a long song is remixed in pieces on small graphics cards). Now all pieces are told the tempo and key measured from the original, the pieces share 10 seconds and the join is made in the middle of that part (the engine fades the end of every piece, which caused the dips), with a short cross-fade.
+- Known limit: every piece is made on its own, so the style can still drift a little between pieces on a very small card. More graphics memory means longer pieces and fewer joins.
+
 ## 1.0.65
 
 ### Fixed

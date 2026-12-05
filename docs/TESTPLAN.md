@@ -1558,3 +1558,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Remix mit „ACE-Step 1.5 Turbo XL, fast“ eines langen Songs: der Balken füllt sich mit jedem Stück („part 3 of 17“), nach dem ersten Stück erscheint „about … left“; er springt nicht zurück.
 - [ ] Kurzer Song (ein Stück): der Balken läuft weich bis kurz vor Schluss und ist am Ende voll.
+
+## 134. Version 1.0.66: Glattere lange Remixe
+
+- [ ] Remix des 8-Minuten-Songs (4-GB-Karte): im Log steht „source: … bpm, key …“; Tempo und Tonart bleiben über den ganzen Remix gleich.
+- [ ] Keine Lautstärke-Einbrüche mehr an den Übergängen (vorher bei ca. 53 s, 122 s, …). Der Remix läuft von Anfang bis Ende als ein Track.
+- [ ] Der Stil driftet zwischen den Stücken nicht mehr stark; kleine Unterschiede sind möglich (jedes Stück wird einzeln gemacht).
