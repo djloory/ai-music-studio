@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.55
+
+### New
+
+- **Your own SoundFonts.** Settings → Audio → Sound packs → **Add your own SoundFont…** takes a `.sf2` or `.sf3` file (for example Timbres Of Heaven, GM/GS/XG sets) and copies it into the app. Its instruments play first on MIDI tracks, in the song generator and in the band; **Delete** removes it again. Files up to 1.2 GB (idea from a user).
+
 ## 1.0.54
 
 ### Fixed

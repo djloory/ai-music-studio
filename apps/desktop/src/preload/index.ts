@@ -71,6 +71,7 @@ const api = {
     status: () => ipcRenderer.invoke('sounds:status'),
     install: (id?: string) => ipcRenderer.invoke('sounds:install', id),
     remove: (id?: string) => ipcRenderer.invoke('sounds:remove', id),
+    addCustom: () => ipcRenderer.invoke('sounds:add-custom'),
     onProgress: (cb: (p: { id?: string; text: string; pct?: number }) => void) => {
       const h = (_: unknown, p: { id?: string; text: string; pct?: number }): void => cb(p)
       ipcRenderer.on('sounds:progress', h)

@@ -6,10 +6,10 @@
 //   Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0) – grand piano, 4 velocity layers
 //   VSCO-2 Community Edition (Versilian Studios, CC0) – violin and cello sections, French horn, trombone
 //   Band: Sonic Pi drum kit (CC0) and electric bass / electric, acoustic, nylon guitar (tonejs-instruments, MIT)
-import { app, ipcMain, BrowserWindow } from 'electron'
+import { app, ipcMain, BrowserWindow, dialog } from 'electron'
 import { createHash } from 'crypto'
-import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'fs'
-import { join, relative } from 'path'
+import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readSync, renameSync, rmSync, statSync, writeFileSync } from 'fs'
+import { basename, join, relative } from 'path'
 import { gunzipSync } from 'zlib'
 
 interface Tarball { url: string; sha512: string }
@@ -177,6 +177,46 @@ async function install(p: PackSpec, win: BrowserWindow | null): Promise<{ ok: bo
   }
 }
 
+// Your own SoundFonts (.sf2 / .sf3, e.g. Timbres Of Heaven): copied into sounds/custom, listed as "custom:<file name>".
+// The renderer reads a bank in one piece, so a file above this size is refused with a clear message.
+const CUSTOM_MAX = 1.2e9
+const customDir = (): string => join(root(), 'custom')
+const isSoundFont = (n: string): boolean => /\.sf[23]$/i.test(n)
+
+function customPacks(): unknown[] {
+  if (!existsSync(customDir())) return []
+  return readdirSync(customDir()).filter(isSoundFont).map((n) => {
+    const main = join(customDir(), n)
+    return {
+      id: `custom:${n}`, name: n.replace(/\.sf[23]$/i, ''), what: 'Your own SoundFont', licence: 'your own file',
+      downloadMb: 0, diskMb: Math.max(1, Math.round(statSync(main).size / 1e6)), kind: 'sf2', installed: true, dir: customDir(), main,
+    }
+  })
+}
+
+/** a SoundFont is a RIFF file of the form "sfbk" */
+function looksLikeSoundFont(path: string): boolean {
+  const fd = openSync(path, 'r')
+  try { const b = Buffer.alloc(12); readSync(fd, b, 0, 12, 0); return b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'sfbk' } finally { closeSync(fd) }
+}
+
+async function addCustom(win: BrowserWindow | null): Promise<{ ok: boolean; id?: string; error?: string; canceled?: boolean }> {
+  const o = { title: 'Choose a SoundFont', properties: ['openFile' as const], filters: [{ name: 'SoundFont', extensions: ['sf2', 'sf3'] }] }
+  const r = win ? await dialog.showOpenDialog(win, o) : await dialog.showOpenDialog(o)
+  if (r.canceled || !r.filePaths[0]) return { ok: false, canceled: true }
+  const src = r.filePaths[0]
+  try {
+    const name = basename(src).replace(/[^\w.\- ()]/g, '_')
+    if (!isSoundFont(name)) return { ok: false, error: 'Please choose a .sf2 or .sf3 file.' }
+    const size = statSync(src).size
+    if (size > CUSTOM_MAX) return { ok: false, error: `This SoundFont is ${(size / 1e9).toFixed(1)} GB; the limit is ${(CUSTOM_MAX / 1e9).toFixed(1)} GB. Use a smaller version of it (SF3 is compressed).` }
+    if (!looksLikeSoundFont(src)) return { ok: false, error: 'This file is not a SoundFont.' }
+    mkdirSync(customDir(), { recursive: true })
+    copyFileSync(src, join(customDir(), name))
+    return { ok: true, id: `custom:${name}` }
+  } catch (e) { return { ok: false, error: (e as Error).message } }
+}
+
 function status(): { packs: unknown[]; installed: boolean; path: string; name: string; sizeMb: number } {
   const packs = PACKS.map((p) => ({
     id: p.id, name: p.name, what: p.what, licence: p.licence, downloadMb: p.downloadMb, diskMb: p.diskMb, kind: p.kind,
@@ -184,6 +224,7 @@ function status(): { packs: unknown[]; installed: boolean; path: string; name: s
     main: p.main ? join(packDir(p.id), p.main) : undefined,
     files: p.kind === 'multi' && installedPack(p) ? listFiles(packDir(p.id)).filter((f) => /\.(mp3|wav|ogg|flac)$/i.test(f)) : undefined,
   }))
+  packs.push(...(customPacks() as typeof packs))
   const gu = PACKS[0]
   // the 0.84 fields (GeneralUser) stay for older renderer code
   return { packs, installed: installedPack(gu), path: join(packDir(gu.id), gu.main!), name: gu.name, sizeMb: gu.downloadMb }
@@ -198,5 +239,10 @@ export function registerSoundPackHandlers(): void {
     if (!job) { job = install(p, BrowserWindow.fromWebContents(e.sender)).finally(() => busy.delete(id)); busy.set(id, job) }
     return job
   })
-  ipcMain.handle('sounds:remove', (_e, id: string = 'generaluser') => { rmSync(packDir(id), { recursive: true, force: true }); return true })
+  ipcMain.handle('sounds:remove', (_e, id: string = 'generaluser') => {
+    if (id.startsWith('custom:')) rmSync(join(customDir(), basename(id.slice(7))), { force: true })      // basename: no way out of the folder
+    else rmSync(packDir(id), { recursive: true, force: true })
+    return true
+  })
+  ipcMain.handle('sounds:add-custom', (e) => addCustom(BrowserWindow.fromWebContents(e.sender)))
 }

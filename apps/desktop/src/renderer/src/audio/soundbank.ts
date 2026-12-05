@@ -348,10 +348,11 @@ const val = (z: Zone, op: number, dflt = 0): number => (z.gen.get(op) ?? dflt) +
 const ORDER = ['salamander', 'vsco', 'band', 'musescore', 'generaluser']
 /** the preset for a General MIDI program (0-127) or a drum kit (128+), from the best installed pack */
 export function presetFor(program: number): Sf2Preset | null {
-  for (const id of [...ORDER, ...banks.keys()]) {
+  // the user's own SoundFonts play first (they chose to add them), then the installed packs in the order above
+  for (const id of [...[...banks.keys()].filter((k) => k.startsWith('custom:')), ...ORDER, ...banks.keys()]) {
     const b = banks.get(id)
     if (!b) continue
-    const p = program >= 128 ? (b.presets.get(`128:${program - 128}`) ?? (id === 'musescore' || id === 'generaluser' ? b.presets.get('128:0') : undefined)) : b.presets.get(`0:${program}`)
+    const p = program >= 128 ? (b.presets.get(`128:${program - 128}`) ?? (id === 'musescore' || id === 'generaluser' || id.startsWith('custom:') ? b.presets.get('128:0') : undefined)) : b.presets.get(`0:${program}`)
     if (p && p.zones.length) return p
   }
   return null
