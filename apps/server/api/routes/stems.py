@@ -163,9 +163,19 @@ def run_split(req: StemSplitRequest, report=lambda pct, text=None: None, job: di
     finally:
         _split_lock.release()
     out = {k: v for k, v in result.items() if k != "vocals"}
-    out["lead"] = parts.get("vocals") or vocals
+    # the two new stems are made in a folder of their own: bring them to the other stems so that all lie together
+    import shutil
+    folder = os.path.dirname(next(iter(out.values()), vocals))
+    def bring(src: str, name: str) -> str:
+        dst = os.path.join(folder, f"{name}.wav")
+        try:
+            shutil.copyfile(src, dst)
+            return dst
+        except OSError:
+            return src
+    out["lead"] = bring(parts.get("vocals") or vocals, "lead")
     if parts.get("instrumental"):
-        out["backing"] = parts["instrumental"]
+        out["backing"] = bring(parts["instrumental"], "backing")
     return out
 
 

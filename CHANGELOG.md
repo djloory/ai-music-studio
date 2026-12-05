@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.56
+
+### Fixed
+
+- **Stem Splitter: Lead and Backing lie in the same folder as the other stems** (drums, bass, instrumental). Before, they were left in a separate folder, so the stems of one song were spread over two places (reported by a user).
+
 ## 1.0.55
 
 ### New
