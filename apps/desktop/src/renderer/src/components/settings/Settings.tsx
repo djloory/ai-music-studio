@@ -499,7 +499,7 @@ const smallBtnStyle: React.CSSProperties = { padding: '6px 12px', background: 'v
 
 // About: what the project is, where it lives, and a friendly ask for a GitHub star
 function AboutTab(): React.ReactElement {
-  const link = (page: 'home' | 'releases' | 'issues' | 'newIssue' | 'discussions' | 'donate', text: string, primary = false): React.ReactElement => (
+  const link = (page: 'home' | 'releases' | 'issues' | 'newIssue' | 'discussions' | 'donate' | 'coffee', text: string, primary = false): React.ReactElement => (
     <button className={`btn ${primary ? 'btn-primary' : 'btn-ghost'}`} onClick={() => void window.api.shell.openProject(page)}>{text}</button>
   )
   return (
@@ -526,7 +526,10 @@ function AboutTab(): React.ReactElement {
         <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
           {tr('AI Music Studio is free and stays free. If it is useful to you, a small donation helps to keep it going:\n          new features, more AI models and code signing for the installer.')}
         </div>
-        <div>{link('donate', '❤ Donate with PayPal', true)}</div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {link('donate', '❤ Donate with PayPal', true)}
+          {link('coffee', '☕ Buy me a coffee', true)}
+        </div>
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         {link('home', 'Project page')}

@@ -20,4 +20,4 @@ Open with the gear at the bottom of the left menu (Ableton layout: Ctrl+,). Clos
 | **MIDI** | MIDI keyboards, pad controllers and Launchpads: per device **Notes** (play and record the selected track) and **Control** (knobs and buttons drive the app); a ready mapping for known devices (Akai MPK Mini, Arturia MiniLab / KeyStep, Novation Launchkey), **Learn** for any control; a Launchpad grid for markers, mute, solo, select and volume. See [[Keyboard-Shortcuts]] for the keys. |
 | **Appearance** | The look of the app: **Dark**, **Light** or **Hardware rack** (grey device fronts, green LCD, amber; the effect rack at the right folds away with ›) |
 | **Updates** | Current version, **Check for updates**, install with one click |
-| **About** | Version, project page on GitHub, report a problem, *Donate with PayPal* |
+| **About** | Version, project page on GitHub, report a problem, *Donate with PayPal* and *Buy me a coffee* (Buy Me a Coffee) |

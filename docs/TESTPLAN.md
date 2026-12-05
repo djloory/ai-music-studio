@@ -19,7 +19,7 @@ Tipp: Pro Sitzung einen Bereich testen (z. B. heute 1–3, morgen 4–6). Nach j
 | 1.1 | Installer von GitHub laden und starten | SmartScreen-Warnung → „Weitere Informationen“ → „Trotzdem ausführen“ → installiert | ✅ | | |
 | 1.2 | Settings → Updates, „Nach Updates suchen“ | neueste Version wird angeboten bzw. „aktuell“ | ✅ | | |
 | 1.3 | Update installieren, während die App läuft | App schließt sich selbst, installiert, startet neu, ohne Rückfrage | ✅ | | |
-| 1.4 | Settings → About | richtige Version, Links öffnen GitHub, „Donate with PayPal“ öffnet PayPal | ✅ | | |
+| 1.4 | Settings → About | richtige Version, Links öffnen GitHub, „Donate with PayPal“ öffnet PayPal, „Buy me a coffee“ öffnet buymeacoffee.com/pierrecityu | ✅ | | |
 
 ## 2. AI Engines
 
@@ -1578,3 +1578,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Einstellungen → Erscheinungsbild zeigt nur Dunkel, Hell und Hardware-Rack; jeder Look sieht wie vorher aus, das Menü steht bei allen links.
 - [ ] Wer vorher Swiss gewählt hatte, startet mit Dunkel (keine kaputte Oberfläche).
 - [ ] Einstellungen → Tastenkürzel: die Auswahl heißt „Ableton Live“ (nicht „Live 12“), die Tasten sind unverändert (Leertaste, F9 usw.).
+
+## 138. Version 1.0.73: Buy me a coffee
+
+- [ ] Einstellungen → Über: neben „Donate with PayPal“ steht „☕ Buy me a coffee“; ein Klick öffnet https://buymeacoffee.com/pierrecityu im Browser.
+- [ ] README (GitHub): unter „Buy me a coffee“ stehen zwei Knöpfe, PayPal und Buy Me a Coffee (gelb, mit Logo); beide Links öffnen die richtige Seite.

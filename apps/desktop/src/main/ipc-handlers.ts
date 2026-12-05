@@ -17,6 +17,7 @@ function openDialog(e: IpcMainInvokeEvent, options: OpenDialogOptions): Promise<
 
 // PayPal.Me page of the project owner, for donations (Settings → About)
 const DONATE_URL = 'https://paypal.me/djpedroflores'
+const COFFEE_URL = 'https://buymeacoffee.com/pierrecityu'      // Buy Me a Coffee page of the project owner
 
 export function registerIpcHandlers(serverManager: ServerManager): void {
   ipcMain.handle('server:url', () => serverManager.serverUrl)
@@ -221,6 +222,7 @@ export function registerIpcHandlers(serverManager: ServerManager): void {
   // the project's own GitHub pages (About, star, issues, releases) and its donation page: nothing else
   ipcMain.handle('shell:open-project', (_, page: string) => {
     if (page === 'donate') { void shell.openExternal(DONATE_URL); return }
+    if (page === 'coffee') { void shell.openExternal(COFFEE_URL); return }
     // Windows blocks the microphone for desktop apps: its privacy page, where it is allowed
     if (page === 'micPrivacy') { if (process.platform === 'win32') void shell.openExternal('ms-settings:privacy-microphone'); return }
     const pages: Record<string, string> = {
