@@ -229,6 +229,19 @@ State at the end of 01.12.2026 (owner's tests on the Radeon R9 290, 4 GB, Vulkan
   Claude session running on that PC can reach it (`claude mcp add --transport http ai-music-studio <url>`).
 - ElevenLabs free generations were often busy; Splice downloads spend credits (ask first).
 
+## Remix / Mashup (owner, 05.12.2026)
+
+New tab **⇄ Remix** in Create, right of Loops (Simple | Studio | Loops | Remix). Options: **Make me a remix** (one song in, another version out, other style by prompt) and **Mashup** (two songs: voice of one over the music of the other). Methods: AI cover (ACE-Step source/strength, `source_track`, `source_task=cover`, already in Create → Advanced) and **Exact notes** (audio → MIDI with tempo/key/chords, replayed by new instruments).
+- Mashup building blocks: Stem Splitter (vocals/instrumental), tempo/first-beat in the Library, `services/samples.py` `stretch`, key detection in `services/transcribe.py` (`key_of`). **Missing: pitch shift of whole tracks** (needed for different keys). Tempo gap up to about ±10 %, half/double tempo ok.
+- Not unique on the market (Loudly, MusicGPT, Somic AI, Fadr offer remixes): selling points are local, free, with Studio and Mastering in one program.
+- Hint about rights for mashups of other people's songs (like MuScriptor).
+- 5 layout mock-ups are in `docs/mockups/remix/` (option-1..5.png); the owner's choice is open. Build only the chosen one (standing rule).
+- Cover quality cannot be tested without an NVIDIA card (owner has none); needs testers.
+
+## Linux 1.1.0 and videos (owner)
+
+Linux 1.1.0 waits for UncleAndy's tests (he wrote in #275 that he tests with the LLM and other functions in the week after 05.12.2026). Linux is built in parallel with every release (AppImage, `latest-linux.yml`, in-app updater since 1.0.51). After 1.1.0: Linux section in README and wiki (credit only if he agrees), then a new video and tutorials (style rules above in this file).
+
 ## Layouts (planned for a later version)
 
 The owner wants, next to light / dark, a choice of whole layouts (structure, type and controls, not only colours), and
