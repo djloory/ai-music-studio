@@ -489,6 +489,7 @@ export function CreateMusic(): React.ReactElement {
   }
 
   const create = async () => {
+    if (mode === 'remix' && !COVER_ENGINES.includes(p.engine)) return        // no remix from a model that would ignore the song
     setError(null); setNotice(null); setJob(null); setPreviewJobId(null)
     try {
       const body = toRequest(p)
@@ -581,7 +582,10 @@ export function CreateMusic(): React.ReactElement {
     : engineState === 'checking' ? tr("Checking the music engine. The first check loads PyTorch and takes about 30 seconds.") : null
   const stepFrac = job?.step && job.step_total ? job.step / job.step_total : null
   const overall = stepFrac === null ? null : job?.progress && job.progress.total > 1 ? (job.progress.done + stepFrac) / job.progress.total : stepFrac
-  const canCreate = !busy && (p.prompt.trim() || p.lyrics.trim() || p.sourceTrack) && online
+  const remixTooSmall = fast && !!res?.vram_gb && res.vram_gb < 8
+  // a remix must work from the song: a model that cannot do that (MusicGen ...) would ignore it and make music from the text alone
+  const remixBlocked = mode === 'remix' && (!COVER_ENGINES.includes(p.engine) || remixTooSmall || !p.sourceTrack)
+  const canCreate = !busy && (p.prompt.trim() || p.lyrics.trim() || p.sourceTrack) && online && !remixBlocked
   const takeName = (i: number): string => `${p.title || tr('Untitled')} · ${tr('take')} ${i + 1}`
 
   return (
@@ -623,7 +627,7 @@ export function CreateMusic(): React.ReactElement {
               strength={p.sourceStrength} onStrength={(v) => set('sourceStrength', v)}
               engineName={cur?.name ?? p.engine}
               canCover={COVER_ENGINES.includes(p.engine)}
-              tooSmall={fast && !!res?.vram_gb && res.vram_gb < 8}
+              tooSmall={remixTooSmall}
               vramGb={Math.round(res?.vram_gb ?? 0)}
               switchName={coverAlt?.name ?? ''}
               onUseCoverEngine={() => coverAlt && set('engine', coverAlt.id)}

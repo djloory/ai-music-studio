@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.69
+
+### Fixed
+
+- **Remix with a model that cannot do it (MusicGen, AudioLDM ...)** started anyway through the big Create button at the bottom, ignored your song and made noise from the style text alone. In the Remix tab that button is now locked for such models (and for graphics cards that are too small, and while no song is chosen); the page tells you to switch to an ACE-Step model.
+
 ## 1.0.68
 
 ### Fixed

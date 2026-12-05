@@ -33,9 +33,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.68: Layout fixes in Create
+### New in 1.0.69: Remix only with models that can do it
 
-- The Takes steppers (Songs, Versions, Queue) no longer get cut off in a narrow window, and the stray scroll bar under the parameters is gone. Since 1.0.67: **Create → ⇄ Remix** needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
+- In **Create → ⇄ Remix** the big Create button is locked for models that cannot work from a song (MusicGen, AudioLDM ...), so you no longer get noise from the style text alone. Since 1.0.68: no cut-off steppers in the parameters. Since 1.0.67: Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.
