@@ -33,9 +33,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.65: Progress bar for Remix
+### New in 1.0.66: Smoother long remixes
 
-- **Remix** (fast Turbo models) shows a progress bar and the time left again. Since 1.0.64: long songs are remixed in pieces that fit your graphics card, so a Remix no longer runs out of graphics memory (also songs over 10 minutes).
+- **Remix** of long songs on small graphics cards: no more volume dips at the joins, and every piece keeps the tempo and key of the original. Since 1.0.65 Remix shows a progress bar and the time left; since 1.0.64 long songs no longer run out of graphics memory (also songs over 10 minutes).
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.

@@ -36,11 +36,11 @@ def test_long_remix_is_split_and_joined():
     import numpy as np
     from services.acecpp import remix_pieces, join_wavs
     assert remix_pieces(25, 30) == [(0.0, 25)]
-    pieces = remix_pieces(480, 30)
-    assert pieces[0] == (0.0, 30) and len(pieces) > 15
-    assert abs(sum(l for _, l in pieces) - 2 * (len(pieces) - 1) - 480) < 0.01      # overlaps of 2 s: the pieces cover the song
+    pieces = remix_pieces(480, 60)
+    assert pieces[0] == (0.0, 60) and len(pieces) > 8
+    assert abs(sum(l for _, l in pieces) - 10 * (len(pieces) - 1) - 480) < 0.01      # overlaps of 2 s: the pieces cover the song
     for (s1, l1), (s2, _) in zip(pieces, pieces[1:]):
-        assert abs((s1 + l1) - s2 - 2) < 0.01
+        assert abs((s1 + l1) - s2 - 10) < 0.01
 
     def wav(sec, val):
         b = io.BytesIO()
@@ -48,6 +48,8 @@ def test_long_remix_is_split_and_joined():
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(1000)
             w.writeframes(np.full((sec * 1000, 2), val, dtype=np.int16).tobytes())
         return b.getvalue()
-    out = join_wavs([wav(10, 1000), wav(10, 1000)], overlap=2)
+    out = join_wavs([wav(20, 1000), wav(20, 1000)], overlap=10, fade=2)
     with wave.open(io.BytesIO(out)) as w:
-        assert w.getnframes() == 18000
+        assert w.getnframes() == 30000                              # 20 s + 20 s sharing 10 s = 30 s
+        data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+        assert abs(int(data.min()) - 1000) < 30 and abs(int(data.max()) - 1000) < 30   # linear fade of equal signals: no dip

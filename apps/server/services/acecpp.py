@@ -486,7 +486,8 @@ def remix_cap_seconds(vram_gb: float) -> float:
     return 600.0
 
 
-REMIX_OVERLAP = 2.0       # seconds of cross-fade between two pieces of a long remix
+REMIX_OVERLAP = 10.0      # seconds two pieces of a long remix share: the engine fades the end of every piece, so the join is made in the middle of this part
+REMIX_FADE = 1.5          # cross-fade at the join
 
 
 def cut_source(path: str, start: float, seconds: float) -> str:
@@ -507,7 +508,7 @@ def cut_source(path: str, start: float, seconds: float) -> str:
 
 def remix_pieces(total: float, cap: float, overlap: float = REMIX_OVERLAP) -> list[tuple[float, float]]:
     """(start, length) of the pieces a long source song is remixed in; neighbours overlap by `overlap` seconds."""
-    if total <= cap * 1.1 or cap <= overlap * 2:
+    if total <= cap * 1.1 or cap <= overlap * 2.5:
         return [(0.0, total)]
     out: list[tuple[float, float]] = []
     start, step = 0.0, cap - overlap
@@ -519,24 +520,31 @@ def remix_pieces(total: float, cap: float, overlap: float = REMIX_OVERLAP) -> li
         start += step
 
 
-def join_wavs(parts: list[bytes], overlap: float = REMIX_OVERLAP) -> bytes:
-    """Pieces of one song (16-bit wav) one after another with a linear cross-fade over the overlap."""
+def join_wavs(parts: list[bytes], overlap: float = REMIX_OVERLAP, fade: float = REMIX_FADE) -> bytes:
+    """Pieces of one song (16-bit wav) one after another. Neighbours share `overlap` seconds; the end of one piece and the
+    start of the next are faded by the engine, so the join is made in the middle of the shared part with a short cross-fade."""
     import io
     import wave
     import numpy as np
     rate = ch = 0
     out = None
-    for raw in parts:
+    last = len(parts) - 1
+    for k, raw in enumerate(parts):
         with wave.open(io.BytesIO(raw), "rb") as w:
             rate, ch = w.getframerate(), w.getnchannels()
             data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, ch).astype(np.float32)
+        cut = max(0, int((overlap / 2 - fade / 2) * rate))
+        if k > 0:
+            data = data[cut:]                                       # the start of this piece up to the middle of the shared part is dropped
+        if k < last:
+            data = data[:max(1, len(data) - cut)]                  # and the end of the piece from the middle of the shared part on
         if out is None:
             out = data
             continue
-        n = min(int(overlap * rate), len(out), len(data))
+        n = min(int(fade * rate), len(out), len(data))
         if n > 0:
-            fade = np.linspace(0.0, 1.0, n, dtype=np.float32)[:, None]
-            out[-n:] = out[-n:] * (1.0 - fade) + data[:n] * fade
+            ramp = np.linspace(0.0, 1.0, n, dtype=np.float32)[:, None]
+            out[-n:] = out[-n:] * (1.0 - ramp) + data[:n] * ramp               # both pieces play the same music: a linear fade keeps the level
         out = np.concatenate([out, data[n:]])
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
@@ -718,6 +726,21 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
             task, strength = cover_params(song.get("source_strength", 0.7))
             item.update(task_type=task, audio_cover_strength=strength)
             pieces = remix_pieces(state["src_secs"], state["cap"])
+            if len(pieces) > 1 and not state.get("analysed"):
+                # every piece is made on its own: they only fit together when they all keep the tempo and key of the source
+                state["analysed"] = True
+                try:
+                    stage("prepare", prefix + "measuring tempo and key of the source song")
+                    from services.transcribe import analyze_song
+                    a = analyze_song(source_audio)
+                    state["tempo"], state["key"] = a.get("bpm"), a.get("key")
+                    log("[acestep.cpp] source: %s bpm, key %s" % (state["tempo"], state["key"]))
+                except Exception as e:  # noqa: BLE001
+                    log("[acestep.cpp] tempo and key of the source could not be measured: %s" % e)
+            if len(pieces) > 1 and state.get("tempo"):
+                item["bpm"] = int(round(float(state["tempo"])))
+                if state.get("key"):
+                    item["keyscale"] = str(state["key"])
             log("[acestep.cpp] remix of %s: %s, source strength %s, %d piece(s) of at most %d s" % (
                 os.path.basename(source_audio), task, strength, len(pieces), state["cap"]))
             parts: list[bytes] = []
