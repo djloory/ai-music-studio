@@ -49,6 +49,18 @@ export function pickBuild(releases: Release[]): { tag: string; asset: ReleaseAss
   return null
 }
 
+/** The program sits on an old pre-release and every app version adds a newer release, so it can be far down the list:
+ *  read the list page by page (100 per page, at most 10 pages) until a build is found. */
+export async function findBuild(fetchPage: (page: number) => Promise<Release[]>): Promise<{ tag: string; asset: ReleaseAsset } | null> {
+  for (let page = 1; page <= 10; page++) {
+    const releases = await fetchPage(page)
+    const build = pickBuild(releases)
+    if (build) return build
+    if (releases.length < 100) break
+  }
+  return null
+}
+
 export const modelUrl = (file: string): string => `https://huggingface.co/${MODEL_REPO}/resolve/main/${encodeURIComponent(file)}`
 
 /** The fast engine alone needs no Python, but the AI backend that lists and starts the engines is a Python program:

@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.75
+
+### Fixed
+
+- **Install of ACE-Step (fast):** the installer said "No engine program was found yet" because it only looked at the newest 40 releases and the engine program sits on an older one. It now searches the whole list of releases (#306).
+
 ## 1.0.74
 
 ### Changed
