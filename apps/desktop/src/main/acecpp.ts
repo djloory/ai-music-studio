@@ -8,7 +8,7 @@ import { pipeline } from 'stream/promises'
 import { app } from 'electron'
 import { enginesRoot, modelsDir } from './settings'
 import { isWindows } from './platform'
-import { BUILD_ASSET, BUILD_REPO, MODEL_REPO, modelUrl, pickBuild, planModels, type Release } from './acecpp-files'
+import { BUILD_ASSET, BUILD_REPO, MODEL_REPO, modelUrl, findBuild, planModels, type Release } from './acecpp-files'
 
 export const acecppDir = (): string => join(enginesRoot(), 'acestep-cpp')
 export const acecppModels = (): string => join(modelsDir(), 'acestep-cpp')
@@ -67,8 +67,7 @@ export async function installAceCpp(log: (l: string) => void): Promise<{ ok: boo
     // 1. the program
     if (!existsSync(join(acecppDir(), exeName()))) {
       log('Looking up the engine program ...')
-      const releases = await getJson<Release[]>(`https://api.github.com/repos/${BUILD_REPO}/releases?per_page=40`)
-      const build = pickBuild(releases)
+      const build = await findBuild((page) => getJson<Release[]>(`https://api.github.com/repos/${BUILD_REPO}/releases?per_page=100&page=${page}`))
       if (!build) return { ok: false, error: `No engine program was found yet (${BUILD_ASSET} on a release of ${BUILD_REPO} tagged acestep-cpp-...). Try again later.` }
       log(`Engine program ${build.tag} (${Math.round(build.asset.size / 1e6)} MB)`)
       mkdirSync(acecppDir(), { recursive: true })

@@ -1,5 +1,7 @@
-import { app, shell, BrowserWindow, ipcMain, Menu } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, Menu, screen } from 'electron'
 import { join } from 'path'
+import { readFileSync, writeFileSync, mkdirSync } from 'fs'
+import { parseWindowState, pickWindowState } from './window-state'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { ServerManager } from './server-manager'
 import { registerIpcHandlers } from './ipc-handlers'
@@ -17,10 +19,17 @@ let allowClose = false
 let quitting: ReturnType<typeof setTimeout> | null = null   // the app is closing (hard exit planned)
 const serverManager = new ServerManager()
 
+const windowStateFile = (): string => join(app.getPath('userData'), 'window-state.json')
+
 function createWindow(): void {
+  // the size and place from the last close; the first start after installing opens maximised
+  let saved: string | null = null
+  try { saved = readFileSync(windowStateFile(), 'utf8') } catch { /* first start */ }
+  const open = pickWindowState(parseWindowState(saved), screen.getAllDisplays().map((d) => d.workArea))
   mainWindow = new BrowserWindow({
-    width: 1600,
-    height: 1000,
+    width: open.bounds?.width ?? 1600,
+    height: open.bounds?.height ?? 1000,
+    ...(open.bounds ? { x: open.bounds.x, y: open.bounds.y } : {}),
     minWidth: 1200,
     minHeight: 700,
     show: false,
@@ -39,6 +48,22 @@ function createWindow(): void {
     }
   })
 
+  if (open.maximized) mainWindow.maximize()
+  // remember size and place (of the normal, not the maximised window) and whether it was maximised
+  const saveState = (): void => {
+    const w = mainWindow
+    if (!w || w.isDestroyed() || w.isMinimized() || w.isFullScreen()) return
+    try {
+      mkdirSync(app.getPath('userData'), { recursive: true })
+      writeFileSync(windowStateFile(), JSON.stringify({ ...w.getNormalBounds(), maximized: w.isMaximized() }))
+    } catch { /* not important */ }
+  }
+  let saveTimer: ReturnType<typeof setTimeout> | null = null
+  const saveSoon = (): void => { if (saveTimer) clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 500) }
+  mainWindow.on('resize', saveSoon)
+  mainWindow.on('move', saveSoon)
+  mainWindow.on('maximize', saveSoon)
+  mainWindow.on('unmaximize', saveSoon)
   // the window is gone: forget it, so a later start of the app opens a new one instead of showing nothing
   mainWindow.on('closed', () => { mainWindow = null })
   // the page crashed (blank window): load it again instead of leaving an empty window
