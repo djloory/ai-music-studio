@@ -87,7 +87,7 @@ function StatusBar({ hw, base, onSetup }: {
       <span
         onClick={hw ? undefined : onSetup}
         style={{
-          color: !hw ? 'var(--orange)' : hw.backend === 'cpu' ? 'var(--yellow)' : 'var(--green)',
+          color: !hw ? 'var(--accent-light)' : hw.backend === 'cpu' ? 'var(--yellow)' : 'var(--green)',
           cursor: hw ? 'default' : 'pointer'
         }}
       >
@@ -102,7 +102,6 @@ function StatusBar({ hw, base, onSetup }: {
       <GeneratingBadge />
       <span style={{ flex: 1 }} />
       <FeedbackButton />
-      <span style={{ color: 'var(--accent-light)' }}>{tr('MCP:')} {base ? `${base}/mcp` : '…'}</span>
     </footer>
   )
 }
