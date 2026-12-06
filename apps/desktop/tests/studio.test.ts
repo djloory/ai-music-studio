@@ -51,6 +51,7 @@ import { mmss, stopAction } from '../src/renderer/src/audio/transport'
 import { execSuffix, isAiInstrumentsPython, pythonCandidates, pythonGuidance, pythonMinorFromVenv, pythonVersionFromOutput, sitePackagesPath, venvPythonPath } from '../src/main/platform'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { pluginFolders } from '../src/main/plugin-folders'
+import { parseWindowState, pickWindowState } from '../src/main/window-state'
 import { findBuild, pickBuild, planModels, installsOnlyAceCpp } from '../src/main/acecpp-files'
 import { scanSegment } from '../src/renderer/src/audio/dsp/scanSegment'
 import { createAnalyzer, analyze as analyzeWhole } from '../src/renderer/src/audio/master/dsp'
@@ -918,6 +919,14 @@ check('hardware rings: colour by load, used percentage',
   const asked: number[] = []
   const far = await findBuild(async (p) => { asked.push(p); return pages[p] ?? [] })
   check('fast ACE-Step: the build is found on the second page of releases (#306)', far?.tag === 'acestep-cpp-eeee5555' && asked.join(',') === '1,2')
+  // window size and place
+  const screens = [{ x: 0, y: 0, width: 1920, height: 1040 }]
+  check('window: no saved state (first start) opens maximised', pickWindowState(parseWindowState(null), screens).maximized && pickWindowState(null, screens).bounds === null)
+  check('window: a saved state is used again (size, place, not maximised)',
+    JSON.stringify(pickWindowState(parseWindowState('{"x":100,"y":50,"width":1300,"height":800,"maximized":false}'), screens)) === '{"bounds":{"x":100,"y":50,"width":1300,"height":800},"maximized":false}')
+  check('window: maximised when it was closed maximised', pickWindowState(parseWindowState('{"x":0,"y":0,"width":1600,"height":1000,"maximized":true}'), screens).maximized)
+  check('window: a place off every screen (screen unplugged) falls back to maximised', pickWindowState({ x: 3000, y: 0, width: 1300, height: 800, maximized: false }, screens).maximized)
+  check('window: broken file or tiny size = first start', parseWindowState('{oops') === null && parseWindowState('{"x":0,"y":0,"width":50,"height":50}') === null)
   check('fast ACE-Step: no build ends the search after the last page', (await findBuild(async (p) => (p === 1 ? pages[1] : []))) === null)
 }
 

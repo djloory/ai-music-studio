@@ -5,6 +5,10 @@ on its GitHub release page, so every version needs a `## <version>` section here
 
 ## 1.0.75
 
+### Changed
+
+- **Window size:** the app opens with the size and place it had when you closed it (and maximised again if it was maximised). The very first start after installing opens maximised. Thanks to Skorpionus for the idea (#264).
+
 ### Fixed
 
 - **Install of ACE-Step (fast):** the installer said "No engine program was found yet" because it only looked at the newest 40 releases and the engine program sits on an older one. It now searches the whole list of releases (#306).

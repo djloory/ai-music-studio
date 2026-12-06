@@ -34,8 +34,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.75: install of ACE-Step (fast) fixed
+### New in 1.0.75: window size remembered, install of ACE-Step (fast) fixed
 
+- The app opens with the **window size and place of the last close**; the first start after installing opens maximised.
 - The install of **ACE-Step 1.5 XL Turbo, fast** no longer stops with "No engine program was found yet" (#306).
 - Since 1.0.74: a new tab **MCP** in the settings with everything for AI agents (address, command for Claude Code, config entry, tools); the address is gone from the status bar and the Feedback button is wider. Since 1.0.73: a *Buy me a coffee* button next to PayPal. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.

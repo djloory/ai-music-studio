@@ -1593,3 +1593,5 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 140. Version 1.0.75: ACE-Step (fast) Installation
 
 - [ ] Einstellungen → Engines → „ACE-Step (fast)“ installieren (auf einem PC, wo es noch nicht installiert ist): das Log sagt „Engine program acestep-cpp-… (… MB)“ und lädt es herunter, nicht mehr „No engine program was found yet“.
+- [ ] Fenster verkleinern und verschieben, App schließen und neu starten: gleiche Größe und Position. Maximiert schließen: startet wieder maximiert.
+- [ ] Neuinstallation (oder Datei `window-state.json` im Datenordner löschen): der erste Start öffnet im Vollbild (maximiert).
