@@ -1599,3 +1599,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 141. Version 1.0.76: KI-Eingabe doppelt so hoch
 
 - [ ] Das Eingabefeld des AI-Chats (unten rechts) ist zwei Zeilen hoch; der Hinweistext ist in allen Sprachen (auch Russisch) vollständig zu lesen.
+
+## 142. Version 1.0.77: Python wird von der App eingerichtet
+
+- [ ] PC mit Python 3.12 als einzigem Python: Einstellungen → AI Engines → AI Instruments installieren: das Log sagt „the app sets up its own Python 3.11 now“, danach läuft die Installation weiter (kein Fehler „needs Python 3.10 or 3.11“).
+- [ ] PC ohne Internet und ohne Python: eine Installation zeigt die Meldung, wofür Python gebraucht wird (ca. 25 MB von python.org) und dass ein von Hand installiertes Python 3.10 bis 3.12 auch gefunden wird.
