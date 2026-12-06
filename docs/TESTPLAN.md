@@ -1595,3 +1595,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Einstellungen → Engines → „ACE-Step (fast)“ installieren (auf einem PC, wo es noch nicht installiert ist): das Log sagt „Engine program acestep-cpp-… (… MB)“ und lädt es herunter, nicht mehr „No engine program was found yet“.
 - [ ] Fenster verkleinern und verschieben, App schließen und neu starten: gleiche Größe und Position. Maximiert schließen: startet wieder maximiert.
 - [ ] Neuinstallation (oder Datei `window-state.json` im Datenordner löschen): der erste Start öffnet im Vollbild (maximiert).
+
+## 141. Version 1.0.76: KI-Eingabe doppelt so hoch
+
+- [ ] Das Eingabefeld des AI-Chats (unten rechts) ist zwei Zeilen hoch; der Hinweistext ist in allen Sprachen (auch Russisch) vollständig zu lesen.

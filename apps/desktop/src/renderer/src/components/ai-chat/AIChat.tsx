@@ -174,7 +174,7 @@ export function AIChat({ compact = false }: AIChatProps): React.ReactElement {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={t('aiChat.placeholder')}
-          rows={1}
+          rows={2}   // two lines: the placeholder is cut off in the narrow panel in some languages (#264)
           style={{
             flex: 1,
             background: 'var(--bg-primary)',

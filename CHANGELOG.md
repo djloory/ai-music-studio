@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.76
+
+### Fixed
+
+- **AI chat input:** the input field at the bottom right is twice as high now, so the whole hint text can be read in every language (#264).
+
 ## 1.0.75
 
 ### Changed
