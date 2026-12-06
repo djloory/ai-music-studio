@@ -34,8 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.75: window size remembered, install of ACE-Step (fast) fixed
+### New in 1.0.76: AI chat input twice as high
 
+- The input field of the AI chat (bottom right) is **twice as high**, so the hint text fits in every language.
+- Since 1.0.75: the window size is remembered; the install of ACE-Step (fast) works again.
 - The app opens with the **window size and place of the last close**; the first start after installing opens maximised.
 - The install of **ACE-Step 1.5 XL Turbo, fast** no longer stops with "No engine program was found yet" (#306).
 - Since 1.0.74: a new tab **MCP** in the settings with everything for AI agents (address, command for Claude Code, config entry, tools); the address is gone from the status bar and the Feedback button is wider. Since 1.0.73: a *Buy me a coffee* button next to PayPal. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
