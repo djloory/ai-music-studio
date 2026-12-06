@@ -68,6 +68,10 @@ Steps (locked at 8 with the Turbo model, which always renders with 8 steps), son
 
 At the bottom of the left menu (above *Settings*) a small display always shows your graphics card and the live load of GPU, VRAM, CPU and RAM. While a song is being made, a red GPU bar means the card is at its limit and the song just needs time; if RAM is full the PC starts swapping and becomes slow. The larger cards are in *Settings → Hardware*.
 
+## How fast is it?
+
+A measured example: on an **NVIDIA RTX 5090**, ACE-Step made **4 songs of 2 minutes each in about 90 seconds** (about 22 seconds per song, more than 5 times faster than real time). Smaller cards, longer songs and larger models take longer; the display at the bottom of the left menu shows the load while a song is made.
+
 ## Remix (tab ⇄ Remix)
 Next to *Loops*: a step-by-step page that makes another version of a song. **1** what you want (*a remix of one song*; *mashup of two songs* and *same notes, new instruments* follow), **2** choose the song (a file, or drag a song from the [[Library]] or the takes onto the button), **3** the style (chips or your own words) and *how close to the original* (a slider from free to close), **4** *Make remix*. The result appears in the takes list with the buttons for the [[Studio]], [[Mastering]] and the Library.
 The remix uses the ACE-Step *cover* mode and works with **every ACE-Step model**: v1, 1.5 Turbo and the fast Turbo models. With another model (MusicGen…) the page says so and offers *Switch to* a model that can. The slider steers how free the new version is: *free* is a loose reinterpretation, *close* keeps the melody and structure (fast Turbo models use their "no FSQ" cover mode for this). *Instrumental remix* leaves the voice out; otherwise paste the lyrics and the voice is sung again from them. The remix is as long as the song it comes from.
