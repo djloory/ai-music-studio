@@ -250,3 +250,11 @@ they should not look like the usual "AI app" style. Mock-ups made on 2026-11-18;
 (white and black, very large type, orange, transport as big blocks, navigation bar at the bottom) and 4 **Hardware rack**
 (grey device fronts with screws, green LCD, LED buttons, effect rack with knobs). 1, 3 and 4 are in the app since 0.51.4 (Settings → Appearance: console, swiss, rack). Five further ideas were shown
 (tape machine, modular with cables, vertical timeline, blueprint, pocket device); the owner's choice is still open.
+
+### To do (owner, 06.12.2026): the next days only optics and small bugs; Mashup and the rest of Remix wait
+
+- **Mashup (to do, later):** build only the version without a big graphics card: Stem Splitter (vocals of song A, instrumental of song B) + tempo match (`services/samples.py stretch`, library tempo / first beat) + **new pitch shift** for different keys (`key_of` in `services/transcribe.py`), all on the CPU. A mashup that uses an AI cover (ACE-Step) needs a card with 8 GB or more like the Remix, so it is not the first step. Show 5 layout mock-ups first (standing rule). Hint about rights for mashups of other people's songs.
+- **Remix:** stays as it is (needs a large ACE-Step model and 8 GB graphics memory with the fast Turbo models, page says "Not tested yet"). Nobody on the team can test it now (owner AMD 4 GB, Skorpionus 4 GB, #264). Change nothing until somebody with a big card reports. *Exact notes* (audio → MIDI → instruments) is the next Remix step, also waits.
+- **Not tested by the owner (no hardware this week):** Remix on big cards (test plan 130-132), the Linux AppImage and Nix files (Andy tests this week; then 1.1.0 with a new video and tutorials). Whatever is built from now on should be testable on the owner's PC (CPU / 4 GB AMD) or marked "not tested yet" in the app, README and wiki.
+- KVR Audio forum post is live (06.12.2026): https://www.kvraudio.com/forum/viewtopic.php?p=9340443#p9340443 (KVR is blocked from the cloud session: the owner pastes replies as text).
+
