@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.77
+
+### Fixed
+
+- **Python is set up by the app (Windows):** installing *AI Instruments* on a PC whose Python is 3.12 or newer no longer stops with "needs Python 3.10 or 3.11": the app sets up its own Python 3.11 (about 25 MB from python.org, only once) like for the other engines.
+- **Clearer message without internet:** if the download of Python fails, the message now says what it is for, how big it is and that a Python 3.10 to 3.12 installed by hand is found too.
+
 ## 1.0.76
 
 ### Fixed

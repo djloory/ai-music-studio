@@ -34,8 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.76: AI chat input twice as high
+### New in 1.0.77: Python is set up by the app
 
+- **AI Instruments** no longer ask you to install Python 3.11 by hand: the app sets up its own (Windows). A clearer message when there is no internet for it.
+- Since 1.0.76: the input field of the AI chat (bottom right) is **twice as high**, so the hint text fits in every language.
 - The input field of the AI chat (bottom right) is **twice as high**, so the hint text fits in every language.
 - Since 1.0.75: the window size is remembered; the install of ACE-Step (fast) works again.
 - The app opens with the **window size and place of the last close**; the first start after installing opens maximised.

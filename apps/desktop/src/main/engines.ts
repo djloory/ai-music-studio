@@ -268,7 +268,7 @@ export async function installPython(log: (l: string) => void): Promise<{ ok: boo
   try {
     await download(`https://www.python.org/ftp/python/${PY_VERSION}/python-${PY_VERSION}-amd64.exe`, exe, log)
   } catch (e) {
-    return { ok: false, error: `Python could not be downloaded (${(e as Error).message}). Check the internet connection and try again.` }
+    return { ok: false, error: `The AI engines need Python 3.11. The app sets it up itself (a download of about 25 MB from python.org, only once), but the download failed (${(e as Error).message}). Check the internet connection and press Install again. A PC without internet: install Python 3.11 by hand from python.org first (any Python 3.10 to 3.12 is found by the app).` }
   }
   mkdirSync(bundledPythonDir(), { recursive: true })
   const code = await run(exe, ['/quiet', 'InstallAllUsers=0', 'PrependPath=0', 'Include_launcher=0', 'InstallLauncherAllUsers=0', 'Include_test=0',
@@ -842,8 +842,19 @@ async function installDdsp(py: PythonCmd | null, log: (l: string) => void): Prom
       }
       return null
     })()
-    if (!other) return { ok: false, error: `AI Instruments need Python 3.10 or 3.11 (found ${py.version}). ${pythonGuidance(process.platform, osReleaseText())}` }
-    cmd = other
+    if (!other) {
+      // Windows: the app sets up its own Python 3.11 (nothing to do by hand), like for the other engines
+      if (process.platform === 'win32') {
+        log(`AI Instruments need Python 3.10 or 3.11, this PC has ${py.version}: the app sets up its own Python 3.11 now.`)
+        const r = await installPython(log)
+        if (!r.ok) return { ok: false, error: r.error }
+        const own = await findPython()
+        if (!own || !isAiInstrumentsPython(Number(own.version.split('.')[1]))) return { ok: false, error: 'The app\'s own Python 3.11 was set up, but could not be started.' }
+        cmd = own
+      } else {
+        return { ok: false, error: `AI Instruments need Python 3.10 or 3.11 (found ${py.version}). ${pythonGuidance(process.platform, osReleaseText())}` }
+      }
+    } else cmd = other
   }
   if (!existsSync(ddspPython())) {
     mkdirSync(join(ddspDir(), '..'), { recursive: true })
