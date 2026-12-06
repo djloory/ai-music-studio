@@ -92,7 +92,7 @@ export function FeedbackButton(): React.ReactElement {
   return (
     <>
       <button onClick={() => { setOpen(true); setState('idle') }} title={tr('Report a problem or an idea')}
-        style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: 10 }}>
+        style={{ background: 'none', border: 'none', color: 'var(--accent-light)', cursor: 'pointer', fontSize: 10, flexShrink: 0, whiteSpace: 'nowrap', minWidth: 'max-content', padding: '0 10px' }}>
         {tr('Feedback')}
       </button>
       {open && (

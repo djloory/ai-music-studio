@@ -1583,3 +1583,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Einstellungen → Über: neben „Donate with PayPal“ steht „☕ Buy me a coffee“; ein Klick öffnet https://buymeacoffee.com/pierrecityu im Browser.
 - [ ] README (GitHub): unter „Buy me a coffee“ stehen zwei Knöpfe, PayPal und Buy Me a Coffee (gelb, mit Logo); beide Links öffnen die richtige Seite.
+
+## 139. Version 1.0.74: Einstellungen → MCP, Statusleiste
+
+- [ ] Einstellungen hat links ein Menü „MCP“ (zwischen MIDI und Erscheinungsbild): grüner Punkt „MCP server is running · N tools“, Adresse mit „Copy“, Claude-Code-Befehl mit „Copy“, JSON-Eintrag mit „Copy“, „Show all N tools“ zeigt die Liste.
+- [ ] Unten rechts in der Statusleiste steht keine MCP-Adresse mehr; „Feedback“ ist komplett lesbar (auch auf Russisch) und hat dieselbe Farbe wie der Link „AI backend offline - open Settings“.
+- [ ] In allen Sprachen ist das MCP-Menü übersetzt.

@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.74
+
+### Changed
+
+- **Settings → MCP (new):** all MCP options in one place: status and address of the MCP server with a Copy button, the ready command for Claude Code, the entry for other MCP clients, the list of tools and safety notes. The address is no longer shown at the bottom right of the status bar.
+- **Status bar:** the **Feedback** button is wider (the Russian text was cut off) and, like the "AI backend offline - open Settings" link, uses the accent colour that the MCP link had.
+
 ## 1.0.73
 
 ### New

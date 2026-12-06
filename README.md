@@ -34,9 +34,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.73: Buy me a coffee
+### New in 1.0.74: Settings → MCP
 
-- *Settings → About* has a second way to support the project next to PayPal. Since 1.0.72: the *Swiss* look is gone and the shortcut layout is called *Ableton Live*. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
+- A new tab **MCP** in the settings with everything for AI agents (address, command for Claude Code, config entry, tools); the address is gone from the status bar and the Feedback button is wider. Since 1.0.73: a *Buy me a coffee* button next to PayPal. Remix needs a large ACE-Step model and a graphics card with at least 8 GB (not tested yet, feedback welcome).
 - Since 1.0.61: **Create** shows ACE-Step v1, MusicGen, AudioLDM 2 and MusicLDM show "not installed" (and cannot be picked) until they are installed.
 - Since 1.0.58: The German and Russian interface says **AI** (not KI / ИИ).
 - Since 1.0.57: **Space** plays in *Stems*; the *Light music generators* no longer show as installed when they are not.
