@@ -56,7 +56,7 @@ import { findBuild, pickBuild, planModels, installsOnlyAceCpp } from '../src/mai
 import { scanSegment } from '../src/renderer/src/audio/dsp/scanSegment'
 import { createAnalyzer, analyze as analyzeWhole } from '../src/renderer/src/audio/master/dsp'
 import { convertPcm, parseWavHeader, wavSupported, wavFloatHeader } from '../src/renderer/src/audio/wavStream'
-import { loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
+import { brandBar, brandColor, loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
@@ -906,6 +906,11 @@ check('fast engine alone: Python-free path only when the Python environment exis
 check('hardware rings: colour by load, used percentage',
   loadColor(10) === 'var(--green)' && loadColor(70) === 'var(--yellow)' && loadColor(85) === 'var(--orange)' && loadColor(97) === 'var(--red)' && loadColor(NaN) === 'var(--text-muted)' &&
   usedPercent(1.9, 4) === 47.5 && usedPercent(5, 4) === 100 && usedPercent(null, 4) === null && usedPercent(1, 0) === null && usedPercent(1, null) === null)
+check('hardware display: brand colours, dull when idle, warning colour near the limit',
+  brandColor('NVIDIA GeForce RTX 4090') === '#76b900' && brandColor('AMD Radeon RX 6600') === '#ed1c24' && brandColor('Intel(R) Core(TM) i7-9700') === '#0071c5' &&
+  brandColor('AMD Ryzen 7 5800X') === '#ed1c24' && brandColor('Unknown') === null && brandColor(null) === null &&
+  brandBar('NVIDIA GeForce RTX 4090', 2).opacity < 1 && brandBar('NVIDIA GeForce RTX 4090', 50).opacity === 1 && brandBar('NVIDIA GeForce RTX 4090', 50).color === '#76b900' &&
+  brandBar('NVIDIA GeForce RTX 4090', 97).color === 'var(--red)' && brandBar('', 50).color === 'var(--green)')
   const rel = (tag: string, at: string, name = 'acestep-windows-x64.zip') => ({ tag_name: tag, published_at: at, assets: [{ name, browser_download_url: 'u-' + tag, size: 5 }] })
   const b = pickBuild([rel('v1.0.19', '2026-12-01T10:00:00Z'), rel('acestep-cpp-aaaa1111', '2026-12-01T05:00:00Z'), rel('acestep-cpp-bbbb2222', '2026-12-01T07:00:00Z')])
   check('fast ACE-Step: the newest acestep-cpp release is the build, app releases are ignored', b?.tag === 'acestep-cpp-bbbb2222' && b.asset.browser_download_url === 'u-acestep-cpp-bbbb2222')

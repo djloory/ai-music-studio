@@ -1617,3 +1617,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 145. Version 1.0.80: Seed-Zahl sichtbar (Russisch)
 
 - [ ] Oberfläche auf Russisch: Create → Song → Parameter: bei „Фиксированный“ steht die Seed-Zahl vollständig im Panel (die Zeile bricht um), nichts ragt über den Rand. Englisch: Seed „Fixed“ zeigt die Zahl wie bisher.
+
+## 146. Version 1.0.81: Markenfarben in der Rechner-Anzeige
+
+- [ ] Linkes Menü unten: die Balken GPU und VRAM haben die Farbe der Grafikkarte (NVIDIA grün, AMD rot, Intel blau), CPU die des Prozessors (Intel blau, AMD rot). Im Leerlauf sind sie blass, beim Erzeugen eines Songs oder beim Stem-Splitten leuchten sie auf. Nahe am Limit (ab 92 %) wird der Balken wie bisher rot. RAM bleibt grün/gelb/rot nach Last.

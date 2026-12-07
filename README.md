@@ -34,9 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.80: the seed number stays visible in every language
+### New in 1.0.81: brand colours in the computer display
 
-- In **Create → Parameters** the seed number is no longer pushed out of the panel by a long label (for example in Russian).
+- The GPU, VRAM and CPU bars in the left menu use the **brand colour** (NVIDIA green, AMD red, Intel blue): dull when idle, bright when working. Idea by Skorpionus.
+- Since 1.0.80: the seed number stays visible in every language (it was pushed out of the panel in Russian).
 - Since 1.0.79: the style box in **Create** grows with a long text (its last line is no longer cut off).
 - Since 1.0.78: while **ACE-Step (fast)** makes the music, the progress line shows the **percentage and the time left** (before: only "Working…").
 - Since 1.0.77: **AI Instruments** no longer ask you to install Python 3.11 by hand: the app sets up its own (Windows). A clearer message when there is no internet for it.

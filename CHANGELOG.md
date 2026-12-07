@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.81
+
+### New
+
+- **Computer display in the left menu:** the graphics card (GPU and VRAM) and the processor (CPU) bars now use their brand colour: NVIDIA green, AMD red, Intel blue. They are dull while the part is idle and light up when it works (music, stem splitting, ...). Near the limit the bar still turns to the warning colours. Idea and first version by Skorpionus (#264).
+
 ## 1.0.80
 
 ### Fixed

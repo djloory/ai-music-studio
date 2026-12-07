@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { api, type Usage } from '../../lib/api'
-import { loadColor, usedPercent } from '../../lib/loadColor'
+import { brandBar, loadColor, usedPercent } from '../../lib/loadColor'
 import { tr } from '../../i18n/tr'
 
 // Four compact cards for what the computer is doing right now: graphics card, its memory, processor, memory.
@@ -42,7 +42,8 @@ export function HardwareRings({ compact = false }: { compact?: boolean }): React
 }
 
 // The small display at the bottom of the left menu (above Settings): graphics card name, then GPU, VRAM, RAM and CPU as a thin bar each.
-function Row({ label, value, percent }: { label: string; value: string; percent: number | null }): React.ReactElement {
+function Row({ label, value, percent, brand }: { label: string; value: string; percent: number | null; brand?: string | null }): React.ReactElement {
+  const bar = percent === null ? null : brand ? brandBar(brand, percent) : { color: loadColor(percent), opacity: 1 }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 9.5, lineHeight: 1.2 }}>
@@ -50,7 +51,7 @@ function Row({ label, value, percent }: { label: string; value: string; percent:
         <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{value}</span>
       </div>
       <div style={{ height: 3, borderRadius: 2, background: 'var(--bg-elevated)', overflow: 'hidden' }}>
-        {percent !== null && <div style={{ width: `${percent}%`, height: '100%', background: loadColor(percent), transition: 'width 0.6s ease, background 0.6s ease' }} />}
+        {percent !== null && bar && <div style={{ width: `${percent}%`, height: '100%', background: bar.color, opacity: bar.opacity, transition: 'width 0.6s ease, background 0.6s ease, opacity 0.6s ease' }} />}
       </div>
     </div>
   )
@@ -59,6 +60,7 @@ function Row({ label, value, percent }: { label: string; value: string; percent:
 export function HardwareMini(): React.ReactElement {
   const [u, setU] = useState<Usage | null>(null)
   const [gpuName, setGpuName] = useState('')
+  const [cpuName, setCpuName] = useState('')
   useEffect(() => {
     let alive = true
     const tick = (): void => { api.system.usage().then((x) => { if (alive) setU(x) }).catch(() => { /* backend busy */ }) }
@@ -67,6 +69,7 @@ export function HardwareMini(): React.ReactElement {
     api.system.capabilities(false).then((c) => {
       const g = c.machine.gpus[0]
       if (alive && g) setGpuName(g.name.replace(/\s*\(R\)|\s*\(TM\)/gi, ''))
+      if (alive) setCpuName(c.machine.cpu ?? '')
     }).catch(() => { /* no report yet */ })
     return () => { alive = false; window.clearInterval(id) }
   }, [])
@@ -79,10 +82,10 @@ export function HardwareMini(): React.ReactElement {
         <span style={{ width: 6, height: 6, borderRadius: '50%', background: u ? 'var(--green)' : 'var(--text-muted)', flexShrink: 0 }} />
         <span className="truncate">{gpuName || tr('This computer right now')}</span>
       </div>
-      <Row label={tr('GPU')} value={gpu === null ? '–' : `${Math.round(gpu)}%`} percent={gpu} />
-      <Row label={tr('VRAM')} value={u?.vram_used_gb == null ? '–' : `${gb(u.vram_used_gb)} GB / ${gb(u.vram_total_gb)} GB`} percent={vram} />
+      <Row label={tr('GPU')} value={gpu === null ? '–' : `${Math.round(gpu)}%`} percent={gpu} brand={gpuName} />
+      <Row label={tr('VRAM')} value={u?.vram_used_gb == null ? '–' : `${gb(u.vram_used_gb)} GB / ${gb(u.vram_total_gb)} GB`} percent={vram} brand={gpuName} />
       <Row label={tr('RAM')} value={u ? `${u.ram_used_gb} GB / ${u.ram_total_gb} GB` : '–'} percent={u ? u.ram_percent : null} />
-      <Row label={tr('CPU')} value={u ? `${Math.round(u.cpu_percent)}%` : '–'} percent={u ? u.cpu_percent : null} />
+      <Row label={tr('CPU')} value={u ? `${Math.round(u.cpu_percent)}%` : '–'} percent={u ? u.cpu_percent : null} brand={cpuName} />
     </div>
   )
 }
