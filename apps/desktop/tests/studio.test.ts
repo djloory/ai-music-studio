@@ -56,7 +56,7 @@ import { findBuild, pickBuild, planModels, installsOnlyAceCpp } from '../src/mai
 import { scanSegment } from '../src/renderer/src/audio/dsp/scanSegment'
 import { createAnalyzer, analyze as analyzeWhole } from '../src/renderer/src/audio/master/dsp'
 import { convertPcm, parseWavHeader, wavSupported, wavFloatHeader } from '../src/renderer/src/audio/wavStream'
-import { brandBar, brandColor, loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
+import { brandBar, brandColor, shortCpuName, shortGpuName, loadColor, usedPercent } from '../src/renderer/src/lib/loadColor'
 import { mkdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
@@ -906,6 +906,9 @@ check('fast engine alone: Python-free path only when the Python environment exis
 check('hardware rings: colour by load, used percentage',
   loadColor(10) === 'var(--green)' && loadColor(70) === 'var(--yellow)' && loadColor(85) === 'var(--orange)' && loadColor(97) === 'var(--red)' && loadColor(NaN) === 'var(--text-muted)' &&
   usedPercent(1.9, 4) === 47.5 && usedPercent(5, 4) === 100 && usedPercent(null, 4) === null && usedPercent(1, 0) === null && usedPercent(1, null) === null)
+check('status bar: short names of processor and graphics card',
+  shortCpuName('Intel(R) Core(TM) i7-12700 CPU @ 2.10GHz') === 'Intel i7-12700' && shortCpuName('AMD Ryzen 7 5800X 8-Core Processor') === 'AMD Ryzen 7 5800X' &&
+  shortGpuName('NVIDIA T400', 4) === 'NVIDIA T400 4GB' && shortGpuName('', 4) === '')
 check('hardware display: brand colours, dull when idle, warning colour near the limit',
   brandColor('NVIDIA GeForce RTX 4090') === '#76b900' && brandColor('AMD Radeon RX 6600') === '#ed1c24' && brandColor('Intel(R) Core(TM) i7-9700') === '#0071c5' &&
   brandColor('AMD Ryzen 7 5800X') === '#ed1c24' && brandColor('Unknown') === null && brandColor(null) === null &&

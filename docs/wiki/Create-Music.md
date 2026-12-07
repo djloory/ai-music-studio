@@ -59,7 +59,7 @@ Style or sound add-ons for ACE-Step:
 Steps (locked at 8 with the Turbo model, which always renders with 8 steps), songs × versions, queue, seed; language-model level, rendering, LoRA per layer, output format (FLAC / MP3 / WAV), fade in/out.
 
 ## Create, cancel, results
-- **Create** starts; one job at a time, in the background. The progress shows the phase, percent, time left and what is used (graphics card or processor). It stays visible in the bottom bar when you switch menus.
+- **Create** starts; one job at a time, in the background. The progress shows the phase, percent, time left and what is used (graphics card or processor). It stays visible in the bottom bar when you switch menus. The bottom bar also shows your graphics card and processor by name in their brand colour (NVIDIA green, Intel blue, AMD red): dull when idle, bright when working.
 - **✕ Cancel** stops within seconds; finished songs of the job are kept.
 - **Results** (newest on top, the first take at the bottom): play, rename (name field above the player), **Into project** (onto new tracks in the [[Studio]]), **Mastering** (opens it in [[Mastering]]), **Stem Splitter** (opens it in the [[Stem Splitter]], ready to split). Every song is cut to start exactly on beat 1.
 

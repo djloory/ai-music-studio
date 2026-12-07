@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { api, type Usage } from '../../lib/api'
-import { brandBar, loadColor, usedPercent } from '../../lib/loadColor'
+import { brandBar, brandColor, loadColor, shortCpuName, shortGpuName, usedPercent } from '../../lib/loadColor'
 import { tr } from '../../i18n/tr'
 
 // Four compact cards for what the computer is doing right now: graphics card, its memory, processor, memory.
@@ -87,5 +87,43 @@ export function HardwareMini(): React.ReactElement {
       <Row label={tr('RAM')} value={u ? `${u.ram_used_gb} GB / ${u.ram_total_gb} GB` : '–'} percent={u ? u.ram_percent : null} />
       <Row label={tr('CPU')} value={u ? `${Math.round(u.cpu_percent)}%` : '–'} percent={u ? u.cpu_percent : null} brand={cpuName} />
     </div>
+  )
+}
+
+// Status bar at the bottom: "NVIDIA T400 4GB · GPU" and "Intel i7-12700 · CPU" in the brand colour (idea of Skorpionus, #264):
+// dull while the part is idle, bright when it works (music, stem splitting, ...).
+function BrandPart({ text, brand, percent }: { text: string; brand: string; percent: number | null }): React.ReactElement | null {
+  if (!text) return null
+  const color = brandColor(brand)
+  const busy = percent !== null && percent >= 8
+  return (
+    <span title={percent === null ? text : `${text}: ${Math.round(percent)}%`}
+      style={{ color: color ?? 'var(--text-muted)', opacity: busy ? 1 : 0.5, fontWeight: busy ? 700 : 500, transition: 'opacity 0.6s ease' }}>
+      {text}
+    </span>
+  )
+}
+
+export function HardwareStatus(): React.ReactElement {
+  const [u, setU] = useState<Usage | null>(null)
+  const [gpu, setGpu] = useState('')
+  const [cpu, setCpu] = useState('')
+  useEffect(() => {
+    let alive = true
+    const tick = (): void => { api.system.usage().then((x) => { if (alive) setU(x) }).catch(() => { /* backend busy */ }) }
+    tick()
+    const id = window.setInterval(tick, 2000)
+    api.system.capabilities(false).then((c) => {
+      const g = c.machine.gpus[0]
+      if (alive && g) setGpu(shortGpuName(g.name, g.vram_gb))
+      if (alive) setCpu(shortCpuName(c.machine.cpu))
+    }).catch(() => { /* no report yet */ })
+    return () => { alive = false; window.clearInterval(id) }
+  }, [])
+  return (
+    <>
+      <BrandPart text={gpu ? `${gpu} · ${tr('GPU')}` : ''} brand={gpu} percent={u?.gpu_percent ?? null} />
+      <BrandPart text={cpu ? `${cpu} · ${tr('CPU')}` : ''} brand={cpu} percent={u ? u.cpu_percent : null} />
+    </>
   )
 }

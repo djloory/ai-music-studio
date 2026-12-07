@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.84
+
+### New
+
+- **Status bar (bottom right):** the graphics card and the processor are shown by name in their brand colour, for example "NVIDIA T400 4GB · GPU" and "Intel i7-12700 · CPU": NVIDIA green, Intel blue, **AMD red** (processor and graphics card). Dull while the part is idle, bright and bold when it works. Idea by Skorpionus (#264).
+
 ## 1.0.83
 
 ### Fixed
