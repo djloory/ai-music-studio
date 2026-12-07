@@ -611,6 +611,18 @@ def loop_title(base: str, bpm: float | None, bars: int) -> str:
     return f"{base} – {tag}" if base else tag
 
 
+def take_title(base: str, number: int, total: int) -> str:
+    """With more than one take the number stands at the end of the name: 'Deep house 1', 'Deep house 2'."""
+    return f"{base} {number}" if total > 1 and base else base
+
+
+def _next_take(req: "GenerateMusicRequest") -> int:
+    """1 for the first finished take of this request, 2 for the second, and so on."""
+    n = getattr(req, "_take_no", 0) + 1
+    object.__setattr__(req, "_take_no", n)
+    return n
+
+
 def _keep(path: str, req: "GenerateMusicRequest", seed: int, seconds: float, engine: str) -> dict:
     """Put a finished track into the library for good. Returns what the UI needs: permanent path, id and title."""
     if req.preview:                                       # a voice preview: listen, choose, forget
@@ -622,6 +634,10 @@ def _keep(path: str, req: "GenerateMusicRequest", seed: int, seconds: float, eng
         title = req.title
         if info.get("bars"):
             title = loop_title(req.title or (req.prompt or "").split(",")[0].strip()[:50], info.get("bpm"), info["bars"])
+        total = req.songs * req.variations * req.queue
+        if total > 1:
+            base = (title or "").strip() or (req.prompt or "").split(",")[0].strip()[:60] or "Untitled"
+            title = take_title(base, _next_take(req), total)
         entry = library.add_track(path, {
             "title": title, "prompt": req.prompt or "", "lyrics": req.lyrics, "seed": seed,
             "duration": round(seconds, 1), "engine": engine, "source": "generated",

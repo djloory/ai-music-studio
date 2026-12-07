@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.82
+
+### Changed
+
+- **Create, several takes:** when more than one song is made (Songs × Versions × Queue), a number stands at the end of each name: "Deep house 1", "Deep house 2", ... The number is also in the name of the Studio track and in the Library. A single song keeps its name without a number.
+
 ## 1.0.81
 
 ### New
