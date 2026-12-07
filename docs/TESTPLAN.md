@@ -1621,3 +1621,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 146. Version 1.0.81: Markenfarben in der Rechner-Anzeige
 
 - [ ] Linkes Menü unten: die Balken GPU und VRAM haben die Farbe der Grafikkarte (NVIDIA grün, AMD rot, Intel blau), CPU die des Prozessors (Intel blau, AMD rot). Im Leerlauf sind sie blass, beim Erzeugen eines Songs oder beim Stem-Splitten leuchten sie auf. Nahe am Limit (ab 92 %) wird der Balken wie bisher rot. RAM bleibt grün/gelb/rot nach Last.
+
+## 147. Version 1.0.82: Zahl hinter dem Namen bei mehreren Takes
+
+- [ ] Create: Versionen auf 3 stellen und einen Song erzeugen: die Songs heißen „<Name> 1“, „<Name> 2“, „<Name> 3“ (auch in der Bibliothek). „Zum Studio hinzufügen“: die Spuren tragen dieselben Namen mit Zahl am Ende.
+- [ ] Ein einzelner Song (1 × 1 × 1): der Name bleibt ohne Zahl.
