@@ -91,8 +91,9 @@ export function PianoRoll({ compact = false }: { compact?: boolean } = {}): Reac
 
   const snap = (b: number, free: boolean): number => snapBeat(b, free, 'floor')    // free = Alt held, or Snap is off
 
-  const pointer = (e: { clientX: number; clientY: number }): { beat: number; pitch: number } => {
-    const rect = gridRef.current!.getBoundingClientRect()
+  // rectAtDown: where the grid was when the button went down (a click is placed there, even if the layout moved by the time it is released)
+  const pointer = (e: { clientX: number; clientY: number }, rectAtDown?: { left: number; top: number }): { beat: number; pitch: number } => {
+    const rect = rectAtDown ?? gridRef.current!.getBoundingClientRect()
     if (turned) return {
       beat: Math.max(0, gridBeats - (e.clientY - rect.top) / beatWidth),
       pitch: Math.max(0, Math.min(TOTAL_PITCHES - 1, Math.floor((e.clientX - rect.left) / KEY_WIDTH)))
@@ -132,15 +133,15 @@ export function PianoRoll({ compact = false }: { compact?: boolean } = {}): Reac
     const rect = gridRef.current!.getBoundingClientRect()
     const x = e.clientX - rect.left, y = e.clientY - rect.top
     frameRef.current = { x0: x, y0: y, x1: x, y1: y }
-    pendingNote.current = { clientX: e.clientX, clientY: e.clientY, altKey: e.altKey }
+    pendingNote.current = { clientX: e.clientX, clientY: e.clientY, altKey: e.altKey, rect: { left: rect.left, top: rect.top } }
   }
 
   // a note where the draw tool was clicked (without dragging)
-  const drawNoteAt = (e: { clientX: number; clientY: number; altKey: boolean }): void => {
+  const drawNoteAt = (e: { clientX: number; clientY: number; altKey: boolean; rect?: { left: number; top: number } }): void => {
     if (!track) return
     const target = ensureClip()
     if (!target) return
-    const p = pointer(e)
+    const p = pointer(e, e.rect)
     const start = snap(p.beat, e.altKey)
     if (start >= (useProjectStore.getState().project.tracks.find((t) => t.id === target.trackId)?.clips.find((c) => c.id === target.clipId)?.duration ?? 0)) {
       // drawing past the end of the clip makes the clip longer
@@ -243,7 +244,7 @@ export function PianoRoll({ compact = false }: { compact?: boolean } = {}): Reac
 
   // the frame while it is drawn (a ref too: the move handler must see it without waiting for a render)
   const frameRef = useRef<{ x0: number; y0: number; x1: number; y1: number } | null>(null)
-  const pendingNote = useRef<{ clientX: number; clientY: number; altKey: boolean } | null>(null)
+  const pendingNote = useRef<{ clientX: number; clientY: number; altKey: boolean; rect: { left: number; top: number } } | null>(null)
 
   // Ctrl+A selects all notes while the Piano Roll was clicked last
   useEffect(() => {
