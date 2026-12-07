@@ -1664,3 +1664,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Neue Zeile „Automation ein-/ausblenden“ anlernen: die Taste zeigt bzw. versteckt die Automation-Lanes der gewählten Spur.
 - [ ] Studio: Spur mit Automation (A), Lane z. B. auf einen Effekt-Parameter stellen. Strg+M drücken: an der Lane steht „MIDI: Regler bewegen…“. Einen Drehregler am Akai bewegen: der Parameter folgt dem Regler (Regler im Effekt bewegt sich mit). Nach einem Neustart folgt er weiter (in Einstellungen → MIDI ist die Zuordnung gespeichert).
 - [ ] AI Instrumente: Abstände zwischen den Feldern klein wie auf den anderen Seiten, nichts abgeschnitten, in allen Looks.
+
+## 156. Version 1.0.91: Quantisieren im Studio
+
+- [ ] Studio: MIDI-Spur, Noten zeichnen (leicht neben dem Raster), Noten markieren, rechts neben „Löschen/Erase“ steht „Quantize“: Klick rückt die markierten Noten aufs Raster (Meldung grün), Strg+Z macht es rückgängig. Ohne Markierung wird der ganze Clip quantisiert. ⚙ öffnet die Einstellungen.

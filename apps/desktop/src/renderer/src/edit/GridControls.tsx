@@ -24,12 +24,10 @@ export function GridControls({ compact = false, noSnap = false }: { compact?: bo
         {GRID_OPTIONS.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
       </select>
       {!noSnap && <SnapButton />}
-      {!compact && (
-        <button className="btn btn-ghost" style={{ fontSize: 11, padding: '3px 10px' }}
-          onClick={() => setMsg(quantizeSelection().what)} title={tr('Quantize the selected clip or notes with the saved settings (Ctrl+U)')}>
-          {tr('Quantize')}
-        </button>
-      )}
+      <button className="btn btn-ghost" style={{ fontSize: 11, padding: '3px 10px' }}
+        onClick={() => setMsg(quantizeSelection().what)} title={tr('Quantize the selected clip or notes with the saved settings (Ctrl+U)')}>
+        {tr('Quantize')}
+      </button>
       <button className="btn btn-ghost" style={{ fontSize: 11, padding: '3px 8px' }} onClick={openQuantizeDialog} title={tr('Quantize settings (Ctrl+Shift+U)')}>⚙</button>
       {msg && <span style={{ fontSize: 11, color: 'var(--green)', maxWidth: 360, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={msg}>{msg}</span>}
     </span>
