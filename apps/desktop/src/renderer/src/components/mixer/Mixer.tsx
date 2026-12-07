@@ -400,7 +400,7 @@ export function Mixer(): React.ReactElement {
   const issues = suggestions.filter((s) => s.kind !== 'info' && !applied.has(s.id))
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'radial-gradient(ellipse at 40% 0%, #20262d 0%, #121519 70%)', fontFamily: C.font }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 16px', borderBottom: '1px solid #11161b', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 6px', borderBottom: '1px solid #11161b', flexWrap: 'wrap' }}>
         <span style={{ fontSize: 18, fontWeight: 800, color: C.text }}>{tr('Mixer')}</span>
         <span style={{ fontSize: 11, color: C.label, border: '1px solid #2a3340', borderRadius: 999, padding: '2px 9px' }}>{trf('{n} tracks · {r} returns', { n: shown.length, r: returns.length })}</span>
         <span style={{ flex: 1 }} />
@@ -412,7 +412,7 @@ export function Mixer(): React.ReactElement {
       <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
         {/* the tracks scroll sideways (scroll bar, or the mouse wheel over the cards); the master stays next to them */}
         <div ref={box0} className="mixer-scroll" onWheel={(e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY }}
-          style={{ display: 'flex', flex: 1, minWidth: 0, minHeight: 0, overflowX: 'auto', overflowY: 'hidden', padding: '14px 10px 8px 14px', gap: 8, alignItems: 'flex-start' }}>
+          style={{ display: 'flex', flex: 1, minWidth: 0, minHeight: 0, overflowX: 'auto', overflowY: 'hidden', padding: '6px 4px 6px 6px', gap: 4, alignItems: 'flex-start' }}>
           {shown.length === 0 && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, color: 'var(--text-muted)' }}>{tr('No tracks yet. Add tracks in the Studio.')}</div>
           )}
@@ -420,8 +420,8 @@ export function Mixer(): React.ReactElement {
             <Card key={t.id} track={t} height={h} returns={returns} hints={hintsOf(t.id)} groupName={tracks.find((g) => g.id === t.parentId)?.name} />
           ))}
         </div>
-        <div style={{ flexShrink: 0, padding: '14px 10px 8px 6px' }}><MasterStrip height={h} /></div>
-        <div style={{ width: 268, flexShrink: 0, padding: '14px 14px 8px 4px', display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
+        <div style={{ flexShrink: 0, padding: '6px 4px 6px 2px' }}><MasterStrip height={h} /></div>
+        <div style={{ width: 268, flexShrink: 0, padding: '6px 6px 6px 2px', display: 'flex', flexDirection: 'column', gap: 6, minHeight: 0 }}>
           <Loudness mix={report?.mix ?? null} target={target} setTarget={choose} />
           <Assistant report={report} busy={busy} error={error} onAnalyse={() => void analyse()} suggestions={suggestions} applied={applied} onApply={take} onApplyAll={takeAll} />
           <Returns />

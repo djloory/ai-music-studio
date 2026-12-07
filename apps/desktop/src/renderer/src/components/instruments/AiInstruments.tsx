@@ -202,7 +202,7 @@ function SongGenerator(): React.ReactElement {
       </>}>
     <section style={{ flexShrink: 0, borderRadius: 10, overflow: 'hidden', border: '1px solid #8c939c', boxShadow: '0 10px 24px rgba(0,0,0,0.45)', fontFamily: G.font }}
       title={tr('A whole song as MIDI: chords, melody, keys, bass, drums and guitar, with intro, verse, chorus and bridge.')}>
-      <div style={{ background: 'linear-gradient(180deg, #f4f5f7 0%, #e3e6ea 100%)', padding: '14px 20px 16px', display: 'grid', gridTemplateColumns: '230px 1fr 230px', gap: 18, alignItems: 'center' }}>
+      <div style={{ background: 'linear-gradient(180deg, #f4f5f7 0%, #e3e6ea 100%)', padding: '8px 10px 10px', display: 'grid', gridTemplateColumns: '230px 1fr 230px', gap: 18, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <Wordmark a="Song" b={tr('Generator')} />
           <Pill value={genre} onChange={pick} options={GENRES.map((x) => ({ id: x.id, label: tr(x.label) }))} width={170} />
@@ -235,7 +235,7 @@ function SongGenerator(): React.ReactElement {
           <LightCurve notes={(melody?.notes ?? []).filter((n) => n.startTime >= chorus.bar * 4).map((n) => ({ ...n, startTime: n.startTime - chorus.bar * 4 }))} beats={32} />
         </div>
       </div>
-      <div style={{ background: 'linear-gradient(180deg, #e9ebee, #d5d9de)', borderTop: '1px solid #b4bac2', padding: '12px 20px', display: 'flex', gap: 26, alignItems: 'flex-end', flexWrap: 'wrap' }}>
+      <div style={{ background: 'linear-gradient(180deg, #e9ebee, #d5d9de)', borderTop: '1px solid #b4bac2', padding: '8px 10px', display: 'flex', gap: 26, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         {(['melody', 'chords', 'bass', 'drums', 'guitar'] as const).map((p) => (
           <LedRow key={p} label={tr({ melody: 'Melody', chords: 'Keys', bass: 'Bass', drums: 'Drums', guitar: 'Guitar' }[p])} on={parts[p]} set={(v) => setParts({ ...parts, [p]: v })} color={CYAN} light />
         ))}

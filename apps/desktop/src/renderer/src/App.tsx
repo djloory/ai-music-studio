@@ -36,6 +36,7 @@ import { KaraokeExport } from './components/karaoke/KaraokeExport'
 import { watchHostDevice } from './audio/output'
 import { RackPanel } from './components/layout/RackPanel'
 import { tr, trf } from './i18n/tr'
+import { HardwareStatus } from './components/common/HardwareRings'
 
 // Hardware info fetched from backend
 interface HardwareInfo {
@@ -84,15 +85,9 @@ function StatusBar({ hw, base, onSetup }: {
       <span style={{ color: 'var(--border-mid)' }}>·</span>
       <span>{project.name === 'Untitled Project' ? tr('Untitled Project') : project.name}</span>
       <span style={{ color: 'var(--border-mid)' }}>·</span>
-      <span
-        onClick={hw ? undefined : onSetup}
-        style={{
-          color: !hw ? 'var(--accent-light)' : hw.backend === 'cpu' ? 'var(--yellow)' : 'var(--green)',
-          cursor: hw ? 'default' : 'pointer'
-        }}
-      >
-        {gpuLabel}
-      </span>
+      {hw ? <HardwareStatus /> : (
+        <span onClick={onSetup} style={{ color: 'var(--accent-light)', cursor: 'pointer' }}>{gpuLabel}</span>
+      )}
       {hw?.low_cpu && (
         <>
           <span style={{ color: 'var(--border-mid)' }}>·</span>

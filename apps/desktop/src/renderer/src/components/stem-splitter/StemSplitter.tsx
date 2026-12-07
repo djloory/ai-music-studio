@@ -133,7 +133,7 @@ export function StemSplitter(): React.ReactElement {
   return (
     <div style={{ height: '100%', overflowY: 'auto', display: 'flex', flexDirection: 'column' }} onDrop={handleDrop} onDragOver={(e) => e.preventDefault()}>
       {/* top bar */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 50, padding: '0 20px', borderBottom: '1px solid var(--border)', flexShrink: 0, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 50, padding: '0 6px', borderBottom: '1px solid var(--border)', flexShrink: 0, flexWrap: 'wrap' }}>
         <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-primary)' }}>{t('stemSplitter.title')}</div>
         {fileName && <span className="chip" style={chip}>{fileName}{originalLength ? ` · ${mmss(originalLength)}` : ''}</span>}
         {file && <span style={{ fontSize: 11.5, padding: '4px 12px', borderRadius: 999, background: 'linear-gradient(90deg,#7c3aed,#db2777)', color: '#fff', fontWeight: 700 }}
@@ -145,7 +145,7 @@ export function StemSplitter(): React.ReactElement {
           : <button className="btn btn-primary" disabled={!file} onClick={handleSplit}>✂ {t('stemSplitter.split')}</button>}
       </div>
 
-      <div style={{ padding: '14px 20px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ padding: '6px 6px 12px', display: 'flex', flexDirection: 'column', gap: 6 }}>
         {/* the song */}
         {!file ? (
           <div ref={dropRef} onClick={handleBrowse} style={{ border: '2px dashed var(--border)', borderRadius: 12, padding: '56px 32px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, cursor: 'pointer', background: 'var(--bg-secondary)' }}>

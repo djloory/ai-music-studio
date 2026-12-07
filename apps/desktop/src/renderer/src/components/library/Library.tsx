@@ -128,7 +128,7 @@ export function Library(): React.ReactElement {
   const unaligned = tracks.filter((t) => t.exists && !t.aligned && (t.source || 'generated') === 'generated').length
 
   return (
-    <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div style={{ padding: 6, display: 'flex', flexDirection: 'column', gap: 6 }}>
       <div>
         <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-primary)' }}>{tr('Library')}</div>
         <div style={muted}>

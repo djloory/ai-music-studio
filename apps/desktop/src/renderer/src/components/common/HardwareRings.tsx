@@ -90,7 +90,7 @@ export function HardwareMini(): React.ReactElement {
   )
 }
 
-// Status bar at the bottom: "NVIDIA T400 4GB · GPU" and "Intel i7-12700 · CPU" in the brand colour (idea of Skorpionus, #264):
+// Status bar at the bottom: "Intel i7-12700 · CPU" and "NVIDIA T400 4GB · GPU" in the brand colour (idea of Skorpionus, #264):
 // dull while the part is idle, bright when it works (music, stem splitting, ...).
 function BrandPart({ text, brand, percent }: { text: string; brand: string; percent: number | null }): React.ReactElement | null {
   if (!text) return null
@@ -122,8 +122,8 @@ export function HardwareStatus(): React.ReactElement {
   }, [])
   return (
     <>
-      <BrandPart text={gpu ? `${gpu} · ${tr('GPU')}` : ''} brand={gpu} percent={u?.gpu_percent ?? null} />
       <BrandPart text={cpu ? `${cpu} · ${tr('CPU')}` : ''} brand={cpu} percent={u ? u.cpu_percent : null} />
+      <BrandPart text={gpu ? `${gpu} · ${tr('GPU')}` : ''} brand={gpu} percent={u?.gpu_percent ?? null} />
     </>
   )
 }

@@ -1642,3 +1642,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 151. Version 1.0.86: Panels dicht beieinander in Create
 
 - [ ] Create: Song, Songtext, Parameter und Takes liegen mit ca. 3 px Abstand nebeneinander, am Rand ca. 3 px. Nichts ist abgeschnitten, in allen Looks (Rack, Console, Swiss) und bei kleinem Fenster gut lesbar.
+
+## 152. Version 1.0.87: Ränder überall und Farben in der Statusleiste
+
+- [ ] Untere Leiste: „<Prozessor> · CPU“ und daneben „<Grafikkarte> <VRAM>GB · GPU“ in Markenfarbe (Intel blau, AMD rot, NVIDIA grün). Im Leerlauf blass, beim Erzeugen eines Songs hell und fett. Ist das AI-Backend offline, steht wie bisher der orange Hinweis.
+- [ ] Bibliothek, Vocal Editor, AI Instrumente, Mixer, Stem Splitter und Mastering: Felder liegen eng beieinander (wenige Pixel Abstand und Rand), nichts ist abgeschnitten, in allen Looks (Rack, Console, Swiss) und bei kleinem Fenster gut lesbar.

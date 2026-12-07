@@ -275,7 +275,7 @@ export function Mastering(): React.ReactElement {
   ) : null
   return (
     <div style={{ height: '100%', display: 'flex', minWidth: 0 }}>
-    <div style={{ flex: 1, minWidth: 0, height: '100%', overflow: 'auto', padding: 14, display: 'flex', flexDirection: 'column', gap: 12, position: 'relative' }}
+    <div style={{ flex: 1, minWidth: 0, height: '100%', overflow: 'auto', padding: 6, display: 'flex', flexDirection: 'column', gap: 6, position: 'relative' }}
       onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setDropping(true) } }}
       onDragLeave={(e) => { if (e.currentTarget === e.target) setDropping(false) }}
       onDrop={onDrop}>
@@ -374,8 +374,8 @@ export function Mastering(): React.ReactElement {
             onTarget={(t) => { setTarget(t); try { localStorage.setItem('ams-master-target', t) } catch { /* */ } }}
             onReach={(t) => void reachTarget(t)} reaching={reaching} />
 
-          <div style={{ display: 'grid', gridTemplateColumns: side ? 'minmax(340px, 1fr)' : 'minmax(340px, 1fr) minmax(320px, 420px)', minWidth: 0, gap: 14, alignItems: 'start' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: side ? 'minmax(340px, 1fr)' : 'minmax(340px, 1fr) minmax(320px, 420px)', minWidth: 0, gap: 6, alignItems: 'start' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <MasterRack chain={chain} onChange={setChain} target={target}
                 onTarget={(t) => { setTarget(t); try { localStorage.setItem('ams-master-target', t) } catch { /* */ } }}
                 onReachTarget={() => void reachTarget()} reaching={reaching} view={active} />
