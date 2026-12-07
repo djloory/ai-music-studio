@@ -2461,5 +2461,10 @@
   "Selected track: record arm": "所选轨道：录音待命",
   "MIDI map: the next knob moved on a MIDI device controls the open automation lane": "MIDI 映射：在 MIDI 设备上移动的下一个旋钮将控制打开的自动化通道",
   "Move a knob or fader on your MIDI device now": "现在请移动 MIDI 设备上的旋钮或推子",
-  "MIDI: move a knob…": "MIDI：请移动旋钮…"
+  "MIDI: move a knob…": "MIDI：请移动旋钮…",
+  "Keyboard octave: shifts the notes of your MIDI keyboard up or down, for small keyboards": "键盘八度：上下移动 MIDI 键盘的音高，适合小键盘",
+  "Oct": "八度",
+  "Learn a MIDI knob for this lane…": "为此通道学习 MIDI 旋钮…",
+  "Keyboard octave down": "键盘降低八度",
+  "Keyboard octave up": "键盘升高八度"
 }

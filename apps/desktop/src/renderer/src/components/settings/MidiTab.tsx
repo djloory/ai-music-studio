@@ -24,6 +24,8 @@ const TARGETS: Array<{ label: string; target: Target }> = [
   { label: 'Previous track', target: { kind: 'select', dir: -1 } },
   { label: 'Next track', target: { kind: 'select', dir: 1 } },
   { label: 'Master volume', target: { kind: 'master' } },
+  { label: 'Keyboard octave down', target: { kind: 'octave', dir: -1 } },
+  { label: 'Keyboard octave up', target: { kind: 'octave', dir: 1 } },
   { label: 'Show / hide automation', target: { kind: 'automation' } },
   { label: 'Tempo (60–200 BPM)', target: { kind: 'bpm' } },
 ]

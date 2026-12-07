@@ -17,7 +17,7 @@ import { AUTOMATABLE, fromUnit, INSERT_LABEL, INSERT_PARAMS, insertDefaults, toU
 import { useAudioStore } from '../../stores/audio.store'
 import { nanoid } from 'nanoid'
 import type { PopoverSpec } from './Popover'
-import { useMidiHw } from '../../midi/hardware'
+import { useMidiHw, mapAutomationLane } from '../../midi/hardware'
 import { tr, trf } from '../../i18n/tr'
 import { askText } from '../common/AskText'
 import { useSoundPack } from '../../lib/useSoundPack'
@@ -128,6 +128,7 @@ export function AutomationHeader({ track, param, min }: { track: Track; param: A
 export function AutomationLane({ track, param, beatWidth, min = false }: { track: Track; param: AutoParam; beatWidth: number; min?: boolean }): React.ReactElement {
   const setAutomation = useProjectStore((s) => s.setAutomation)
   const ref = useRef<HTMLDivElement>(null)
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
   const [lo, hi] = rangeOf(param)
   const fallback = param === 'volume' ? track.volume : param === 'pan' ? track.pan : param.startsWith('fx:') ? 0.5 : track.sends?.[param.slice(5)] ?? 0
   const pts = sortedPoints(track.automation?.[param])
@@ -164,7 +165,7 @@ export function AutomationLane({ track, param, beatWidth, min = false }: { track
   const remove = (index: number): void => setAutomation(track.id, param, pts.filter((_, i) => i !== index))
 
   return (
-    <div ref={ref} onPointerDown={down}
+    <div ref={ref} onPointerDown={down} onContextMenu={(e) => { e.preventDefault(); setMenu({ x: Math.min(e.clientX, window.innerWidth - 240), y: Math.min(e.clientY, window.innerHeight - 50) }) }}
       title={min ? tr('Minimized: open it (▸) to edit the points') : tr('Click: add a point. Drag a point to move it (Shift: only in time, Alt: off the grid). Double-click a point to delete it.')}
       style={{ position: 'absolute', inset: 0, cursor: min ? 'default' : 'crosshair', background: 'color-mix(in srgb, var(--accent) 4%, transparent)' }}>
       {!pts.length && !min && <span style={{ position: 'absolute', left: 8, top: AUTO_HEIGHT / 2 - 8, fontSize: 10, color: 'var(--text-muted)', pointerEvents: 'none' }}>
@@ -173,6 +174,14 @@ export function AutomationLane({ track, param, beatWidth, min = false }: { track
       <svg style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible' }}>
         {line && <polyline points={line} fill="none" stroke={track.color} strokeWidth={2} />}
       </svg>
+      {menu && createPortal(
+        <div style={{ position: 'fixed', inset: 0, zIndex: 1000 }} onPointerDown={() => setMenu(null)} onContextMenu={(e) => { e.preventDefault(); setMenu(null) }}>
+          <div style={{ position: 'fixed', left: menu.x, top: menu.y, background: 'var(--bg-elevated)', border: '1px solid var(--border-mid)', boxShadow: '0 6px 18px rgba(0,0,0,0.5)', padding: 4, fontSize: 11 }}>
+            <div style={{ padding: '4px 10px', cursor: 'pointer', color: 'var(--text-primary)' }} onPointerDown={(e) => e.stopPropagation()}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-hover)' }} onMouseLeave={(e) => { e.currentTarget.style.background = '' }}
+              onClick={() => { setMenu(null); mapAutomationLane(track.id, param) }}>{tr('Learn a MIDI knob for this lane…')}</div>
+          </div>
+        </div>, document.body)}
       {!min && pts.map((p, i) => (
         <div key={i} onPointerDown={(e) => dragPoint(e, i)} onDoubleClick={(e) => { e.stopPropagation(); remove(i) }}
           title={`${param === 'pan' ? p.value.toFixed(2) : `${Math.round(p.value * 100)} %`} at beat ${p.beat.toFixed(2)}`}

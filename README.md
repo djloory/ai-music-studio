@@ -34,9 +34,11 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.91: Quantize in the Studio piano roll
+### New in 1.0.92: knobs for automation, keyboard octave
 
-- **Studio:** the piano roll under the tracks has the **Quantize** button next to Draw, Select and Erase: select notes, press it.
+- **Studio:** right-click in an automation lane, **Learn a MIDI knob for this lane…**, then move a knob on your MIDI device.
+- **Piano roll:** **◀ Oct ▶** shifts the notes of your MIDI keyboard by octaves.
+- Since 1.0.91: the **Quantize** button is in the Studio piano roll next to Draw, Select and Erase.
 - Since 1.0.90: **Ctrl+M** in the Studio with an automation lane open, then move a knob on your MIDI device: it controls that lane's parameter. **Settings → MIDI** Learn finds transport buttons such as the Record button of the Akai MPK mini IV. Smaller spaces on the **AI Instruments** page.
 - Since 1.0.89: in the **Studio** each automation lane has an **FX** menu to automate effect and plugin parameters, not only volume and pan.
 - Drawing MIDI notes in the Studio puts the note in the cell you clicked.

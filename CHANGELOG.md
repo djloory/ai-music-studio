@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.92
+
+### Added
+
+- **Studio, automation lanes:** right-click in an automation lane (volume, pan, send, effect or plugin parameter, on audio and MIDI tracks) and choose **Learn a MIDI knob for this lane…**, then move a knob or fader on your MIDI device (for example the Akai MPK mini). The control then drives exactly this parameter.
+- **MIDI keyboard octave:** the piano roll toolbar has **◀ Oct ▶** to shift the notes of your MIDI keyboard up or down by octaves (for small keyboards that do not reach the octave you need). In Settings → MIDI the functions **Keyboard octave down / up** can be learned on buttons of the device too.
+
 ## 1.0.91
 
 ### Added
