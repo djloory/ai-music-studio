@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.79
+
+### Fixed
+
+- **Create → style box:** a long style text no longer gets its last line cut off: the box grows with the text (up to about 8 lines). It does not shrink by itself, so a height you pulled with the corner handle stays. The normal size is unchanged (#264).
+
 ## 1.0.78
 
 ### Fixed

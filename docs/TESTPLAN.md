@@ -1609,3 +1609,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Einen Song mit „ACE-Step 1.5 XL Turbo, fast“ erzeugen: in der Fortschrittszeile steht während der Musik-Berechnung ein Prozentwert (z. B. „37 %“) und nach ein paar Sekunden „about … left“, dazu „Running mm:ss“. Während des Umwandelns in Audio (Decode) steht wieder „Working…“.
 - [ ] Mehrere Takes: der Prozentwert zählt pro Take von vorn.
+
+## 144. Version 1.0.79: Stil-Feld wächst mit
+
+- [ ] Create → Song: einen langen Stil-Text (4 bis 5 Zeilen) einfügen: das Feld wird höher, die letzte Zeile ist ganz sichtbar (Maximum ca. 8 Zeilen, danach scrollt es). Ein kurzer Text: das Feld bleibt so klein wie bisher. Am Eckgriff unten rechts größer gezogen: bleibt so.
