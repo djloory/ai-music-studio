@@ -37,7 +37,7 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 ### New in 1.0.78: progress with percentage for ACE-Step (fast)
 
 - While **ACE-Step (fast)** makes the music, the progress line shows the **percentage and the time left** (before: only "Working…").
-- Since 1.0.77: - **AI Instruments** no longer ask you to install Python 3.11 by hand: the app sets up its own (Windows). A clearer message when there is no internet for it.
+- Since 1.0.77: **AI Instruments** no longer ask you to install Python 3.11 by hand: the app sets up its own (Windows). A clearer message when there is no internet for it.
 - Since 1.0.76: the input field of the AI chat (bottom right) is **twice as high**, so the hint text fits in every language.
 - The input field of the AI chat (bottom right) is **twice as high**, so the hint text fits in every language.
 - Since 1.0.75: the window size is remembered; the install of ACE-Step (fast) works again.
