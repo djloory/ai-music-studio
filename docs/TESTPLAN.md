@@ -1634,3 +1634,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 149. Version 1.0.84: Grafikkarte und Prozessor in der Statusleiste
 
 - [ ] Untere Leiste rechts: „<Grafikkarte> <VRAM>GB · GPU“ und „<Prozessor> · CPU“ in der Markenfarbe (NVIDIA grün, Intel blau, AMD rot). Im Leerlauf blass, beim Erzeugen eines Songs oder Stem-Splitten hell und fett. Mit der AMD-Karte und dem Intel-Prozessor des Testrechners: GPU rot, CPU blau.
+
+## 150. Version 1.0.85: schmalere Ränder in Create
+
+- [ ] Create: die dunklen Ränder um die Felder (außen und zwischen Song/Parameter und Takes) sind etwa halb so breit wie vorher, nichts ist abgeschnitten, bei kleinem Fenster und in allen Looks (Rack, Console, Swiss) bleibt alles lesbar.
