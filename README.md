@@ -34,9 +34,9 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.85: narrower dark margins in Create
+### New in 1.0.86: panels close together in Create
 
-- The dark margins around the panels in **Create** are half as wide: more room for the content.
+- The panels in **Create** sit close together (3 px gap) like in the design Skorpionus showed: much more room for the content.
 - Since 1.0.84: the bottom bar shows **"NVIDIA T400 4GB · GPU"** and **"Intel i7-12700 · CPU"** in the brand colour (NVIDIA green, Intel blue, AMD red): dull when idle, bright when working. Idea by Skorpionus.
 - Since 1.0.83: **Create** no longer stays on "The AI backend is offline" when the backend only needed a few more seconds to start (typical after an update).
 - Since 1.0.82: when **Create** makes more than one song, each name ends with a number (1, 2, ...), also as Studio track name and in the Library.

@@ -1638,3 +1638,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 150. Version 1.0.85: schmalere Ränder in Create
 
 - [ ] Create: die dunklen Ränder um die Felder (außen und zwischen Song/Parameter und Takes) sind etwa halb so breit wie vorher, nichts ist abgeschnitten, bei kleinem Fenster und in allen Looks (Rack, Console, Swiss) bleibt alles lesbar.
+
+## 151. Version 1.0.86: Panels dicht beieinander in Create
+
+- [ ] Create: Song, Songtext, Parameter und Takes liegen mit ca. 3 px Abstand nebeneinander, am Rand ca. 3 px. Nichts ist abgeschnitten, in allen Looks (Rack, Console, Swiss) und bei kleinem Fenster gut lesbar.

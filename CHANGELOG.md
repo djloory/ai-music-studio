@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.86
+
+### Changed
+
+- **Create:** the panels now sit close together (3 px gap, 3 px at the outer edge) like in the design Skorpionus showed in #264: much more room for the song, lyrics and parameters.
+
 ## 1.0.85
 
 ### Changed

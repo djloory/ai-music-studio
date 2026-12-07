@@ -608,7 +608,7 @@ export function CreateMusic(): React.ReactElement {
       <LoraBrowser open={browserOpen} onClose={() => setBrowserOpen(false)} onImported={(l) => void onDownloaded(l)} />
 
       {/* ── header: title, engine state, Simple / Studio ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 9px', borderBottom: '1px solid var(--border-mid)', background: 'var(--bg-secondary)', flexShrink: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 6px', borderBottom: '1px solid var(--border-mid)', background: 'var(--bg-secondary)', flexShrink: 0 }}>
         <span style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)' }}>{tr("Create")}</span>
         <span title={engineProblem ?? (res ? `${res.quant} · ${res.vram_gb || '?'} GB VRAM / ${res.ram_gb} GB RAM` : '')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 600, padding: '3px 10px', borderRadius: 12, border: '1px solid var(--border-mid)', background: 'var(--bg-tertiary)', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
@@ -630,7 +630,7 @@ export function CreateMusic(): React.ReactElement {
       )}
 
       {/* ── song (left) and parameters (right) ── */}
-      <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: 7, padding: '7px 9px' }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 340px', gap: 3, padding: '3px' }}>
         {mode === 'remix' ? (
           <section style={{ ...card, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
             <header style={panelHead}><Lbl name={tr("Remix")} help={hp("Song")} /></header>
@@ -959,7 +959,7 @@ export function CreateMusic(): React.ReactElement {
       </div>
 
       {/* ── takes: the songs of this session, like takes in a DAW ── */}
-      <section style={{ ...card, margin: '0 9px', maxHeight: '34%', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <section style={{ ...card, margin: '0 3px', maxHeight: '34%', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         <header style={panelHead}>
           <span style={label}>{tr("Takes")}</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
@@ -1026,7 +1026,7 @@ export function CreateMusic(): React.ReactElement {
       </section>
 
       {/* ── render bar ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '10px 9px', marginTop: 5, borderTop: '1px solid var(--border-mid)', background: 'var(--bg-secondary)', flexShrink: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '8px 6px', marginTop: 3, borderTop: '1px solid var(--border-mid)', background: 'var(--bg-secondary)', flexShrink: 0 }}>
         {busy && job ? (
           <button className="btn" onClick={() => void useMusicJob.getState().cancel()} disabled={!!job.cancel}
             title={tr('Stop creating. Songs that are already finished stay in the library.')}
