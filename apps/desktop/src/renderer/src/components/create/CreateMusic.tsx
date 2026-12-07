@@ -350,6 +350,13 @@ export function CreateMusic(): React.ReactElement {
   // the AI chat makes songs with the model chosen here
   useEffect(() => { try { localStorage.setItem('ams-last-engine', p.engine) } catch { /* no storage */ } }, [p.engine])
   const lyricsRef = useRef<HTMLTextAreaElement>(null)
+  const promptRef = useRef<HTMLTextAreaElement>(null)
+  // the style box grows with a long text (up to about 8 lines) so its last line is not cut off; it never shrinks by itself,
+  // so a height the user pulled stays (#264)
+  useEffect(() => {
+    const el = promptRef.current
+    if (el && el.scrollHeight > el.clientHeight + 1) el.style.height = `${Math.min(el.scrollHeight + 4, 170)}px`
+  }, [p.prompt])
   // a section tag at the cursor, on a line of its own
   const insertSection = (tag: string): void => {
     const el = lyricsRef.current
@@ -654,7 +661,7 @@ export function CreateMusic(): React.ReactElement {
                 title={tr("Genre, mood or anything you want to find this song or loop by in the Library. Separate with commas.")}
                 style={{ width: 200, fontSize: 11, padding: '3px 8px' }} />
             </div>
-            <textarea value={p.prompt} onChange={(e) => set('prompt', e.target.value)} rows={2}
+            <textarea ref={promptRef} value={p.prompt} onChange={(e) => set('prompt', e.target.value)} rows={2}
               title={tr("A description of the music: genre, mood, instruments, tempo.")}
               placeholder={tr("e.g. deep house, warm bass, dreamy pads, 122 bpm")}
               style={{ ...full, ...lcdText, resize: 'vertical', minHeight: 46 }} />
