@@ -3,6 +3,14 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.93
+
+### Fixed
+
+- **Studio, MIDI notes:** Delete on a selected note removed the whole MIDI track when the note had just been drawn. It now removes only the selected notes.
+- **Studio, Quantize:** the button said "Select a clip first." although notes were selected. It now quantizes the selected notes (or the whole clip of the selected track).
+- **AI Instruments:** the outer margin and the gaps between the rack panels are now as small as on the other pages.
+
 ## 1.0.92
 
 ### Added
