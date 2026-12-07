@@ -34,10 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.87: narrow margins on every page, brand colours in the status bar
+### New in 1.0.88: Delete removes only the selected notes
 
-- **Library, Vocal Editor, AI Instruments, Mixer, Stem Splitter and Mastering** now have the same close panels as Create (design idea by Skorpionus): much more room for the content.
-- The **bottom bar** shows your processor and graphics card in their brand colour ("Intel i7-12700 · CPU", "NVIDIA T400 4GB · GPU"; Intel blue, AMD red, NVIDIA green), dull when idle, bright when working.
+- In the **Studio**, Delete on a selected MIDI note removes the note, no longer the whole MIDI track.
+- Since 1.0.87: narrow margins on every page (Library, Vocal Editor, AI Instruments, Mixer, Stem Splitter, Mastering) and the processor and graphics card in the bottom bar in brand colours.
 - Since 1.0.86: the panels in **Create** sit close together.
 - Since 1.0.83: **Create** no longer stays on "The AI backend is offline" when the backend only needed a few more seconds to start (typical after an update).
 - Since 1.0.82: when **Create** makes more than one song, each name ends with a number (1, 2, ...), also as Studio track name and in the Library.

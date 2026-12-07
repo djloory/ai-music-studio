@@ -1,4 +1,4 @@
-import { pianoFocus } from '../components/timeline/studioOps'
+import { deleteBelongsToNotes, pianoFocus } from '../components/timeline/studioOps'
 import { useEffect } from 'react'
 import { useUIStore } from '../stores/ui.store'
 import { runAction } from './handlers'
@@ -60,6 +60,8 @@ export function useShortcuts(): void {
       // list, and Delete must not silently do nothing.
       if (isEditable(e.target, combo) && !/^(F\d+|Escape)$/.test(combo)) return
       if (wantsTextCommand(id)) return                     // the browser copies / pastes the text itself
+      // Delete with notes selected in the Piano Roll (also the one in the Studio) removes the notes only: the Piano Roll handles it
+      if (id === 'clip.delete' && deleteBelongsToNotes()) return
       // the Mastering page edits its own song with these keys (cut, copy, paste, delete, undo, redo)
       if (useUIStore.getState().activeView === 'mastering' && /^(edit\.|clip\.delete)/.test(id)) return
       const el = e.target as HTMLElement | null

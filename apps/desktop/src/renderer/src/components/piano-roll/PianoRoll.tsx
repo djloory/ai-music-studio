@@ -255,6 +255,9 @@ export function PianoRoll({ compact = false }: { compact?: boolean } = {}): Reac
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notes])
 
+  // the shortcut handler asks whether notes are selected: Delete then removes the notes, never the clip or the track
+  useEffect(() => { pianoFocus.selected = sel.size > 0; return () => { pianoFocus.selected = false } }, [sel])
+
   // keys: Delete removes the selected notes
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {

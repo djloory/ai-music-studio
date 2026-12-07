@@ -41,7 +41,9 @@ export function selectedClips(): Array<{ track: Track; clip: Clip }> {
 }
 
 // set by the Piano Roll: true after a click in it, false after a click anywhere else
-export const pianoFocus = { active: false }
+export const pianoFocus = { active: false, selected: false }
+/** Delete / Backspace belongs to the selected notes while the Piano Roll was clicked last (the clip or track must stay) */
+export const deleteBelongsToNotes = (): boolean => pianoFocus.active && pianoFocus.selected
 export const PIANO_SELECT_ALL = 'ams:piano-select-all'
 
 export function selectAll(): void {
