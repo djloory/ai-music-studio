@@ -1662,3 +1662,5 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Einstellungen → MIDI, Akai MPK mini angeschlossen, „Zuordnung“ öffnen, bei „Aufnahme“ auf „Lernen“ klicken und die Record-Taste am Gerät drücken: es erscheint z. B. „MMC Record“, „MIDI Stop“ oder „CC …“. Danach startet die Taste die Aufnahme im Studio. Gleiches für Abspielen und Stopp.
 - [ ] Neue Zeile „Automation ein-/ausblenden“ anlernen: die Taste zeigt bzw. versteckt die Automation-Lanes der gewählten Spur.
+- [ ] Studio: Spur mit Automation (A), Lane z. B. auf einen Effekt-Parameter stellen. Strg+M drücken: an der Lane steht „MIDI: Regler bewegen…“. Einen Drehregler am Akai bewegen: der Parameter folgt dem Regler (Regler im Effekt bewegt sich mit). Nach einem Neustart folgt er weiter (in Einstellungen → MIDI ist die Zuordnung gespeichert).
+- [ ] AI Instrumente: Abstände zwischen den Feldern klein wie auf den anderen Seiten, nichts abgeschnitten, in allen Looks.

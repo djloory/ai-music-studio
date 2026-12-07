@@ -11,7 +11,7 @@ import { noteOff, noteOn, startAnyRecording } from '../audio/midiRecord'
 import { jumpMarker, toggleAutomationLane, toggleLoop } from '../components/timeline/studioOps'
 import { vstParams, vstSetParam, type VstParam } from '../audio/vst/host'
 import { liveSampleRate } from '../audio/engine'
-import { INSERT_PARAMS } from '../audio/fx'
+import { INSERT_PARAMS, fromUnit } from '../audio/fx'
 import { keyOf, specialKey, profileFor, type Mapping, type Target } from './devices'
 import { launchpadAttach, launchpadMessage } from './launchpad'
 import type { InsertFx, Track } from '../types'
@@ -84,6 +84,35 @@ async function turnPlugin(slot: number, v: number): Promise<void> {
   useProjectStore.getState().updateTrack(t.id, { fx: (t.fx ?? []).map((f) => (f.id === fx.id ? { ...f, p: { ...f.p, [d.key]: value } } : f)) })
 }
 
+/** sets one automation parameter of a track live: volume, pan, a send, or an effect / plugin setting (value 0..1) */
+function setParam(trackId: string, key: string, v: number): void {
+  const pst = useProjectStore.getState()
+  const t = pst.project.tracks.find((x) => x.id === trackId)
+  if (!t) return
+  if (key === 'volume') { pst.updateTrack(t.id, { volume: v }); return }
+  if (key === 'pan') { pst.updateTrack(t.id, { pan: Math.abs(v * 2 - 1) < 0.02 ? 0 : v * 2 - 1 }); return }
+  if (key.startsWith('send:')) { pst.updateTrack(t.id, { sends: { ...(t.sends ?? {}), [key.slice(5)]: v } }); return }
+  const m = /^fx:([^:]+):(.+)$/.exec(key)
+  if (!m) return
+  const fx = [...(t.fx ?? []), ...(t.instrument ? [t.instrument] : [])].find((f) => f.id === m[1])
+  if (!fx) return
+  if (fx.type === 'vst') { void vstSetParam(fx, liveSampleRate(), Number(m[2]), v).catch(() => undefined); return }
+  const d = INSERT_PARAMS[fx.type]?.find((x) => x.key === m[2])
+  if (!d) return
+  const value = Math.round(fromUnit(fx.type, m[2], v) / d.step) * d.step
+  pst.updateTrack(t.id, { fx: (t.fx ?? []).map((f) => (f.id === fx.id ? { ...f, p: { ...f.p, [d.key]: value } } : f)) })
+}
+
+/** Ctrl+M: the next knob or fader moved on any MIDI device controls the open automation lane of the selected track */
+export function mapAutomationLane(): void {
+  const pst = useProjectStore.getState()
+  const t = pst.project.tracks.find((x) => x.id === pst.selectedTrackId)
+  if (!t) return
+  const lanes = t.autoLanes ?? (t.showAutomation ? [t.showAutomation] : [])
+  const key = lanes.find((k) => k !== 'volume' && k !== 'pan') ?? lanes[0] ?? 'volume'
+  useMidiHw.setState({ learning: { device: '*', target: { kind: 'param', trackId: t.id, key } } })
+}
+
 /** what a control does: `v` 0..1 for knobs and faders; `press` for buttons (note-on, or CC above 63) */
 export function runTarget(target: Target, v: number, press: boolean): void {
   const pst = useProjectStore.getState()
@@ -110,6 +139,7 @@ export function runTarget(target: Target, v: number, press: boolean): void {
       return
     }
     case 'plugin': void turnPlugin(target.slot, v); return
+    case 'param': setParam(target.trackId, target.key, v); return
     case 'automation': if (press) toggleAutomationLane(); return
     case 'master': useAudioStore.getState().setMasterVolume(v); return
     case 'bpm': pst.setBpm(Math.round(60 + v * 140)); return
@@ -131,7 +161,7 @@ export function onMessage(name: string, data: Uint8Array): void {
   const special = specialKey(data)                        // transport buttons sent as MMC, start / stop or program change
   if (special) {
     const lst = useMidiHw.getState()
-    if (lst.learning && lst.learning.device === name) {
+    if (lst.learning && (lst.learning.device === name || lst.learning.device === '*')) {
       const list = mappingsOf(name).filter((m) => m.key !== special && JSON.stringify(m.target) !== JSON.stringify(lst.learning!.target))
       lst.set(name, { mappings: [...list, { key: special, target: lst.learning.target }] })
       useMidiHw.setState({ learning: null })
@@ -148,7 +178,7 @@ export function onMessage(name: string, data: Uint8Array): void {
   const st = useMidiHw.getState()
   const isOn = kind === 0x90 && d2 > 0
   // MIDI Learn: the next knob, fader, button or pad becomes the control of the waiting target
-  if (st.learning && st.learning.device === name && key && (kind === 0xb0 || isOn)) {
+  if (st.learning && (st.learning.device === name || st.learning.device === '*') && key && (kind === 0xb0 || isOn)) {
     const list = mappingsOf(name).filter((m) => m.key !== key && JSON.stringify(m.target) !== JSON.stringify(st.learning!.target))
     st.set(name, { mappings: [...list, { key, target: st.learning.target }] })
     useMidiHw.setState({ learning: null })

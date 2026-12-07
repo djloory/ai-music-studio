@@ -202,7 +202,7 @@ function SongGenerator(): React.ReactElement {
       </>}>
     <section style={{ flexShrink: 0, borderRadius: 10, overflow: 'hidden', border: '1px solid #8c939c', boxShadow: '0 10px 24px rgba(0,0,0,0.45)', fontFamily: G.font }}
       title={tr('A whole song as MIDI: chords, melody, keys, bass, drums and guitar, with intro, verse, chorus and bridge.')}>
-      <div style={{ background: 'linear-gradient(180deg, #f4f5f7 0%, #e3e6ea 100%)', padding: '8px 10px 10px', display: 'grid', gridTemplateColumns: '230px 1fr 230px', gap: 18, alignItems: 'center' }}>
+      <div style={{ background: 'linear-gradient(180deg, #f4f5f7 0%, #e3e6ea 100%)', padding: '8px 10px 10px', display: 'grid', gridTemplateColumns: '230px 1fr 230px', gap: 10, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <Wordmark a="Song" b={tr('Generator')} />
           <Pill value={genre} onChange={pick} options={GENRES.map((x) => ({ id: x.id, label: tr(x.label) }))} width={170} />
@@ -256,7 +256,7 @@ function LabPanel({ title, children, color = '#a78bfa' }: { title: string; child
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 8px', background: '#33363c', borderBottom: '1px solid #17181b', fontSize: 11, color: '#e5e7eb', fontFamily: G.font }}>
         <span style={{ width: 8, height: 8, borderRadius: 2, background: color }} />{title}
       </div>
-      <div style={{ padding: 10, display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'flex-start', flexWrap: 'wrap' }}>{children}</div>
+      <div style={{ padding: 6, display: 'flex', gap: 8, justifyContent: 'center', alignItems: 'flex-start', flexWrap: 'wrap' }}>{children}</div>
     </div>
   )
 }
@@ -289,8 +289,8 @@ function RackUnit({ edge, logo, sub, children, side, onAdd, addLabel }: { edge: 
   return (
     <div style={{ display: 'flex', borderRadius: 8, overflow: 'hidden', border: '1px solid #8c939c', boxShadow: '0 8px 18px rgba(0,0,0,0.45)', minWidth: 0 }}>
       <div style={{ width: 8, background: edge }} />
-      <div style={{ flex: 1, background: 'linear-gradient(180deg, #e7e8ea, #cfd1d5)', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>{children}</div>
-      <div style={{ width: 168, background: 'linear-gradient(180deg, #45484e, #313338)', padding: 12, display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', borderLeft: '1px solid #222' }}>
+      <div style={{ flex: 1, background: 'linear-gradient(180deg, #e7e8ea, #cfd1d5)', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>{children}</div>
+      <div style={{ width: 168, background: 'linear-gradient(180deg, #45484e, #313338)', padding: 8, display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center', borderLeft: '1px solid #222' }}>
         <div style={{ alignSelf: 'stretch', textAlign: 'right' }}>
           <div style={{ fontFamily: G.font, fontSize: 18, fontWeight: 800, letterSpacing: '0.04em', color: '#f3f4f6', lineHeight: 1 }}>{logo}</div>
           <div style={{ fontFamily: G.font, fontSize: 9, letterSpacing: '0.2em', color: edge, textTransform: 'uppercase' }}>{sub}</div>
@@ -399,7 +399,7 @@ function Band({ only }: { only: BandMember }): React.ReactElement {
 
   return (
     <Desk m={member} hints={['The chords come from your song (or type them above).', ...hints]} actions={actions}>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flexShrink: 0 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
       {/* the drummer: a dark synth with a green pattern display and operator panels; the chords and the band live here */}
       <section style={{ background: '#232529', border: '1px solid #111', borderRadius: 8, overflow: 'hidden', boxShadow: '0 10px 24px rgba(0,0,0,0.45)', fontFamily: G.font }}
         title={tr('Drummer, bass player and guitarist play along with the chords of your song. MIDI, every PC.')}>
@@ -416,7 +416,7 @@ function Band({ only }: { only: BandMember }): React.ReactElement {
           <Btn look="lab" onClick={() => setSeed(seed + 1)} title={tr('Another take: the players play the part a little differently')}>{trf('Take {n}', { n: seed })}</Btn>
           <Btn look="lab" onClick={() => { if (!needChords()) { addDrums(); done(tr('Drummer')); return } addDrums(); addBass(); addGuitar(); done(tr('The band')) }}>{tr('Add the whole band')}</Btn>
         </div>
-        <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ padding: 6, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap', alignItems: 'center', fontFamily: G.mono, fontSize: 11.5 }}>
             {chords.length ? chords.slice(0, 32).map((c, i) => <span key={i} style={{ padding: '2px 7px', background: '#0b120d', color: '#7ee787', border: '1px solid #000', borderRadius: 2 }}>{chordName(c)}</span>)
               : <span style={{ color: '#fbbf24', fontFamily: G.font }}>{src === 'song' ? tr('There is no MIDI track with notes in the project yet: write notes, use the song generator, or type the chords.') : tr('No chords yet')}</span>}
@@ -451,7 +451,7 @@ function Band({ only }: { only: BandMember }): React.ReactElement {
           </>}
         </div>
       </section>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 6 }}>
         {/* bass player: light rack effect with an orange edge */}
         {only === 'bass' && <RackUnit edge={ORANGE} logo="BASS" sub={tr('Bass player')} addLabel={tr('Add')} onAdd={() => { if (needChords()) { addBass(); done(tr('Bass player')) } }}
           side={<>
@@ -508,7 +508,7 @@ function NavySection({ title, children, style }: { title: string; children: Reac
   return (
     <div style={{ border: '1px solid #3a5577', borderRadius: 3, background: 'rgba(10,18,32,0.35)', ...style }}>
       <div style={{ textAlign: 'center', fontFamily: G.font, fontSize: 10.5, fontWeight: 700, letterSpacing: '0.14em', color: '#cfe8ff', background: 'linear-gradient(180deg, #2e4766, #1e3149)', borderBottom: '1px solid #3a5577', padding: '3px 0' }}>{title}</div>
-      <div style={{ padding: 10, display: 'flex', gap: 14, alignItems: 'flex-end', justifyContent: 'center', flexWrap: 'wrap' }}>{children}</div>
+      <div style={{ padding: 6, display: 'flex', gap: 10, alignItems: 'flex-end', justifyContent: 'center', flexWrap: 'wrap' }}>{children}</div>
     </div>
   )
 }
@@ -596,10 +596,10 @@ function Orchestra({ preset }: { preset: string }): React.ReactElement {
         {busy && <Btn look="antares" onClick={() => { clearTimeout(timer.current); void api.instruments.cancel(job!.id); setJob({ ...job!, status: 'cancelled', text: tr('Cancelled') }) }}>{tr('Cancel')}</Btn>}
         <Btn look="antares" onClick={() => void run()} disabled={!track || busy || !status?.ddsp}>{tr('Render')}</Btn>
       </div>
-      <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ padding: 6, display: 'flex', flexDirection: 'column', gap: 6 }}>
         {status && !status.ddsp && <div style={{ fontSize: 11.5, color: '#fbbf24' }}>{tr('Not installed yet: Settings → AI Engines → "AI Instruments (MIDI-DDSP)" → Install selected (about 1.5 GB, once).')}</div>}
         {!status && <div style={{ fontSize: 11.5, color: '#fbbf24' }}>{tr('The AI backend is not running: start it in Settings → AI Engines.')}</div>}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: 6 }}>
           <NavySection title={tr('Instrument').toUpperCase()} style={{ gridRow: 'span 2' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
               {tracks.length ? (
@@ -701,7 +701,7 @@ function TextInstrument({ preset }: { preset: string }): React.ReactElement {
       </>}>
     <section style={{ flexShrink: 0, borderRadius: 10, overflow: 'hidden', border: '1px solid #000', boxShadow: '0 10px 24px rgba(0,0,0,0.5)', fontFamily: G.font, background: 'linear-gradient(180deg, #2b3138 0%, #1c2127 100%)' }}
       title={tr('Describe any instrument or style: ACE-Step plays your MIDI track with it. Fast with an NVIDIA card.')}>
-      <div style={{ padding: '14px 18px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 18, alignItems: 'center' }}>
+      <div style={{ padding: '8px 10px', display: 'grid', gridTemplateColumns: '1fr auto', gap: 18, alignItems: 'center' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <Wordmark a="Text" b="Instrument" color="#e5e7eb" />
@@ -723,7 +723,7 @@ function TextInstrument({ preset }: { preset: string }): React.ReactElement {
         <SkinKnob skin="silk" label={tr('Follow the notes')} value={strength} min={0} max={1} def={0.55} onChange={setStrength} format={pct} size={128} color={CYAN} low={tr('free')} high={tr('close')} dark
           title={tr('Low: the AI plays freely in the style. High: it stays close to your notes and timing.')} />
       </div>
-      <div style={{ background: 'linear-gradient(180deg, #232930, #1a1f25)', borderTop: '1px solid #000', padding: '10px 18px', display: 'flex', gap: 18, alignItems: 'center' }}>
+      <div style={{ background: 'linear-gradient(180deg, #232930, #1a1f25)', borderTop: '1px solid #000', padding: '8px 10px', display: 'flex', gap: 18, alignItems: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}><LedDot on={mute} set={setMute} color={CYAN} title={tr('Mute the MIDI track afterwards')} /><span style={{ fontSize: 11, color: '#cbd5e1' }}>{tr('Mute MIDI')}</span></div>
         {(stage || job) && <Meter color={CYAN} value={stage ? 0.03 : job!.status === 'done' ? 1 : job!.step_total ? (job!.step ?? 0) / job!.step_total : 0.05}
           text={stage ?? (job!.status === 'done' ? tr('The audio track is in the Studio and in the Library.') : tr(job!.stage_text ?? job!.status))} />}

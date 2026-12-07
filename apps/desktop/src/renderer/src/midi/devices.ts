@@ -9,6 +9,7 @@ export type Target =
   | { kind: 'master' }
   | { kind: 'bpm' }
   | { kind: 'select'; dir: 1 | -1 }                  // previous / next track
+  | { kind: 'param'; trackId: string; key: string }   // one automation parameter of a track (Ctrl+M, then move a knob)
   | { kind: 'automation' }                           // show / hide the automation lanes of the selected track
 
 export interface Mapping { key: string; target: Target }

@@ -2475,5 +2475,8 @@
  "⭐ Do you like AI Music Studio?": "⭐ Вам нравится AI Music Studio?",
   "Automate an effect or plugin parameter of this track": "Автоматизировать эффект или параметр плагина этой дорожки",
   "Show / hide automation": "Показать / скрыть автоматизацию",
-  "Selected track: record arm": "Выбранная дорожка: готовность к записи"
+  "Selected track: record arm": "Выбранная дорожка: готовность к записи",
+  "MIDI map: the next knob moved on a MIDI device controls the open automation lane": "MIDI-привязка: следующая тронутая ручка MIDI-устройства управляет открытой линией автоматизации",
+  "Move a knob or fader on your MIDI device now": "Сейчас подвигайте ручку или фейдер на MIDI-устройстве",
+  "MIDI: move a knob…": "MIDI: подвигайте ручку…"
 }
