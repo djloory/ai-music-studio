@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.88
+
+### Fixed
+
+- **Studio, MIDI notes:** selecting a drawn note and pressing Delete removed the whole MIDI track instead of the note. Delete now removes only the selected notes (also in the Piano Roll page); the clip and the track stay. Ctrl+Z still brings back what you delete.
+
 ## 1.0.87
 
 ### Changed

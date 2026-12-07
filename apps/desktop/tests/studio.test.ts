@@ -11,7 +11,7 @@ import type { Project, Track } from '../src/renderer/src/types'
 import { matchesQuery, tagCounts } from '../src/renderer/src/lib/librarySearch'
 import type { LibraryTrack } from '../src/renderer/src/lib/api'
 import { alignStarts, leadBeats, phaseAlign } from '../src/renderer/src/beatmatch/store'
-import { stemFile } from '../src/renderer/src/components/timeline/studioOps'
+import { stemFile, pianoFocus, deleteBelongsToNotes } from '../src/renderer/src/components/timeline/studioOps'
 import { DEFAULT_PARAMS, paramsFromSettings, settingsOf, toRequest } from '../src/renderer/src/components/create/params'
 import { settingLines } from '../src/renderer/src/lib/songSettings'
 import { autoStructure } from '../src/renderer/src/lib/lyrics'
@@ -906,6 +906,8 @@ check('fast engine alone: Python-free path only when the Python environment exis
 check('hardware rings: colour by load, used percentage',
   loadColor(10) === 'var(--green)' && loadColor(70) === 'var(--yellow)' && loadColor(85) === 'var(--orange)' && loadColor(97) === 'var(--red)' && loadColor(NaN) === 'var(--text-muted)' &&
   usedPercent(1.9, 4) === 47.5 && usedPercent(5, 4) === 100 && usedPercent(null, 4) === null && usedPercent(1, 0) === null && usedPercent(1, null) === null)
+check('Delete with notes selected in the Piano Roll must not delete the clip or the track',
+  !deleteBelongsToNotes() && (pianoFocus.active = true, !deleteBelongsToNotes()) && (pianoFocus.selected = true, deleteBelongsToNotes()) && (pianoFocus.active = false, !deleteBelongsToNotes()) && (pianoFocus.selected = false, true))
 check('status bar: short names of processor and graphics card',
   shortCpuName('Intel(R) Core(TM) i7-12700 CPU @ 2.10GHz') === 'Intel i7-12700' && shortCpuName('AMD Ryzen 7 5800X 8-Core Processor') === 'AMD Ryzen 7 5800X' &&
   shortGpuName('NVIDIA T400', 4) === 'NVIDIA T400 4GB' && shortGpuName('', 4) === '')
