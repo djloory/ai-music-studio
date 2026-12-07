@@ -1626,3 +1626,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Create: Versionen auf 3 stellen und einen Song erzeugen: die Songs heißen „<Name> 1“, „<Name> 2“, „<Name> 3“ (auch in der Bibliothek). „Zum Studio hinzufügen“: die Spuren tragen dieselben Namen mit Zahl am Ende.
 - [ ] Ein einzelner Song (1 × 1 × 1): der Name bleibt ohne Zahl.
+
+## 148. Version 1.0.83: Backend-Meldung nach dem Start
+
+- [ ] Nach einem Update (oder direkt nach dem Programmstart) sofort Create öffnen: steht dort kurz „Backend offline“, wechselt es nach wenigen Sekunden von selbst auf „Engine ready“, ohne die Seite zu verlassen.

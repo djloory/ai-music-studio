@@ -34,9 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.82: numbered names for several takes
+### New in 1.0.83: no false "backend offline" after the start
 
-- When **Create** makes more than one song, each name ends with a number (1, 2, ...), also as Studio track name and in the Library.
+- **Create** no longer stays on "The AI backend is offline" when the backend only needed a few more seconds to start (typical after an update): it checks again by itself.
+- Since 1.0.82: when **Create** makes more than one song, each name ends with a number (1, 2, ...), also as Studio track name and in the Library.
 - Since 1.0.81: the GPU, VRAM and CPU bars in the left menu use the **brand colour** (NVIDIA green, AMD red, Intel blue): dull when idle, bright when working. Idea by Skorpionus.
 - Since 1.0.80: the seed number stays visible in every language (it was pushed out of the panel in Russian).
 - Since 1.0.79: the style box in **Create** grows with a long text (its last line is no longer cut off).

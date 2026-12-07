@@ -435,6 +435,13 @@ export function CreateMusic(): React.ReactElement {
     return () => window.clearInterval(id)
   }, [engine, loadStatus])
 
+  // right after the start (or an update) the backend may still be coming up: ask again until it answers, no need to leave the page
+  useEffect(() => {
+    if (online) return
+    const id = window.setInterval(() => void loadStatus(), 3000)
+    return () => window.clearInterval(id)
+  }, [online, loadStatus])
+
   const busy = job?.status === 'queued' || job?.status === 'running'
   const count = p.songs * p.variations * p.queue
   const maxDur = res?.max_duration_s ?? 600

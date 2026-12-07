@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.83
+
+### Fixed
+
+- **Create right after the start:** when the AI backend was still starting (for example the first start after an update), Create showed "The AI backend is offline" and kept showing it until you left the page and came back. It now asks again every 3 seconds and switches to normal by itself as soon as the backend answers.
+
 ## 1.0.82
 
 ### Changed
