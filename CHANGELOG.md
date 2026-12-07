@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.78
+
+### Fixed
+
+- **Progress of ACE-Step (fast):** while the music model works, the progress line now shows a real percentage and the time left (it showed only "Working…" before). The step counter of the engine ("Step 3/8") is read for it. Thanks for the idea (#311).
+
 ## 1.0.77
 
 ### Fixed
