@@ -28,3 +28,16 @@ export function brandBar(name: string | null | undefined, percent: number): { co
   if (!brand || percent >= 92) return { color: loadColor(percent), opacity: 1 }
   return { color: brand, opacity: percent < 8 ? 0.4 : 1 }
 }
+
+/** short name of a processor for the status bar: "Intel(R) Core(TM) i7-12700 CPU @ 2.10GHz" -> "Intel i7-12700" */
+export function shortCpuName(name: string | null | undefined): string {
+  return (name ?? '').replace(/\((R|TM)\)/gi, '').replace(/\s+\d+-Core\b/i, '').replace(/\s+Processor\b.*$/i, '').replace(/\s+CPU\b.*$/i, '')
+    .replace(/\s+@.*$/, '').replace(/\bCore\b\s*/i, '').replace(/\s+/g, ' ').trim()
+}
+
+/** short name of a graphics card with its memory: "NVIDIA T400 4GB" */
+export function shortGpuName(name: string | null | undefined, vramGb: number | null | undefined): string {
+  const n = (name ?? '').replace(/\((R|TM)\)/gi, '').replace(/\s+/g, ' ').trim()
+  if (!n) return ''
+  return vramGb && vramGb > 0 ? `${n} ${Math.round(vramGb)}GB` : n
+}

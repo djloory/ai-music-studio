@@ -1630,3 +1630,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 148. Version 1.0.83: Backend-Meldung nach dem Start
 
 - [ ] Nach einem Update (oder direkt nach dem Programmstart) sofort Create öffnen: steht dort kurz „Backend offline“, wechselt es nach wenigen Sekunden von selbst auf „Engine ready“, ohne die Seite zu verlassen.
+
+## 149. Version 1.0.84: Grafikkarte und Prozessor in der Statusleiste
+
+- [ ] Untere Leiste rechts: „<Grafikkarte> <VRAM>GB · GPU“ und „<Prozessor> · CPU“ in der Markenfarbe (NVIDIA grün, Intel blau, AMD rot). Im Leerlauf blass, beim Erzeugen eines Songs oder Stem-Splitten hell und fett. Mit der AMD-Karte und dem Intel-Prozessor des Testrechners: GPU rot, CPU blau.
