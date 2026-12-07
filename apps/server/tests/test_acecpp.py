@@ -455,3 +455,16 @@ def test_the_planning_step_can_be_switched_off_in_create(tmp_path, monkeypatch):
     acecpp.generate({"caption": "techno", "seconds": 30, "seed": 4, "plan": False}, str(tmp_path / "q.wav"),
                     engine="ace-step-cpp-xl", log=lambda *_: None, on_warning=warnings.append)
     assert [c[0] for c in calls(log)] == ["/synth"] and not warnings
+
+
+def test_step_lines_of_the_music_model_give_a_progress_bar():
+    """#311: "[DiT] Step 3/8" lines of the engine are read, so the page shows a percentage and the time left."""
+    from types import SimpleNamespace
+
+    s = acecpp.Server("models", exe="ace-server")
+    s.proc = SimpleNamespace(stdout=[b"[DiT] Batch N=1\n", b"[DiT] Step 1/8 t=1.000\n", b"[DiT] Step 3/8 t=0.900\n"])
+    s._read()
+    assert s.dit == (3, 8)
+    s.proc = SimpleNamespace(stdout=[b"[VAE] Tiled decode: 42 tiles\n"])
+    s._read()
+    assert s.dit is None      # decoding to audio has no step count

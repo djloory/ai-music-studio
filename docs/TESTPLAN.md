@@ -1604,3 +1604,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] PC mit Python 3.12 als einzigem Python: Einstellungen → AI Engines → AI Instruments installieren: das Log sagt „the app sets up its own Python 3.11 now“, danach läuft die Installation weiter (kein Fehler „needs Python 3.10 or 3.11“).
 - [ ] PC ohne Internet und ohne Python: eine Installation zeigt die Meldung, wofür Python gebraucht wird (ca. 25 MB von python.org) und dass ein von Hand installiertes Python 3.10 bis 3.12 auch gefunden wird.
+
+## 143. Version 1.0.78: Fortschritt bei ACE-Step (fast)
+
+- [ ] Einen Song mit „ACE-Step 1.5 XL Turbo, fast“ erzeugen: in der Fortschrittszeile steht während der Musik-Berechnung ein Prozentwert (z. B. „37 %“) und nach ein paar Sekunden „about … left“, dazu „Running mm:ss“. Während des Umwandelns in Audio (Decode) steht wieder „Working…“.
+- [ ] Mehrere Takes: der Prozentwert zählt pro Take von vorn.

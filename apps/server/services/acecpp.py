@@ -316,6 +316,7 @@ class Server:
         self.proc: subprocess.Popen | None = None
         self.extra = list(extra or [])
         self.lines: list[str] = []
+        self.dit: tuple[int, int] | None = None   # (step, steps) of the music model, read from its "[DiT] Step 3/8" lines: a real progress bar
         self.fp16: bool | None = None       # from the start-up line of the Vulkan backend ("fp16: 0" = no fast 16-bit maths)
 
     def start(self, timeout: float = 120.0) -> subprocess.Popen:
@@ -353,6 +354,11 @@ class Server:
                     m = re.search(r"\bfp16:\s*(\d)", line)
                     if m and self.fp16 is not False:
                         self.fp16 = m.group(1) == "1"
+                    d = re.search(r"\[DiT\]\s+Step\s+(\d+)\s*/\s*(\d+)", line)
+                    if d:
+                        self.dit = (int(d.group(1)), int(d.group(2)))
+                    elif "[VAE]" in line:
+                        self.dit = None             # the music model is done: decoding to audio has no step count
                     self.lines.append(line)
                     del self.lines[:-60]
                     self.log("[acestep.cpp] " + line)
@@ -666,7 +672,14 @@ def generate(song: dict, wav_path: str, on_stage=None, on_step=None, on_proc=Non
             if task == "cover-nofsq":
                 files["ref_audio"] = source_audio                    # "pass the same file as the reference for the best result"
             log("[acestep.cpp] remix of %s: %s, source strength %s" % (os.path.basename(source_audio), task, strength))
-        ctype, raw = srv.job("/synth", item, files=files, cancelled=cancelled, on_wait=lambda s: stage("render", prefix + "making the music, %d s" % s))
+        srv.dit = None
+
+        def synth_wait(s: float) -> None:
+            stage("render", prefix + "making the music, %d s" % s)
+            if on_step and srv.dit:
+                on_step(srv.dit[0], srv.dit[1])         # after the stage text: the stage call clears the step
+
+        ctype, raw = srv.job("/synth", item, files=files, cancelled=cancelled, on_wait=synth_wait)
         audio = audio_from_multipart(ctype, raw)
         os.makedirs(os.path.dirname(os.path.abspath(take["out"])), exist_ok=True)
         with open(take["out"], "wb") as f:
