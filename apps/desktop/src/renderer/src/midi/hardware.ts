@@ -25,6 +25,8 @@ interface MidiHwState {
   learning: { device: string; target: Target } | null
   last: { device: string; key: string; value: number } | null   // the last control message (shown in Settings)
   available: boolean
+  octave: number                      // keyboard transposition in octaves (-4..4), for small keyboards
+  setOctave: (n: number) => void
   set: (name: string, patch: Partial<DeviceSettings>) => void
 }
 
@@ -38,9 +40,11 @@ export const useMidiHw = create<MidiHwState>()(
       learning: null,
       last: null,
       available: true,
+      octave: 0,
+      setOctave: (n: number): void => set({ octave: Math.max(-4, Math.min(4, Math.round(n))) }),
       set: (name: string, patch: Partial<DeviceSettings>): void => set((s: MidiHwState) => ({ devices: { ...s.devices, [name]: { ...(s.devices[name] ?? DEFAULT), ...patch } } })),
     }),
-    { name: 'ams-midi-hardware', partialize: (s) => ({ devices: s.devices }) as Partial<MidiHwState> }
+    { name: 'ams-midi-hardware', partialize: (s) => ({ devices: s.devices, octave: s.octave }) as Partial<MidiHwState> }
   )
 )
 
@@ -104,12 +108,12 @@ function setParam(trackId: string, key: string, v: number): void {
 }
 
 /** Ctrl+M: the next knob or fader moved on any MIDI device controls the open automation lane of the selected track */
-export function mapAutomationLane(): void {
+export function mapAutomationLane(trackId?: string, laneKey?: string): void {
   const pst = useProjectStore.getState()
-  const t = pst.project.tracks.find((x) => x.id === pst.selectedTrackId)
+  const t = pst.project.tracks.find((x) => x.id === (trackId ?? pst.selectedTrackId))
   if (!t) return
   const lanes = t.autoLanes ?? (t.showAutomation ? [t.showAutomation] : [])
-  const key = lanes.find((k) => k !== 'volume' && k !== 'pan') ?? lanes[0] ?? 'volume'
+  const key = laneKey ?? lanes.find((k) => k !== 'volume' && k !== 'pan') ?? lanes[0] ?? 'volume'
   useMidiHw.setState({ learning: { device: '*', target: { kind: 'param', trackId: t.id, key } } })
 }
 
@@ -140,6 +144,7 @@ export function runTarget(target: Target, v: number, press: boolean): void {
     }
     case 'plugin': void turnPlugin(target.slot, v); return
     case 'param': setParam(target.trackId, target.key, v); return
+    case 'octave': if (press) useMidiHw.getState().setOctave(useMidiHw.getState().octave + target.dir); return
     case 'automation': if (press) toggleAutomationLane(); return
     case 'master': useAudioStore.getState().setMasterVolume(v); return
     case 'bpm': pst.setBpm(Math.round(60 + v * 140)); return
@@ -154,6 +159,8 @@ export function runTarget(target: Target, v: number, press: boolean): void {
 }
 
 // ── messages ──────────────────────────────────────────────────────────────────
+
+const held = new Map<string, number>()
 
 /** one message from a device (exported for tests) */
 export function onMessage(name: string, data: Uint8Array): void {
@@ -196,8 +203,15 @@ export function onMessage(name: string, data: Uint8Array): void {
     }
   }
   if (!cfg.notes) return
-  if (isOn) noteOn(d1, d2)
-  else if (kind === 0x80 || (kind === 0x90 && d2 === 0)) noteOff(d1)
+  if (isOn) {
+    const p = Math.max(0, Math.min(127, d1 + 12 * useMidiHw.getState().octave))
+    held.set(`${name}:${d1}`, p)                           // the note off must stop the same (shifted) note
+    noteOn(p, d2)
+  } else if (kind === 0x80 || (kind === 0x90 && d2 === 0)) {
+    const p = held.get(`${name}:${d1}`) ?? d1
+    held.delete(`${name}:${d1}`)
+    noteOff(p)
+  }
 }
 
 // ── connection ────────────────────────────────────────────────────────────────

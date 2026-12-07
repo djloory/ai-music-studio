@@ -2478,5 +2478,10 @@
   "Selected track: record arm": "Выбранная дорожка: готовность к записи",
   "MIDI map: the next knob moved on a MIDI device controls the open automation lane": "MIDI-привязка: следующая тронутая ручка MIDI-устройства управляет открытой линией автоматизации",
   "Move a knob or fader on your MIDI device now": "Сейчас подвигайте ручку или фейдер на MIDI-устройстве",
-  "MIDI: move a knob…": "MIDI: подвигайте ручку…"
+  "MIDI: move a knob…": "MIDI: подвигайте ручку…",
+  "Keyboard octave: shifts the notes of your MIDI keyboard up or down, for small keyboards": "Октава клавиатуры: сдвигает ноты вашей MIDI-клавиатуры вверх или вниз, для маленьких клавиатур",
+  "Oct": "Окт",
+  "Learn a MIDI knob for this lane…": "Привязать MIDI-ручку к этой линии…",
+  "Keyboard octave down": "Октава клавиатуры ниже",
+  "Keyboard octave up": "Октава клавиатуры выше"
 }

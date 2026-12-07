@@ -8,6 +8,7 @@ import type { Note } from '../../types'
 import { minLength, snapBeat, snapStep } from '../../edit/grid'
 import { GridControls } from '../../edit/GridControls'
 import { pianoFocus, PIANO_SELECT_ALL } from '../timeline/studioOps'
+import { useMidiHw } from '../../midi/hardware'
 import { tr, trf } from '../../i18n/tr'
 import { exportMidiClip, pickAndImport } from '../timeline/Timeline'
 
@@ -44,6 +45,8 @@ export function PianoRoll({ compact = false }: { compact?: boolean } = {}): Reac
   const { addNote, updateNote, removeNote, addClip, selectClip } = useProjectStore.getState()
   const tool = useUIStore((s) => s.pianoTool)
   const setTool = useUIStore((s) => s.setPianoTool)
+  const octave = useMidiHw((s) => s.octave)
+  const setOctave = useMidiHw((s) => s.setOctave)
   const zoom = useUIStore((s) => s.pianoZoom)
   const setZoom = useUIStore((s) => s.setPianoZoom)
   const beat = useAudioStore((s) => s.currentBeat)
@@ -298,6 +301,11 @@ export function PianoRoll({ compact = false }: { compact?: boolean } = {}): Reac
           </button>
         ))}
         <GridControls compact={compact} />
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }} title={tr('Keyboard octave: shifts the notes of your MIDI keyboard up or down, for small keyboards')}>
+          <button className="btn btn-ghost" style={{ fontSize: 11, padding: '2px 6px' }} onClick={() => setOctave(octave - 1)}>◀</button>
+          <span style={{ fontSize: 11, color: octave ? 'var(--accent-light)' : 'var(--text-secondary)', minWidth: 42, textAlign: 'center' }}>{tr('Oct')} {octave > 0 ? `+${octave}` : octave}</span>
+          <button className="btn btn-ghost" style={{ fontSize: 11, padding: '2px 6px' }} onClick={() => setOctave(octave + 1)}>▶</button>
+        </span>
         <button title={tr('Record MIDI (Ctrl+R): the song plays, and what you play on the keyboard on the left or on a MIDI keyboard becomes notes. Press again (or Space) to stop.')}
           onClick={() => { if (recording) pause(); else void startMidiRecording() }}
           style={{ padding: '3px 10px', borderRadius: 4, border: `1px solid ${recording ? 'var(--red)' : 'var(--border)'}`, background: recording ? 'var(--red)' : 'var(--bg-primary)', color: recording ? 'white' : 'var(--red)', cursor: 'pointer', fontSize: 11, fontWeight: 700 }}>

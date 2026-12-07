@@ -2461,5 +2461,10 @@
   "Selected track: record arm": "Pista seleccionada: armar grabación",
   "MIDI map: the next knob moved on a MIDI device controls the open automation lane": "Mapa MIDI: el siguiente mando movido en un dispositivo MIDI controla el carril de automatización abierto",
   "Move a knob or fader on your MIDI device now": "Mueve ahora un mando o fader de tu dispositivo MIDI",
-  "MIDI: move a knob…": "MIDI: mueve un mando…"
+  "MIDI: move a knob…": "MIDI: mueve un mando…",
+  "Keyboard octave: shifts the notes of your MIDI keyboard up or down, for small keyboards": "Octava del teclado: desplaza las notas de tu teclado MIDI hacia arriba o abajo, para teclados pequeños",
+  "Oct": "Oct",
+  "Learn a MIDI knob for this lane…": "Aprender un mando MIDI para este carril…",
+  "Keyboard octave down": "Octava del teclado abajo",
+  "Keyboard octave up": "Octava del teclado arriba"
 }

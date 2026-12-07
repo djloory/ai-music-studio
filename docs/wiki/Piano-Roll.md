@@ -11,6 +11,7 @@ Edit the notes of a MIDI clip. Open it with a double-click on a MIDI clip (or Sh
 | **Move** | drag a note (keys left: sideways = time, up/down = pitch; keys below: up/down = time, sideways = pitch); arrow left/right one grid step, arrow up/down one semitone |
 | **Select several** | drag a frame around notes on empty space (Draw tool too: a click places a note, a drag selects), Shift/Ctrl+click, or click into the piano roll and press **Ctrl+A** |
 | **Delete** | Del, or the erase tool |
+| **◀ Oct ▶** | shifts the notes of your MIDI keyboard by octaves (small keyboards); also learnable on device buttons in Settings → MIDI |
 | **Quantize** | Ctrl+U: the selected notes (or all) to the grid; settings (Ctrl+Shift+U): strength, swing, note ends |
 | **Hear a pitch** | click a key of the keyboard (on the left, or below) |
 | **Record** | **● Rec** or Ctrl+R: the song plays, and what you play on the keyboard on the left or on a MIDI keyboard becomes notes |
