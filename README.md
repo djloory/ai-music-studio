@@ -34,9 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.89: automate effects, more exact MIDI drawing
+### New in 1.0.90: more controls to learn on MIDI devices
 
-- **Studio:** each automation lane has an **FX** menu to automate effect and plugin parameters, not only volume and pan.
+- **Settings → MIDI:** Learn finds transport buttons such as the Record button of the Akai MPK mini IV (MIDI Machine Control, Start / Stop, program change), and there is a new function **Show / hide automation**.
+- Since 1.0.89: in the **Studio** each automation lane has an **FX** menu to automate effect and plugin parameters, not only volume and pan.
 - Drawing MIDI notes in the Studio puts the note in the cell you clicked.
 - Since 1.0.88: Delete on a selected MIDI note removes the note, no longer the whole MIDI track.
 - Since 1.0.87: narrow margins on every page (Library, Vocal Editor, AI Instruments, Mixer, Stem Splitter, Mastering) and the processor and graphics card in the bottom bar in brand colours.

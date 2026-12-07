@@ -1657,3 +1657,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Studio: Spur mit einem Effekt (z. B. EQ, Delay) oder VST, Automation öffnen (A): neben dem Wertmenü steht „FX“. Effekt wählen, Parameter wählen: es entsteht eine Lane, Punkte setzen, beim Abspielen bewegt sich der Parameter.
 - [ ] Studio (Dock unten): MIDI-Spur, Zeichnen-Werkzeug, viele einzelne Klicks in verschiedene Zeilen, auch auf Zeilenränder: die Note liegt immer in der Zeile, auf die geklickt wurde, nie in der darunter. Auch beim allerersten Klick auf eine leere Spur.
+
+## 155. Version 1.0.90: Aufnahme-Taste anlernen und Automation
+
+- [ ] Einstellungen → MIDI, Akai MPK mini angeschlossen, „Zuordnung“ öffnen, bei „Aufnahme“ auf „Lernen“ klicken und die Record-Taste am Gerät drücken: es erscheint z. B. „MMC Record“, „MIDI Stop“ oder „CC …“. Danach startet die Taste die Aufnahme im Studio. Gleiches für Abspielen und Stopp.
+- [ ] Neue Zeile „Automation ein-/ausblenden“ anlernen: die Taste zeigt bzw. versteckt die Automation-Lanes der gewählten Spur.

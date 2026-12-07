@@ -2456,5 +2456,7 @@
  "⟳ Loop": "⟳ 循环",
  "⤓ Save as file…": "⤓ 保存为文件…",
  "⭐ Do you like AI Music Studio?": "⭐ 喜欢 AI Music Studio 吗？",
-  "Automate an effect or plugin parameter of this track": "自动化此轨道的效果或插件参数"
+  "Automate an effect or plugin parameter of this track": "自动化此轨道的效果或插件参数",
+  "Show / hide automation": "显示 / 隐藏自动化",
+  "Selected track: record arm": "所选轨道：录音待命"
 }

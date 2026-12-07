@@ -18,11 +18,13 @@ const TARGETS: Array<{ label: string; target: Target }> = [
   { label: 'Selected track: pan', target: { kind: 'selected', what: 'pan' } },
   { label: 'Selected track: mute', target: { kind: 'selected', what: 'mute' } },
   { label: 'Selected track: solo', target: { kind: 'selected', what: 'solo' } },
+  { label: 'Selected track: record arm', target: { kind: 'selected', what: 'arm' } },
   { label: 'Selected track: send to the first return', target: { kind: 'selected', what: 'send' } },
   ...Array.from({ length: 8 }, (_, i) => ({ label: `Plugin knob ${i + 1}`, target: { kind: 'plugin', slot: i } as Target })),
   { label: 'Previous track', target: { kind: 'select', dir: -1 } },
   { label: 'Next track', target: { kind: 'select', dir: 1 } },
   { label: 'Master volume', target: { kind: 'master' } },
+  { label: 'Show / hide automation', target: { kind: 'automation' } },
   { label: 'Tempo (60–200 BPM)', target: { kind: 'bpm' } },
 ]
 const same = (a: Target, b: Target): boolean => JSON.stringify(a) === JSON.stringify(b)

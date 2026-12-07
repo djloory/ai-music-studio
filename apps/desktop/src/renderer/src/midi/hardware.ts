@@ -8,11 +8,11 @@ import { useProjectStore } from '../stores/project.store'
 import { useAudioStore } from '../stores/audio.store'
 import { isPlaying, pause, play, stop } from '../audio/engine'
 import { noteOff, noteOn, startAnyRecording } from '../audio/midiRecord'
-import { jumpMarker, toggleLoop } from '../components/timeline/studioOps'
+import { jumpMarker, toggleAutomationLane, toggleLoop } from '../components/timeline/studioOps'
 import { vstParams, vstSetParam, type VstParam } from '../audio/vst/host'
 import { liveSampleRate } from '../audio/engine'
 import { INSERT_PARAMS } from '../audio/fx'
-import { keyOf, profileFor, type Mapping, type Target } from './devices'
+import { keyOf, specialKey, profileFor, type Mapping, type Target } from './devices'
 import { launchpadAttach, launchpadMessage } from './launchpad'
 import type { InsertFx, Track } from '../types'
 
@@ -105,10 +105,12 @@ export function runTarget(target: Target, v: number, press: boolean): void {
       else if (target.what === 'pan') pst.updateTrack(t.id, { pan: Math.abs(v * 2 - 1) < 0.02 ? 0 : v * 2 - 1 })
       else if (target.what === 'mute' && press) pst.updateTrack(t.id, { muted: !t.muted })
       else if (target.what === 'solo' && press) pst.updateTrack(t.id, { soloed: !t.soloed })
+      else if (target.what === 'arm' && press) pst.updateTrack(t.id, { armed: !t.armed })
       else if (target.what === 'send') { const r = pst.project.returns?.[0]; if (r) pst.updateTrack(t.id, { sends: { ...(t.sends ?? {}), [r.id]: v } }) }
       return
     }
     case 'plugin': void turnPlugin(target.slot, v); return
+    case 'automation': if (press) toggleAutomationLane(); return
     case 'master': useAudioStore.getState().setMasterVolume(v); return
     case 'bpm': pst.setBpm(Math.round(60 + v * 140)); return
     case 'select': {
@@ -126,6 +128,20 @@ export function runTarget(target: Target, v: number, press: boolean): void {
 /** one message from a device (exported for tests) */
 export function onMessage(name: string, data: Uint8Array): void {
   const [status, d1 = 0, d2 = 0] = Array.from(data)
+  const special = specialKey(data)                        // transport buttons sent as MMC, start / stop or program change
+  if (special) {
+    const lst = useMidiHw.getState()
+    if (lst.learning && lst.learning.device === name) {
+      const list = mappingsOf(name).filter((m) => m.key !== special && JSON.stringify(m.target) !== JSON.stringify(lst.learning!.target))
+      lst.set(name, { mappings: [...list, { key: special, target: lst.learning.target }] })
+      useMidiHw.setState({ learning: null })
+    } else {
+      useMidiHw.setState({ last: { device: name, key: special, value: 127 } })
+      const m = settingsOf(name).control ? mappingsOf(name).find((x) => x.key === special) : undefined
+      if (m) runTarget(m.target, 1, true)
+    }
+    return
+  }
   if (status >= 0xf0) return
   const kind = status & 0xf0
   const key = keyOf(status, d1)

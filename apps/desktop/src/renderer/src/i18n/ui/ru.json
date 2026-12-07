@@ -2473,5 +2473,7 @@
  "⟳ Loop": "⟳ Цикл",
  "⤓ Save as file…": "⤓ Сохранить как файл…",
  "⭐ Do you like AI Music Studio?": "⭐ Вам нравится AI Music Studio?",
-  "Automate an effect or plugin parameter of this track": "Автоматизировать эффект или параметр плагина этой дорожки"
+  "Automate an effect or plugin parameter of this track": "Автоматизировать эффект или параметр плагина этой дорожки",
+  "Show / hide automation": "Показать / скрыть автоматизацию",
+  "Selected track: record arm": "Выбранная дорожка: готовность к записи"
 }

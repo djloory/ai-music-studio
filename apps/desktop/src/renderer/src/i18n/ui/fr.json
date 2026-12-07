@@ -2456,5 +2456,7 @@
  "⟳ Loop": "⟳ Boucle",
  "⤓ Save as file…": "⤓ Enregistrer comme fichier…",
  "⭐ Do you like AI Music Studio?": "⭐ Vous aimez AI Music Studio ?",
-  "Automate an effect or plugin parameter of this track": "Automatiser un effet ou un paramètre de plugin de cette piste"
+  "Automate an effect or plugin parameter of this track": "Automatiser un effet ou un paramètre de plugin de cette piste",
+  "Show / hide automation": "Afficher / masquer l'automation",
+  "Selected track: record arm": "Piste sélectionnée : armer l'enregistrement"
 }

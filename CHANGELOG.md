@@ -3,6 +3,13 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.90
+
+### Added
+
+- **Settings → MIDI, Learn:** transport buttons that are neither a note nor a knob (for example the Record button of the Akai MPK mini IV) are now found. MIDI Machine Control (Record, Play, Stop, Pause, Fast forward, Rewind), MIDI Start / Continue / Stop and program changes can be learned like any other control.
+- **Settings → MIDI, Learn:** new functions **Show / hide automation** (automation lanes of the selected track) and **Selected track: record arm**.
+
 ## 1.0.89
 
 ### Changed
