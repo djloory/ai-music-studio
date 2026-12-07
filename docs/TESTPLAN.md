@@ -1613,3 +1613,7 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 ## 144. Version 1.0.79: Stil-Feld wächst mit
 
 - [ ] Create → Song: einen langen Stil-Text (4 bis 5 Zeilen) einfügen: das Feld wird höher, die letzte Zeile ist ganz sichtbar (Maximum ca. 8 Zeilen, danach scrollt es). Ein kurzer Text: das Feld bleibt so klein wie bisher. Am Eckgriff unten rechts größer gezogen: bleibt so.
+
+## 145. Version 1.0.80: Seed-Zahl sichtbar (Russisch)
+
+- [ ] Oberfläche auf Russisch: Create → Song → Parameter: bei „Фиксированный“ steht die Seed-Zahl vollständig im Panel (die Zeile bricht um), nichts ragt über den Rand. Englisch: Seed „Fixed“ zeigt die Zahl wie bisher.
