@@ -258,3 +258,15 @@ they should not look like the usual "AI app" style. Mock-ups made on 2026-11-18;
 - **Not tested by the owner (no hardware this week):** Remix on big cards (test plan 130-132), the Linux AppImage and Nix files (Andy tests this week; then 1.1.0 with a new video and tutorials). Whatever is built from now on should be testable on the owner's PC (CPU / 4 GB AMD) or marked "not tested yet" in the app, README and wiki.
 - KVR Audio forum post is live (06.12.2026): https://www.kvraudio.com/forum/viewtopic.php?p=9340443#p9340443 (KVR is blocked from the cloud session: the owner pastes replies as text).
 
+
+## YouTube: what works, for the next videos (owner + analysis, 07.12.2026)
+
+Numbers of the "Create your Track" tutorial after about one day: 889 views, click rate 9.7 % (2,444 impressions), average view 0:56 of 2:16 (41 %), +7 subscribers, 10 shares, 17 likes, 83.9 % of views from browse / suggested, only 4.8 % from notifications, search 2.8 %. Retention falls evenly, no single drop.
+
+For every new video:
+1. **Show the finished song in the first 5 to 10 seconds** (result first, then the how-to): the first seconds decide retention.
+2. Same tutorial style and the same kind of thumbnail (the click rate of 9.7 % is good).
+3. **Pinned comment** right after upload with the download link, the GitHub link and the demo songs page (owner does this; done for the tutorial).
+4. **End screen / info cards** to the 1.0 video and the next tutorial (done for the tutorial).
+5. Let the A/B title test run for some days before changing a title (running for the tutorial).
+6. Keep titles with "free", "local", "no cloud" (search and suggested traffic).
