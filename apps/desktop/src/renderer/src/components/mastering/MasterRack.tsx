@@ -381,7 +381,7 @@ export function MasterRack({ chain, onChange, target, onTarget, onReachTarget, r
         let run: typeof items = []
         const flush = (): void => {
           if (!run.length) return
-          out.push(<div key={`r${run[0].key}`} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: 8, alignItems: 'start' }}>{run.map((r) => <div key={r.key}>{r.node}</div>)}</div>)
+          out.push(<div key={`r${run[0].key}`} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: 4, alignItems: 'start' }}>{run.map((r) => <div key={r.key}>{r.node}</div>)}</div>)
           run = []
         }
         for (const it of items) { if (it.wide) { flush(); out.push(<div key={it.key}>{it.node}</div>) } else run.push(it) }

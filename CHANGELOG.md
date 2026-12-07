@@ -3,6 +3,16 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.87
+
+### Changed
+
+- **Narrow margins on every page:** Library, Vocal Editor, AI Instruments, Mixer, Stem Splitter and Mastering now have the same close panels as Create (a few pixels instead of 14 to 20), so there is more room for the content (#264).
+
+### Fixed
+
+- **Status bar:** the colours for the processor and the graphics card were missing in 1.0.84 to 1.0.86 (they were built into a part that is not shown). Now the bottom bar shows "Intel i7-12700 · CPU" and "NVIDIA T400 4GB · GPU" in the brand colours: Intel blue, **AMD red** (processor and graphics card), NVIDIA green. Dull when idle, bright and bold when working.
+
 ## 1.0.86
 
 ### Changed

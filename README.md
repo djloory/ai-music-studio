@@ -34,10 +34,11 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.86: panels close together in Create
+### New in 1.0.87: narrow margins on every page, brand colours in the status bar
 
-- The panels in **Create** sit close together (3 px gap) like in the design Skorpionus showed: much more room for the content.
-- Since 1.0.84: the bottom bar shows **"NVIDIA T400 4GB · GPU"** and **"Intel i7-12700 · CPU"** in the brand colour (NVIDIA green, Intel blue, AMD red): dull when idle, bright when working. Idea by Skorpionus.
+- **Library, Vocal Editor, AI Instruments, Mixer, Stem Splitter and Mastering** now have the same close panels as Create (design idea by Skorpionus): much more room for the content.
+- The **bottom bar** shows your processor and graphics card in their brand colour ("Intel i7-12700 · CPU", "NVIDIA T400 4GB · GPU"; Intel blue, AMD red, NVIDIA green), dull when idle, bright when working.
+- Since 1.0.86: the panels in **Create** sit close together.
 - Since 1.0.83: **Create** no longer stays on "The AI backend is offline" when the backend only needed a few more seconds to start (typical after an update).
 - Since 1.0.82: when **Create** makes more than one song, each name ends with a number (1, 2, ...), also as Studio track name and in the Library.
 - Since 1.0.81: the GPU, VRAM and CPU bars in the left menu use the **brand colour** (NVIDIA green, AMD red, Intel blue): dull when idle, bright when working. Idea by Skorpionus.

@@ -416,7 +416,7 @@ export function VocalEditor(): React.ReactElement {
   return (
     <div style={{ height: '100%', overflow: 'auto', display: 'flex', flexDirection: 'column', background: 'var(--bg-primary)' }}>
       {/* header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 18px', borderBottom: '1px solid var(--border)', background: 'var(--bg-secondary)', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 6px', borderBottom: '1px solid var(--border)', background: 'var(--bg-secondary)', flexWrap: 'wrap' }}>
         <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-primary)' }}>{tr('Vocal Editor')}</div>
         <span style={{ fontSize: 11, padding: '3px 9px', borderRadius: 999, border: `1px solid ${status.c}66`, color: status.c }}>● {status.t}</span>
         <span style={{ flex: 1 }} />
@@ -434,9 +434,9 @@ export function VocalEditor(): React.ReactElement {
         </label>
       </div>
 
-      <div style={{ padding: '14px 18px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ padding: '6px', display: 'flex', flexDirection: 'column', gap: 6 }}>
         {/* the display and the style */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(300px, 380px)', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(300px, 380px)', gap: 6 }}>
           <div style={{ background: '#05080c', border: '1px solid #1f2a37', borderRadius: 10, padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 16, minHeight: 84 }}>
             <Avatar id={engine === 'builtin' ? bv?.id ?? 'x' : engine} name={shownName} size={54} />
             <div style={{ minWidth: 0 }}>
