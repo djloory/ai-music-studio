@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.80
+
+### Fixed
+
+- **Create → Parameters (Seed):** with a long label such as the Russian "Фиксированный", the seed number box was pushed out of the panel and hidden behind its edge. The row now wraps, so the number is always visible (#264).
+
 ## 1.0.79
 
 ### Fixed

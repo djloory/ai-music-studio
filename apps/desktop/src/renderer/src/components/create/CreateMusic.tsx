@@ -807,9 +807,9 @@ export function CreateMusic(): React.ReactElement {
             </div>
             {studio && (
               <>
-                <RackRow k={tr("Seed")} help={hp("Seed")}>
+                <RackRow k={tr("Seed")} help={hp("Seed")} wrap>
                   <MiniSeg value={p.randomizeSeed ? 'rnd' : 'fix'} onChange={(v) => set('randomizeSeed', v === 'rnd')} options={[['rnd', tr('Random')], ['fix', tr('Fixed')]]} />
-                  {!p.randomizeSeed && <input type="number" value={p.seed} placeholder="12345" onChange={(e) => set('seed', e.target.value)} style={{ ...lcdBox, width: 80 }} />}
+                  {!p.randomizeSeed && <input type="number" value={p.seed} placeholder="12345" onChange={(e) => set('seed', e.target.value)} style={{ ...lcdBox, width: 80, maxWidth: '100%' }} />}
                 </RackRow>
               </>
             )}

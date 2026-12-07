@@ -34,9 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.79: the style box grows with a long text
+### New in 1.0.80: the seed number stays visible in every language
 
-- In **Create** the style box grows with a long text (its last line is no longer cut off); you can still pull it bigger by hand.
+- In **Create → Parameters** the seed number is no longer pushed out of the panel by a long label (for example in Russian).
+- Since 1.0.79: the style box in **Create** grows with a long text (its last line is no longer cut off).
 - Since 1.0.78: while **ACE-Step (fast)** makes the music, the progress line shows the **percentage and the time left** (before: only "Working…").
 - Since 1.0.77: **AI Instruments** no longer ask you to install Python 3.11 by hand: the app sets up its own (Windows). A clearer message when there is no internet for it.
 - Since 1.0.76: the input field of the AI chat (bottom right) is **twice as high**, so the hint text fits in every language.
