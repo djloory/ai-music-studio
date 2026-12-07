@@ -3,6 +3,12 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.91
+
+### Added
+
+- **Studio, MIDI (piano roll in the Studio):** the **Quantize** button is now there too, right next to Draw, Select and Erase. Select notes (or none for the whole clip) and press it (or Ctrl+U); ⚙ opens the settings.
+
 ## 1.0.90
 
 ### Added
