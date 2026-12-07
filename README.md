@@ -34,9 +34,11 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.88: Delete removes only the selected notes
+### New in 1.0.89: automate effects, more exact MIDI drawing
 
-- In the **Studio**, Delete on a selected MIDI note removes the note, no longer the whole MIDI track.
+- **Studio:** each automation lane has an **FX** menu to automate effect and plugin parameters, not only volume and pan.
+- Drawing MIDI notes in the Studio puts the note in the cell you clicked.
+- Since 1.0.88: Delete on a selected MIDI note removes the note, no longer the whole MIDI track.
 - Since 1.0.87: narrow margins on every page (Library, Vocal Editor, AI Instruments, Mixer, Stem Splitter, Mastering) and the processor and graphics card in the bottom bar in brand colours.
 - Since 1.0.86: the panels in **Create** sit close together.
 - Since 1.0.83: **Create** no longer stays on "The AI backend is offline" when the backend only needed a few more seconds to start (typical after an update).

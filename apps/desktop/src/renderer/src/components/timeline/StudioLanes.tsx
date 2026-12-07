@@ -80,6 +80,13 @@ export function AutomationHeader({ track, param, min }: { track: Track; param: A
             </optgroup>
           )}
         </select>
+        {!min && plugins.length > 0 && (
+          <select value="" style={{ fontSize: 10, width: 44, flexShrink: 0, color: 'var(--accent-light)' }} title={tr('Automate an effect or plugin parameter of this track')}
+            onChange={(e) => { const v = e.target.value; e.target.blur(); if (v) startPick(v) }}>
+            <option value="">{tr('FX')}</option>
+            {plugins.map((f) => <option key={f.id} value={f.id}>{f.vst?.name ?? tr(INSERT_LABEL[f.type])}</option>)}
+          </select>
+        )}
         {!min && free.length > 0 && <button className="btn btn-ghost" style={small} title={tr('Add a lane for another value (pan, a send…)')} onClick={() => setLanes([...lanes, free[0]])}>+</button>}
         <button className="btn btn-ghost" style={small} title={tr('Close this lane (its points stay)')} onClick={() => setLanes(lanes.filter((x) => x !== param))}>×</button>
       </div>

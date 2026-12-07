@@ -3,6 +3,16 @@
 What changed in each version of AI Music Studio. The release workflow puts the section of the released version
 on its GitHub release page, so every version needs a `## <version>` section here before it is released.
 
+## 1.0.89
+
+### Changed
+
+- **Studio, automation:** every automation lane now has a visible **FX** menu next to its value menu. Pick an effect or plugin on the track there, then choose the parameter to automate (before this, it was hidden at the bottom of the value menu).
+
+### Fixed
+
+- **Studio, MIDI drawing:** a drawn note is now placed at the spot where the mouse button went down, even if the layout moved a little before it was released, so it no longer lands in the cell below.
+
 ## 1.0.88
 
 ### Fixed

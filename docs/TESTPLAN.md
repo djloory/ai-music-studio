@@ -1652,3 +1652,8 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 
 - [ ] Studio: MIDI-Spur, Noten zeichnen, eine Note anklicken und Entf drücken: nur die Note verschwindet, die Spur und der Clip bleiben. Mehrere Noten markieren (Ctrl+A im Piano Roll oder Rahmen) und Entf: alle markierten Noten weg, die Spur bleibt. Ctrl+Z bringt sie zurück.
 - [ ] Ist keine Note markiert und ein Clip ausgewählt (Klick auf den Clip in der Zeitleiste): Entf löscht wie bisher den Clip. Piano-Roll-Seite: Entf löscht wie bisher die markierte Note.
+
+## 154. Version 1.0.89: FX-Automation und genaueres MIDI-Zeichnen
+
+- [ ] Studio: Spur mit einem Effekt (z. B. EQ, Delay) oder VST, Automation öffnen (A): neben dem Wertmenü steht „FX“. Effekt wählen, Parameter wählen: es entsteht eine Lane, Punkte setzen, beim Abspielen bewegt sich der Parameter.
+- [ ] Studio (Dock unten): MIDI-Spur, Zeichnen-Werkzeug, viele einzelne Klicks in verschiedene Zeilen, auch auf Zeilenränder: die Note liegt immer in der Zeile, auf die geklickt wurde, nie in der darunter. Auch beim allerersten Klick auf eine leere Spur.
