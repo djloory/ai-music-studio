@@ -2456,5 +2456,10 @@
  "⟳ Loop": "⟳ Boucle",
  "⤓ Save as file…": "⤓ Enregistrer comme fichier…",
  "⭐ Do you like AI Music Studio?": "⭐ Vous aimez AI Music Studio ?",
-  "Automate an effect or plugin parameter of this track": "Automatiser un effet ou un paramètre de plugin de cette piste"
+  "Automate an effect or plugin parameter of this track": "Automatiser un effet ou un paramètre de plugin de cette piste",
+  "Show / hide automation": "Afficher / masquer l'automation",
+  "Selected track: record arm": "Piste sélectionnée : armer l'enregistrement",
+  "MIDI map: the next knob moved on a MIDI device controls the open automation lane": "Mappage MIDI : le prochain bouton déplacé sur un appareil MIDI pilote la piste d'automation ouverte",
+  "Move a knob or fader on your MIDI device now": "Bougez maintenant un potentiomètre ou fader de votre appareil MIDI",
+  "MIDI: move a knob…": "MIDI : bougez un potard…"
 }

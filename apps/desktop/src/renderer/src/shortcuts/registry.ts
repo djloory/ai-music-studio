@@ -57,6 +57,7 @@ export const ACTIONS: ActionDef[] = [
   { id: 'track.mute', label: 'Mute selected track', group: 'Tracks' },
   { id: 'track.solo', label: 'Solo selected track', group: 'Tracks' },
   { id: 'track.group', label: 'Group the selected tracks', group: 'Tracks' },
+  { id: 'midi.map', label: 'MIDI map: the next knob moved on a MIDI device controls the open automation lane', group: 'Tracks' },
   { id: 'track.automation', label: 'Show / hide the automation lane', group: 'Tracks' },
 
   { id: 'tool.drawToggle', label: 'Piano roll: toggle draw mode', group: 'Tools' },
@@ -103,6 +104,7 @@ export const PRESETS: Record<PresetId, Preset> = {
       'clip.consolidate': ['Ctrl+J'],
       'track.group': ['Ctrl+G'],
       'track.automation': ['A'],
+      'midi.map': ['Ctrl+M'],
       'edit.duplicate': ['Ctrl+D'],
       'file.new': ['Ctrl+N'],
       'file.open': ['Ctrl+O'],

@@ -17,6 +17,7 @@ import { AUTOMATABLE, fromUnit, INSERT_LABEL, INSERT_PARAMS, insertDefaults, toU
 import { useAudioStore } from '../../stores/audio.store'
 import { nanoid } from 'nanoid'
 import type { PopoverSpec } from './Popover'
+import { useMidiHw } from '../../midi/hardware'
 import { tr, trf } from '../../i18n/tr'
 import { askText } from '../common/AskText'
 import { useSoundPack } from '../../lib/useSoundPack'
@@ -29,6 +30,7 @@ const small: React.CSSProperties = { fontSize: 10, padding: '1px 6px' }
 
 export function AutomationHeader({ track, param, min }: { track: Track; param: AutoParam; min: boolean }): React.ReactElement {
   const returns = useProjectStore((s) => s.project.returns ?? [])
+  const waiting = useMidiHw((s) => s.learning?.target.kind === 'param' && s.learning.target.trackId === track.id && s.learning.target.key === param)
   const { updateTrack, setAutomation } = useProjectStore.getState()
   const lanes = openLanes(track)
   const options: AutoParam[] = ['volume', 'pan', ...returns.map((r) => `send:${r.id}` as AutoParam)]
@@ -80,6 +82,7 @@ export function AutomationHeader({ track, param, min }: { track: Track; param: A
             </optgroup>
           )}
         </select>
+        {waiting && <span style={{ color: 'var(--accent-light)', whiteSpace: 'nowrap' }} title={tr('Move a knob or fader on your MIDI device now')}>{tr('MIDI: move a knob…')}</span>}
         {!min && plugins.length > 0 && (
           <select value="" style={{ fontSize: 10, width: 44, flexShrink: 0, color: 'var(--accent-light)' }} title={tr('Automate an effect or plugin parameter of this track')}
             onChange={(e) => { const v = e.target.value; e.target.blur(); if (v) startPick(v) }}>

@@ -35,7 +35,7 @@ import { VstLink, packBlock, unpackBlock } from '../src/renderer/src/audio/vst/l
 import { paramEvents, fxParamOf } from '../src/renderer/src/audio/automation'
 import { buildMap, comboTaken, eventToCombo } from '../src/renderer/src/shortcuts/registry'
 import { parseMidi, writeMidi } from '../src/renderer/src/lib/midiFile'
-import { keyOf, profileFor } from '../src/renderer/src/midi/devices'
+import { keyOf, profileFor, specialKey, keyLabel } from '../src/renderer/src/midi/devices'
 import { isInstrumentLike } from '../src/renderer/src/audio/vst/host'
 import { parseProject } from '../src/renderer/src/project/format'
 import { GENRES, generateSong, romanChord, toMode } from '../src/renderer/src/lib/songgen'
@@ -521,6 +521,7 @@ check('search by stem name and several words', matchesQuery(stemT, 'vocals midni
   check('Launchpads by their Windows port names and older models', profileFor('LPX MIDI')?.launchpad === 'x' && profileFor('LPMiniMK3 MIDI')?.launchpad === 'mini3' && profileFor('LPProMK3 MIDI')?.launchpad === 'pro3'
     && profileFor('Launchpad MK2')?.launchpad === 'mk2' && profileFor('Launchpad Pro')?.launchpad === 'pro2' && profileFor('Launchpad Mini')?.launchpad === 'classic' && profileFor('Launchpad S')?.launchpad === 'classic')
   check('keys of messages', keyOf(0xb0, 70) === 'cc:1:70' && keyOf(0x99, 44) === 'note:10:44' && keyOf(0xe0, 0) === null)
+  check('transport buttons as MMC, start/stop and program change', specialKey([0xf0, 0x7f, 0x7f, 0x06, 0x06, 0xf7]) === 'mmc:6' && keyLabel('mmc:6') === 'MMC Record' && specialKey([0xfc]) === 'sys:stop' && specialKey([0xc0, 5]) === 'pc:1:5' && specialKey([0xb0, 1, 2]) === null)
   const k1 = profileFor('MPK mini 3')!.mappings.find((m) => m.key === 'cc:1:70')
   check('MPK K1 = volume, K3 = plugin knob 1', k1?.target.kind === 'selected' && JSON.stringify(profileFor('MPK mini 3')!.mappings.find((m) => m.key === 'cc:1:72')?.target) === JSON.stringify({ kind: 'plugin', slot: 0 }))
 }

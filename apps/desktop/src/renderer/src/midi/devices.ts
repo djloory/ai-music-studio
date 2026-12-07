@@ -4,11 +4,13 @@
 
 export type Target =
   | { kind: 'transport'; action: 'play' | 'stop' | 'record' | 'loop' | 'metronome' | 'back' | 'forward' }
-  | { kind: 'selected'; what: 'volume' | 'pan' | 'mute' | 'solo' | 'send' }
+  | { kind: 'selected'; what: 'volume' | 'pan' | 'mute' | 'solo' | 'send' | 'arm' }
   | { kind: 'plugin'; slot: number }                 // knob n (0-based) of the selected track's first effect / instrument
   | { kind: 'master' }
   | { kind: 'bpm' }
   | { kind: 'select'; dir: 1 | -1 }                  // previous / next track
+  | { kind: 'param'; trackId: string; key: string }   // one automation parameter of a track (Ctrl+M, then move a knob)
+  | { kind: 'automation' }                           // show / hide the automation lanes of the selected track
 
 export interface Mapping { key: string; target: Target }
 export interface DeviceProfile {
@@ -86,7 +88,22 @@ export function keyOf(status: number, d1: number): string | null {
   return null
 }
 
+/** transport buttons that are no note or CC: MIDI Machine Control (SysEx), start / continue / stop, program change ("mmc:6" = record) */
+export function specialKey(data: ArrayLike<number>): string | null {
+  const [status = 0, d1 = 0] = Array.from(data as ArrayLike<number>)
+  if (status === 0xfa) return 'sys:start'
+  if (status === 0xfb) return 'sys:continue'
+  if (status === 0xfc) return 'sys:stop'
+  if (status === 0xf0 && data.length >= 5 && d1 === 0x7f && data[3] === 0x06) return `mmc:${data[4]}`   // F0 7F <device> 06 <command> F7
+  if ((status & 0xf0) === 0xc0) return `pc:${(status & 0x0f) + 1}:${d1}`
+  return null
+}
+
+const MMC_NAME: Record<string, string> = { '1': 'Stop', '2': 'Play', '3': 'Deferred play', '4': 'Fast forward', '5': 'Rewind', '6': 'Record', '7': 'Record exit', '9': 'Pause' }
 export function keyLabel(key: string): string {
   const [k, ch, n] = key.split(':')
+  if (k === 'mmc') return `MMC ${MMC_NAME[ch] ?? ch}`
+  if (k === 'sys') return `MIDI ${ch}`
+  if (k === 'pc') return `Program ${n} · ch ${ch}`
   return k === 'cc' ? `CC ${n} · ch ${ch}` : `Note ${n} · ch ${ch}`
 }
