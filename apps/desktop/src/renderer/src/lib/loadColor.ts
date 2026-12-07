@@ -12,3 +12,19 @@ export function usedPercent(used: number | null | undefined, total: number | nul
   if (used === null || used === undefined || !total || total <= 0) return null
   return Math.max(0, Math.min(100, (used / total) * 100))
 }
+
+/** brand colour of a graphics card or processor (idea of a user, #264): NVIDIA green, AMD red, Intel blue; null when unknown */
+export function brandColor(name: string | null | undefined): string | null {
+  const n = (name ?? '').toLowerCase()
+  if (/nvidia|geforce|rtx|gtx|quadro/.test(n)) return '#76b900'
+  if (/amd|radeon|ryzen|epyc|threadripper/.test(n)) return '#ed1c24'
+  if (/intel|\barc\b|core\(tm\)|core i\d|xeon|iris/.test(n)) return '#0071c5'
+  return null
+}
+
+/** colour of a bar for a brand part: dull while it is idle, bright when it works, the warning colours near the limit */
+export function brandBar(name: string | null | undefined, percent: number): { color: string; opacity: number } {
+  const brand = brandColor(name)
+  if (!brand || percent >= 92) return { color: loadColor(percent), opacity: 1 }
+  return { color: brand, opacity: percent < 8 ? 0.4 : 1 }
+}
