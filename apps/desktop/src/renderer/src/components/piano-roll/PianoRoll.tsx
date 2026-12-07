@@ -255,9 +255,11 @@ export function PianoRoll({ compact = false }: { compact?: boolean } = {}): Reac
     const onDown = (e: PointerEvent): void => { pianoFocus.active = !!rootRef.current?.contains(e.target as Node) }
     window.addEventListener(PIANO_SELECT_ALL, onAll)
     window.addEventListener('pointerdown', onDown, true)
-    return () => { window.removeEventListener(PIANO_SELECT_ALL, onAll); window.removeEventListener('pointerdown', onDown, true); pianoFocus.active = false }
+    return () => { window.removeEventListener(PIANO_SELECT_ALL, onAll); window.removeEventListener('pointerdown', onDown, true) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notes])
+  // (the focus flag is only cleared when the Piano Roll goes away: a new note must not make Delete fall through to the track)
+  useEffect(() => () => { pianoFocus.active = false }, [])
 
   // the shortcut handler asks whether notes are selected: Delete then removes the notes, never the clip or the track
   useEffect(() => { pianoFocus.selected = sel.size > 0; return () => { pianoFocus.selected = false } }, [sel])

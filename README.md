@@ -34,9 +34,10 @@ AI Music Studio is free and stays free, made in my spare time. If it saves you t
 
 ## What's new
 
-### New in 1.0.92: knobs for automation, keyboard octave
+### New in 1.0.93: fixes for Delete, Quantize and AI Instruments
 
-- **Studio:** right-click in an automation lane, **Learn a MIDI knob for this lane…**, then move a knob on your MIDI device.
+- **Studio:** Delete on a just drawn note removes only the note; **Quantize** works on the selected notes; smaller margins on **AI Instruments**.
+- Since 1.0.92: in the **Studio** right-click in an automation lane, **Learn a MIDI knob for this lane…**, then move a knob on your MIDI device.
 - **Piano roll:** **◀ Oct ▶** shifts the notes of your MIDI keyboard by octaves.
 - Since 1.0.91: the **Quantize** button is in the Studio piano roll next to Draw, Select and Erase.
 - Since 1.0.90: **Ctrl+M** in the Studio with an automation lane open, then move a knob on your MIDI device: it controls that lane's parameter. **Settings → MIDI** Learn finds transport buttons such as the Record button of the Akai MPK mini IV. Smaller spaces on the **AI Instruments** page.

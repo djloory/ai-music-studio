@@ -58,8 +58,20 @@ export interface QuantizeResult { done: boolean; what: string }
 /** Quantize the selected clip (or the selected notes of it). */
 export function quantizeSelection(o: QuantizeOptions = loadOptions()): QuantizeResult {
   const st = useProjectStore.getState()
-  const owner = st.project.tracks.find((t) => t.clips.some((c) => c.id === st.selectedClipId))
-  const clip: Clip | undefined = owner?.clips.find((c) => c.id === st.selectedClipId)
+  // the selected clip; else the clip of the selected notes (the Piano Roll in the Studio shows a clip without selecting it), else the first MIDI clip of the selected track
+  let owner = st.project.tracks.find((t) => t.clips.some((c) => c.id === st.selectedClipId))
+  let clip: Clip | undefined = owner?.clips.find((c) => c.id === st.selectedClipId)
+  if (!clip && st.selectedNoteIds.length) {
+    for (const t of st.project.tracks) {
+      const c = t.clips.find((x) => x.notes?.some((n) => st.selectedNoteIds.includes(n.id)))
+      if (c) { owner = t; clip = c; break }
+    }
+  }
+  if (!clip) {
+    const t = st.project.tracks.find((x) => x.id === st.selectedTrackId)
+    const c = t?.clips.find((x) => !x.audioFile)
+    if (t && c) { owner = t; clip = c }
+  }
   if (!owner || !clip) return { done: false, what: 'Select a clip first.' }
   const step = gridOf(o.grid).beats
   if (clip.audioFile) {

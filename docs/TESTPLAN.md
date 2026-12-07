@@ -1674,3 +1674,9 @@ Mit Mikrofon oder Audio-Interface und MIDI-Keyboard.
 - [ ] Studio: Audio- oder MIDI-Spur, Automation öffnen (A), Rechtsklick in die Lane: „MIDI-Regler für diese Lane anlernen…“. Anklicken, einen Drehregler am Akai bewegen: der Wert der Lane (Lautstärke, Pan, Effekt-Parameter) folgt dem Regler. Dasselbe bei einer Effekt-Lane (FX-Menü). Strg+M macht das Gleiche für die erste offene Lane.
 - [ ] Piano Roll (auch unten im Studio): „◀ Okt ▶“. Ein Klick auf ▶, dann eine Taste am Keyboard drücken: der Ton klingt und wird eine Oktave höher aufgenommen. ◀ nach unten. Anzeige „Okt +1“. Eine gehaltene Taste hört beim Loslassen auf, auch wenn man die Oktave dazwischen ändert.
 - [ ] Einstellungen → MIDI: „Keyboard-Oktave tiefer/höher“ auf Tasten des Geräts anlernen.
+
+## 158. Version 1.0.93: Delete, Quantize, AI Instrumente
+
+- [ ] Studio: MIDI-Spur, eine Note zeichnen und sofort Entf drücken: nur die Note verschwindet, die Spur bleibt. Mehrere Noten zeichnen, eine anklicken, Entf: nur diese Note weg.
+- [ ] Studio: Noten markieren, Quantize klicken: die Noten rücken aufs Raster (keine Meldung „Select a clip first.“). Ohne markierte Noten wird der Clip der gewählten Spur quantisiert.
+- [ ] AI Instrumente: Rand und Abstände zwischen den Geräten sind klein wie auf den anderen Seiten.

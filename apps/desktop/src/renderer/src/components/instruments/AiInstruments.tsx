@@ -753,7 +753,7 @@ export function AiInstruments(): React.ReactElement {
   }
   const band = who === 'drums' || who === 'bass' || who === 'guitar'
   return (
-    <div style={{ padding: 14, overflowY: 'auto', height: '100%', width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 14,
+    <div style={{ padding: 6, overflowY: 'auto', height: '100%', width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 6,
       background: 'radial-gradient(ellipse at 30% 0%, #23262d 0%, #141519 60%)', fontFamily: G.font }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexShrink: 0, flexWrap: 'wrap' }}>
         <span style={{ fontSize: 15, color: G.text, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 300 }}><b style={{ fontWeight: 800 }}>AI</b> {tr('Instruments')}</span>
